@@ -1,0 +1,51 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}Purchase orders{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Procurement overview</p>
+    <h1>Purchase orders</h1>
+    <p class="hero-copy">Track requests, approvals, and committed spend across every vendor in one view.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="{% url 'purchasing:order_create' %}">New purchase order</a>
+    <a class="button secondary" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
+  </div>
+</section>
+
+<section class="cards">
+  {% for status in statuses %}
+    <a class="card{% if active_status == status.value %} active{% endif %}"
+       href="?{% if active_status == status.value %}{% else %}status={{ status.value }}{% endif %}">
+      <span class="card-label">{{ status.label }}</span>
+      <span class="card-value">{{ status.count }}</span>
+      <span class="card-sub">${{ status.total|floatformat:2 }}</span>
+    </a>
+  {% endfor %}
+</section>
+
+<p class="summary">Open commitment: <strong>${{ open_total|floatformat:2 }}</strong>
+  {% if active_status %} &middot; <a href="{% url 'purchasing:order_list' %}">clear filter</a>{% endif %}
+</p>
+
+<table>
+  <thead>
+    <tr><th>Number</th><th>Vendor</th><th>Status</th><th>Needed by</th><th class="num">Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for order in orders %}
+      <tr>
+        <td><a href="{{ order.get_absolute_url }}">{{ order.number }}</a></td>
+        <td>{{ order.vendor.name }}</td>
+        <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
+        <td>{{ order.needed_by|date:"M j, Y"|default:"—" }}</td>
+        <td class="num">${{ order.amount|floatformat:2 }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="empty">No purchase orders yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

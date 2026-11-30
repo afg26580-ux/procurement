@@ -1,0 +1,34 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}{{ order.number }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="{% url 'purchasing:order_list' %}">&larr; All orders</a></p>
+<div class="page-head">
+  <h1>{{ order.number }}</h1>
+  <span class="pill {{ order.status }}">{{ order.get_status_display }}</span>
+</div>
+
+<dl class="detail">
+  <dt>Vendor</dt><dd>{{ order.vendor.name }}</dd>
+  <dt>Amount</dt><dd>${{ order.amount|floatformat:2 }}</dd>
+  <dt>Needed by</dt><dd>{{ order.needed_by|date:"M j, Y"|default:"—" }}</dd>
+  <dt>Created</dt><dd>{{ order.created_at|date:"M j, Y H:i" }}</dd>
+  <dt>Updated</dt><dd>{{ order.updated_at|date:"M j, Y H:i" }}</dd>
+  <dt>Description</dt><dd>{{ order.description|default:"—"|linebreaksbr }}</dd>
+</dl>
+
+{% if next_statuses %}
+  <div class="actions">
+    {% for status in next_statuses %}
+      <form method="post" action="{% url 'purchasing:order_transition' order.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="status" value="{{ status }}">
+        <button type="submit" class="{% if status == 'cancelled' %}button danger{% else %}button{% endif %}">
+          {{ status|capfirst }}
+        </button>
+      </form>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

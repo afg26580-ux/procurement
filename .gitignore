@@ -1,0 +1,7 @@
+.pylibs/
+.playwright/
+.screenshots/
+__pycache__/
+*.py[cod]
+db.sqlite3
+server.log

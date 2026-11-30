@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#072949">
+  <title>Procurement | Login</title>
+  <link rel="stylesheet" href="{% static 'purchasing/style.css' %}">
+</head>
+<body class="login-body">
+  <section class="login-shell">
+    <article class="login-panel">
+      <img class="login-logo" src="{% static 'purchasing/pms-logo.svg' %}" alt="PMS Offshore">
+      <p class="login-label">Internal Access</p>
+      <h1>Welcome Back</h1>
+      <p class="login-subtitle">Sign in with your employee ID and company password to access the procurement workspace.</p>
+
+      <form method="post" class="stack" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <p class="login-error">{{ form.non_field_errors.0 }}</p>
+        {% endif %}
+
+        <label>
+          Employee ID
+          {{ form.username }}
+          {% if form.username.errors %}<span class="login-error">{{ form.username.errors.0 }}</span>{% endif %}
+        </label>
+
+        <label>
+          Password
+          {{ form.password }}
+          {% if form.password.errors %}<span class="login-error">{{ form.password.errors.0 }}</span>{% endif %}
+        </label>
+
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit">Sign In</button>
+      </form>
+    </article>
+  </section>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}Vendors{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Vendor directory</p>
+    <h1>Vendors</h1>
+    <p class="hero-copy">Suppliers used across purchase orders, with their order volume and total spend.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
+    <a class="button secondary" href="{% url 'purchasing:order_create' %}">New purchase order</a>
+  </div>
+</section>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Email</th><th>Phone</th><th class="num">Orders</th><th class="num">Total spend</th></tr>
+  </thead>
+  <tbody>
+    {% for vendor in vendors %}
+      <tr>
+        <td>{{ vendor.name }}</td>
+        <td>{{ vendor.email|default:"—" }}</td>
+        <td>{{ vendor.phone|default:"—" }}</td>
+        <td class="num">{{ vendor.order_count }}</td>
+        <td class="num">${{ vendor.order_total|default:0|floatformat:2 }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="empty">No vendors yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,69 @@
+# Procurement
+
+Django procurement workspace for Petroleum Marine Services, styled after the
+PMS Drive dashboard and login design.
+
+## Login
+
+The first page is `http://127.0.0.1:8000/login/`; every other page requires
+sign-in. A local development account exists:
+
+- Employee ID: `admin`
+- Password: `Procurement#2026`
+
+Change it with `python3 manage.py changepassword admin`. To create your own
+account, run `python3 manage.py createsuperuser`.
+
+## Modules
+
+The navbar contains:
+
+| Module | Route | State |
+| --- | --- | --- |
+| RFQ | `/rfq/` | Placeholder |
+| Foreign Purchasing | `/foreign-purchasing/` | Placeholder |
+| Local Purchasing | `/` | Purchase order list |
+| Vendor List | `/vendor-list/` | Working vendor list |
+| Foreign Follow-up | `/foreign-follow-up/` | Placeholder |
+| Local Follow-up | `/local-follow-up/` | Placeholder |
+| Market Purchasing | `/market-purchasing/` | Placeholder |
+| Reports | `/reports/` | Placeholder |
+| Statistics | `/statistics/` | Placeholder |
+
+Local Purchasing currently holds the purchase-order demo (list, create, detail,
+and status transitions). Placeholder modules use the shared theme and are ready
+for their real fields and workflows.
+
+## Design system
+
+Matched from PMS Drive (login and dashboard):
+
+- Navy `#072949`, deep `#031b33`, sea `#0e5f95`, gold `#f2ae2e`
+- Surface `#f2f7fc`, line `#d6e2ef`, ink `#0f2035`, muted `#5a6d82`
+- Roboto for UI, IBM Plex Mono for code
+- Login: soft blue-to-cream gradient, 460px white card with 22px radius and
+  `0 22px 44px #031b331f` shadow, uppercase sea section label
+- App: sage-to-blue page gradient, white header with navy active nav pill,
+  pastel stat cards, white rounded panels, light footer
+- The PMS Offshore logo is stored locally at
+  `purchasing/static/purchasing/pms-logo.svg` (replace it when branding changes)
+
+## Run
+
+Dependencies are installed in the local `.pylibs` folder (this machine has no
+`python3-venv`):
+
+```bash
+export PYTHONPATH=.pylibs
+python3 manage.py migrate
+python3 manage.py seed_demo          # optional demo vendors/orders
+python3 manage.py runserver 127.0.0.1:8000
+```
+
+Open http://127.0.0.1:8000/ and sign in. The Django admin is at `/admin/`.
+
+## Layout
+
+- `config/` – project settings, root URLs, login/logout routes
+- `purchasing/` – models, forms, views, templates, admin, seed command
+- `db.sqlite3` – local SQLite database (gitignored)

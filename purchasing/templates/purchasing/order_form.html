@@ -1,0 +1,18 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <p class="breadcrumb"><a href="{{ cancel_url }}">&larr; {{ cancel_label }}</a></p>
+  <h1>{{ title }}</h1>
+  <form method="post" class="form">
+  {% csrf_token %}
+  {{ form.as_p }}
+    <div class="actions">
+      <button type="submit" class="button">Save</button>
+      <a class="button secondary" href="{{ cancel_url }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

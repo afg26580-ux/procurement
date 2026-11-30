@@ -1,0 +1,18 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Procurement module</p>
+    <h1>{{ title }}</h1>
+    <p class="hero-copy">{{ description }}</p>
+  </div>
+</section>
+
+<section class="empty-panel">
+  <p class="empty-title">No records yet</p>
+  <p class="empty-copy">This module is staged for its workflow and fields. Tell me what belongs here and I will build it.</p>
+</section>
+{% endblock %}

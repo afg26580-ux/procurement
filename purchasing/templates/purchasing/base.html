@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#072949">
+  <title>{% block title %}Procurement{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'purchasing/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'purchasing:order_list' %}">
+      <img src="{% static 'purchasing/pms-logo.svg' %}" alt="" class="brand-mark">
+      <span class="brand-text">
+        <strong>PMS Offshore</strong>
+        <span>Petroleum Marine Services</span>
+        <em>Procurement workspace</em>
+      </span>
+    </a>
+
+    {% with u=request.resolver_match.url_name %}
+    <nav class="main-nav">
+      <a class="nav-link{% if u == 'rfq' %} active{% endif %}"
+         href="{% url 'purchasing:rfq' %}">RFQ</a>
+      <a class="nav-link{% if u == 'foreign_purchasing' %} active{% endif %}"
+         href="{% url 'purchasing:foreign_purchasing' %}">Foreign Purchasing</a>
+      <a class="nav-link{% if u == 'order_list' or u == 'order_detail' or u == 'order_create' %} active{% endif %}"
+         href="{% url 'purchasing:order_list' %}">Local Purchasing</a>
+      <a class="nav-link{% if u == 'vendor_list' or u == 'vendor_create' %} active{% endif %}"
+         href="{% url 'purchasing:vendor_list' %}">Vendor List</a>
+      <a class="nav-link{% if u == 'foreign_followup' %} active{% endif %}"
+         href="{% url 'purchasing:foreign_followup' %}">Foreign Follow-up</a>
+      <a class="nav-link{% if u == 'local_followup' %} active{% endif %}"
+         href="{% url 'purchasing:local_followup' %}">Local Follow-up</a>
+      <a class="nav-link{% if u == 'market_purchasing' %} active{% endif %}"
+         href="{% url 'purchasing:market_purchasing' %}">Market Purchasing</a>
+      <a class="nav-link{% if u == 'reports' %} active{% endif %}"
+         href="{% url 'purchasing:reports' %}">Reports</a>
+      <a class="nav-link{% if u == 'statistics' %} active{% endif %}"
+         href="{% url 'purchasing:statistics' %}">Statistics</a>
+    </nav>
+    {% endwith %}
+
+    {% if user.is_authenticated %}
+      <div class="userbox">
+        <span class="user-chip">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-outline">Logout</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Petroleum Marine Services</strong>
+      <p>Offshore procurement workspace, controlled and secure.</p>
+    </div>
+    <div class="footer-right">
+      <p>PMS internal use only</p>
+    </div>
+  </footer>
+</body>
+</html>
