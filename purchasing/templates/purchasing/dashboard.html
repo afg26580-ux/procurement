@@ -1,0 +1,90 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Procurement analytics</p>
+    <h1>My Dashboard</h1>
+    <p class="hero-copy">Track purchase orders, committed spend, supplier coverage, and current activity in one view.</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="{% url 'purchasing:order_create' %}">New purchase order</a>
+    <a class="button secondary" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <span class="card-label">Total orders</span>
+    <span class="card-value">{{ total_orders }}</span>
+    <span class="card-sub">All purchase orders</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Committed spend</span>
+    <span class="card-value">${{ committed|floatformat:2 }}</span>
+    <span class="card-sub">Draft, submitted, and approved</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Vendors</span>
+    <span class="card-value">{{ vendor_count }}</span>
+    <span class="card-sub">Suppliers in the directory</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Awaiting approval</span>
+    <span class="card-value">{{ awaiting_count }}</span>
+    <span class="card-sub">Submitted orders</span>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <article class="panel">
+    <h2>Open Orders</h2>
+    <p class="panel-note">Share of orders still in progress</p>
+    <div class="donut-wrap">
+      <div class="donut" style="background: conic-gradient(#072949 0 {{ open_pct }}%, #e8eff7 {{ open_pct }}% 100%);">
+        <div class="donut-inner">
+          <span class="donut-value">{{ open_pct }}%</span>
+          <span class="donut-label">Open</span>
+        </div>
+      </div>
+    </div>
+    <p class="panel-foot">{{ open_count }} of {{ total_orders }} orders open</p>
+  </article>
+
+  <article class="panel">
+    <h2>Orders by Status</h2>
+    <p class="panel-note">Distribution across the purchasing workflow</p>
+    <div class="bars">
+      {% for row in status_rows %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>Recent Orders</h2>
+    <p class="panel-note">Latest purchase order activity</p>
+    <ul class="recent-list">
+      {% for order in recent_orders %}
+        <li>
+          <a class="recent-item" href="{{ order.get_absolute_url }}">
+            <span class="recent-main">
+              <span class="recent-number">{{ order.number }}</span>
+              <span class="recent-vendor">{{ order.vendor.name }}</span>
+            </span>
+            <span class="recent-amount">${{ order.amount|floatformat:2 }}</span>
+          </a>
+        </li>
+      {% empty %}
+        <li class="recent-empty">No purchase orders yet.</li>
+      {% endfor %}
+    </ul>
+    <a class="panel-link" href="{% url 'purchasing:order_list' %}">View all orders</a>
+  </article>
+</section>
+{% endblock %}

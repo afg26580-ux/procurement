@@ -8,6 +8,47 @@ from django.urls import reverse
 from .forms import PurchaseOrderForm, VendorForm
 from .models import PurchaseOrder, Vendor
 
+OPEN_STATUSES = [
+    PurchaseOrder.Status.DRAFT,
+    PurchaseOrder.Status.SUBMITTED,
+    PurchaseOrder.Status.APPROVED,
+]
+
+
+@login_required
+def dashboard(request):
+    orders = PurchaseOrder.objects.all()
+    total_orders = orders.count()
+    open_orders = orders.filter(status__in=OPEN_STATUSES)
+    open_count = open_orders.count()
+    committed = open_orders.aggregate(total=Sum("amount"))["total"] or 0
+
+    counts = {
+        row["status"]: row["count"]
+        for row in orders.values("status").annotate(count=Count("id"))
+    }
+    max_count = max(counts.values(), default=0)
+    status_rows = [
+        {
+            "label": label,
+            "count": counts.get(value, 0),
+            "pct": round(counts.get(value, 0) / max_count * 100) if max_count else 0,
+        }
+        for value, label in PurchaseOrder.Status.choices
+    ]
+
+    context = {
+        "total_orders": total_orders,
+        "open_count": open_count,
+        "open_pct": round(open_count / total_orders * 100) if total_orders else 0,
+        "committed": committed,
+        "vendor_count": Vendor.objects.count(),
+        "awaiting_count": counts.get(PurchaseOrder.Status.SUBMITTED, 0),
+        "status_rows": status_rows,
+        "recent_orders": orders.select_related("vendor")[:4],
+    }
+    return render(request, "purchasing/dashboard.html", context)
+
 
 @login_required
 def order_list(request):

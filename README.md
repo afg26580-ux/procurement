@@ -20,9 +20,10 @@ The navbar contains:
 
 | Module | Route | State |
 | --- | --- | --- |
+| Dashboard | `/` | Order, spend, and vendor overview |
 | RFQ | `/rfq/` | Placeholder |
 | Foreign Purchasing | `/foreign-purchasing/` | Placeholder |
-| Local Purchasing | `/` | Purchase order list |
+| Local Purchasing | `/local-purchasing/` | Purchase order list |
 | Vendor List | `/vendor-list/` | Working vendor list |
 | Foreign Follow-up | `/foreign-follow-up/` | Placeholder |
 | Local Follow-up | `/local-follow-up/` | Placeholder |
@@ -30,9 +31,11 @@ The navbar contains:
 | Reports | `/reports/` | Placeholder |
 | Statistics | `/statistics/` | Placeholder |
 
-Local Purchasing currently holds the purchase-order demo (list, create, detail,
-and status transitions). Placeholder modules use the shared theme and are ready
-for their real fields and workflows.
+The Dashboard at `/` summarizes open orders, committed spend, vendors, orders
+awaiting approval, status distribution, and recent activity. Local Purchasing
+holds the purchase-order demo (list, create, detail, and status transitions).
+Placeholder modules use the shared theme and are ready for their real fields
+and workflows.
 
 ## Design system
 
