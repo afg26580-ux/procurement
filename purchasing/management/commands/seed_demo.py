@@ -7,18 +7,18 @@ from purchasing.models import PurchaseOrder, Vendor
 
 
 class Command(BaseCommand):
-    help = "Create demo vendors and purchase orders (safe to run twice)."
+    help = "إنشاء موردين وأوامر شراء تجريبية (يمكن تشغيله أكثر من مرة بأمان)."
 
     def handle(self, *args, **options):
         if PurchaseOrder.objects.exists():
-            self.stdout.write("Demo data already present, nothing to seed.")
+            self.stdout.write("البيانات التجريبية موجودة بالفعل، لا يوجد ما يُضاف.")
             return
 
         vendors = {}
         for supplier_id, name, email, phone in [
-            ("DEMO-0001", "Northwind Supplies", "sales@northwind.example", "+1 555 0101"),
-            ("DEMO-0002", "Acme Industrial", "orders@acme.example", "+1 555 0142"),
-            ("DEMO-0003", "Bluepeak Logistics", "hello@bluepeak.example", "+1 555 0198"),
+            ("DEMO-0001", "مؤسسة نورث ويند للتوريدات", "sales@northwind.example", "+1 555 0101"),
+            ("DEMO-0002", "شركة أكمي الصناعية", "orders@acme.example", "+1 555 0142"),
+            ("DEMO-0003", "شركة بلوبيك للخدمات اللوجستية", "hello@bluepeak.example", "+1 555 0198"),
         ]:
             vendor, _ = Vendor.objects.get_or_create(
                 supplier_id=supplier_id,
@@ -28,15 +28,15 @@ class Command(BaseCommand):
 
         today = date.today()
         demo_orders = [
-            ("Northwind Supplies", "Office chairs and monitor arms", "1850.00",
+            ("مؤسسة نورث ويند للتوريدات", "كراسي مكتب وأذرع شاشات", "1850.00",
              PurchaseOrder.Status.DRAFT, today + timedelta(days=14)),
-            ("Acme Industrial", "Packaging materials, Q4 restock", "4320.50",
+            ("شركة أكمي الصناعية", "مواد تغليف، توريد الربع الأخير", "4320.50",
              PurchaseOrder.Status.SUBMITTED, today + timedelta(days=7)),
-            ("Bluepeak Logistics", "Freight for inbound shipment", "975.00",
+            ("شركة بلوبيك للخدمات اللوجستية", "شحن الشحنة الواردة", "975.00",
              PurchaseOrder.Status.APPROVED, today + timedelta(days=3)),
-            ("Northwind Supplies", "Printer consumables", "240.75",
+            ("مؤسسة نورث ويند للتوريدات", "مستلزمات الطابعات", "240.75",
              PurchaseOrder.Status.RECEIVED, today - timedelta(days=10)),
-            ("Acme Industrial", "Safety gloves and goggles", "612.00",
+            ("شركة أكمي الصناعية", "قفازات ونظارات أمان", "612.00",
              PurchaseOrder.Status.CANCELLED, today - timedelta(days=20)),
         ]
 
@@ -49,4 +49,4 @@ class Command(BaseCommand):
                 needed_by=needed_by,
             )
 
-        self.stdout.write(self.style.SUCCESS(f"Seeded {len(demo_orders)} purchase orders."))
+        self.stdout.write(self.style.SUCCESS(f"تمت إضافة {len(demo_orders)} أمر شراء."))

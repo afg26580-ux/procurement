@@ -1,0 +1,3129 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PMS Procurement\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 12:44+0000\n"
+"PO-Revision-Date: 2026-12-01 00:00+0000\n"
+"Last-Translator: PMS IT <it@pms.eg>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: purchasing/forms.py:20
+msgid "يرجى إدخال رقم موظف وكلمة مرور صحيحين. تنبيه: الحقلان حساسان لحالة الأحرف."
+msgstr "Please enter a valid employee number and password. Note: both fields are case-sensitive."
+
+#: purchasing/forms.py:22
+msgid "هذا الحساب غير نشط."
+msgstr "This account is inactive."
+
+#: purchasing/forms.py:26 purchasing/templates/registration/login.html:26
+msgid "رقم الموظف"
+msgstr "Employee number"
+
+#: purchasing/forms.py:28
+msgid "أدخل رقم الموظف"
+msgstr "Enter your employee number"
+
+#: purchasing/forms.py:32 purchasing/templates/registration/login.html:32
+msgid "كلمة المرور"
+msgstr "Password"
+
+#: purchasing/forms.py:34
+msgid "أدخل كلمة المرور"
+msgstr "Enter your password"
+
+#: purchasing/forms.py:122 purchasing/forms.py:133 purchasing/forms.py:401
+#: purchasing/forms.py:405 purchasing/forms.py:514
+msgid "بدون"
+msgstr "None"
+
+#: purchasing/forms.py:143
+msgid "لا يمكن أن يكون المبلغ سالبًا."
+msgstr "The amount cannot be negative."
+
+#: purchasing/forms.py:152 purchasing/views.py:513
+msgid "بيانات التسجيل"
+msgstr "Registration data"
+
+#: purchasing/forms.py:175 purchasing/views.py:536
+msgid "بيانات التواصل"
+msgstr "Contact data"
+
+#: purchasing/forms.py:195 purchasing/views.py:556
+msgid "المستندات والتواريخ"
+msgstr "Documents and dates"
+
+#: purchasing/forms.py:208 purchasing/models.py:322
+#: purchasing/templates/purchasing/operation_print.html:39
+#: purchasing/templates/purchasing/operation_vendors.html:201
+#: purchasing/templates/purchasing/vendor_form.html:146
+#: purchasing/templates/purchasing/vendor_form.html:212
+#: purchasing/templates/purchasing/vendor_form.html:222 purchasing/views.py:574
+#: purchasing/views.py:576
+msgid "الوكيل"
+msgstr "Agent"
+
+#: purchasing/forms.py:227
+msgid "الحالة والملاحظات"
+msgstr "Status and notes"
+
+#: purchasing/forms.py:329
+msgid "كود المورد مطلوب."
+msgstr "Vendor code is required."
+
+#: purchasing/forms.py:412
+msgid "لا يمكن أن تكون القيمة التقديرية سالبة."
+msgstr "The estimated value cannot be negative."
+
+#: purchasing/models.py:13 purchasing/models.py:149
+msgid "النوع"
+msgstr "Type"
+
+#: purchasing/models.py:17 purchasing/models.py:249
+#: purchasing/templates/purchasing/vendor_form.html:126
+#: purchasing/templates/purchasing/vendor_list.html:56
+#: purchasing/templates/purchasing/vendor_list.html:211 purchasing/views.py:518
+msgid "نوع الكراسة"
+msgstr "Booklet type"
+
+#: purchasing/models.py:18
+msgid "أنواع الكراسات"
+msgstr "Booklet types"
+
+#: purchasing/models.py:27 purchasing/models.py:103 purchasing/models.py:135
+#: purchasing/models.py:464
+#: purchasing/templates/purchasing/operation_vendors.html:269
+#: purchasing/templates/purchasing/order_list.html:43
+#: purchasing/templates/purchasing/order_list.html:76
+#: purchasing/templates/purchasing/task_request_detail.html:36
+#: purchasing/templates/purchasing/vendor_detail.html:121
+#: purchasing/views.py:602
+msgid "الحالة"
+msgstr "Status"
+
+#: purchasing/models.py:31 purchasing/models.py:253
+#: purchasing/templates/purchasing/operation_print.html:38
+#: purchasing/templates/purchasing/reports.html:133
+#: purchasing/templates/purchasing/vendor_form.html:130
+#: purchasing/templates/purchasing/vendor_list.html:65
+#: purchasing/templates/purchasing/vendor_list.html:207 purchasing/views.py:519
+msgid "موقف التسجيل"
+msgstr "Registration status"
+
+#: purchasing/models.py:32
+msgid "مواقف التسجيل"
+msgstr "Registration statuses"
+
+#: purchasing/models.py:41 purchasing/models.py:257
+#: purchasing/templates/purchasing/vendor_detail.html:65
+#: purchasing/views.py:521
+msgid "التصنيف"
+msgstr "Category"
+
+#: purchasing/models.py:45
+msgid "تصنيف المورد"
+msgstr "Vendor category"
+
+#: purchasing/models.py:46
+msgid "تصنيفات الموردين"
+msgstr "Vendor categories"
+
+#: purchasing/models.py:53 purchasing/models.py:57 purchasing/models.py:261
+#: purchasing/templates/purchasing/vendor_list.html:83 purchasing/views.py:523
+msgid "الدولة"
+msgstr "Country"
+
+#: purchasing/models.py:58
+msgid "الدول"
+msgstr "Countries"
+
+#: purchasing/models.py:75 purchasing/models.py:318 purchasing/models.py:443
+#: purchasing/models.py:599 purchasing/models.py:751
+#: purchasing/templates/purchasing/operation_vendors.html:40
+#: purchasing/templates/purchasing/operation_vendors.html:271
+#: purchasing/templates/purchasing/order_list.html:49
+#: purchasing/templates/purchasing/reports.html:57
+#: purchasing/templates/purchasing/reports.html:78 purchasing/views.py:570
+#: purchasing/views.py:1535
+msgid "العملة"
+msgstr "Currency"
+
+#: purchasing/models.py:79 purchasing/templates/purchasing/vendor_form.html:110
+msgid "عملة رأس المال"
+msgstr "Capital currency"
+
+#: purchasing/models.py:80
+msgid "عملات رأس المال"
+msgstr "Capital currencies"
+
+#: purchasing/models.py:89 purchasing/models.py:268 purchasing/views.py:531
+msgid "المنطقة الحرة"
+msgstr "Free zone"
+
+#: purchasing/models.py:93 purchasing/templates/purchasing/vendor_form.html:154
+msgid "منطقة حرة"
+msgstr "Free zone"
+
+#: purchasing/models.py:94
+msgid "المناطق الحرة"
+msgstr "Free zones"
+
+#: purchasing/models.py:107
+msgid "حالة الاعتماد A"
+msgstr "A-certification status"
+
+#: purchasing/models.py:108
+msgid "حالات الاعتماد A"
+msgstr "A-certification statuses"
+
+#: purchasing/models.py:121
+msgid "المسجل"
+msgstr "Data registrar"
+
+#: purchasing/models.py:125 purchasing/models.py:276
+#: purchasing/templates/purchasing/vendor_form.html:158 purchasing/views.py:530
+msgid "مسجل البيانات"
+msgstr "Data registrar"
+
+#: purchasing/models.py:126
+msgid "مسجلو البيانات"
+msgstr "Data registrars"
+
+#: purchasing/models.py:139 purchasing/models.py:284
+#: purchasing/templates/purchasing/vendor_form.html:134 purchasing/views.py:520
+msgid "موقف التسجيل (قديم)"
+msgstr "Legacy registration status"
+
+#: purchasing/models.py:140
+msgid "مواقف التسجيل القديمة"
+msgstr "Legacy registration statuses"
+
+#: purchasing/models.py:153 purchasing/models.py:365
+#: purchasing/templates/purchasing/vendor_form.html:266
+msgid "نوع التسجيل"
+msgstr "Registration type"
+
+#: purchasing/models.py:154
+msgid "أنواع التسجيل"
+msgstr "Registration types"
+
+#: purchasing/models.py:163 purchasing/models.py:369
+#: purchasing/templates/purchasing/vendor_detail.html:65
+msgid "الصفة"
+msgstr "Capacity"
+
+#: purchasing/models.py:167
+#: purchasing/templates/purchasing/vendor_form.html:265
+msgid "صفة التسجيل"
+msgstr "Registration capacity"
+
+#: purchasing/models.py:168
+msgid "صفات التسجيل"
+msgstr "Registration capacities"
+
+#: purchasing/models.py:177 purchasing/models.py:378
+#: purchasing/templates/purchasing/vendor_detail.html:65
+#: purchasing/templates/purchasing/vendor_form.html:264
+msgid "المنشأ"
+msgstr "Origin"
+
+#: purchasing/models.py:181
+msgid "منشأ البضاعة"
+msgstr "Origin"
+
+#: purchasing/models.py:182
+msgid "منشآت البضائع"
+msgstr "Origins"
+
+#: purchasing/models.py:191 purchasing/models.py:195 purchasing/models.py:374
+#: purchasing/templates/purchasing/vendor_form.html:263
+msgid "بلد المنشأ"
+msgstr "Country of origin"
+
+#: purchasing/models.py:196
+msgid "بلدان المنشأ"
+msgstr "Origin countries"
+
+#: purchasing/models.py:205 purchasing/models.py:227
+#: purchasing/templates/purchasing/vendor_detail.html:65
+msgid "الكود"
+msgstr "Code"
+
+#: purchasing/models.py:206 purchasing/models.py:228 purchasing/models.py:246
+#: purchasing/views.py:516
+msgid "الاسم بالعربية"
+msgstr "Arabic name"
+
+#: purchasing/models.py:207 purchasing/models.py:229 purchasing/models.py:247
+#: purchasing/views.py:517
+msgid "الاسم بالإنجليزية"
+msgstr "English name"
+
+#: purchasing/models.py:211
+msgid "نشاط رئيسي"
+msgstr "Main activity"
+
+#: purchasing/models.py:212
+msgid "الأنشطة الرئيسية"
+msgstr "Main activities"
+
+#: purchasing/models.py:223
+msgid "النشاط الرئيسي"
+msgstr "Main activity"
+
+#: purchasing/models.py:233
+msgid "نشاط"
+msgstr "Activity"
+
+#: purchasing/models.py:234
+#: purchasing/templates/purchasing/vendor_detail.html:43
+msgid "الأنشطة"
+msgstr "Activities"
+
+#: purchasing/models.py:245
+#: purchasing/templates/purchasing/operation_evaluation.html:29
+#: purchasing/templates/purchasing/operation_print.html:36
+#: purchasing/templates/purchasing/operation_vendors.html:198
+#: purchasing/templates/purchasing/reports.html:131
+#: purchasing/templates/purchasing/vendor_form.html:178 purchasing/views.py:515
+msgid "كود المورد"
+msgstr "Vendor code"
+
+#: purchasing/models.py:264 purchasing/templates/purchasing/vendor_form.html:46
+#: purchasing/templates/purchasing/vendor_form.html:122 purchasing/views.py:524
+msgid "رقم الكراسة"
+msgstr "Booklet number"
+
+#: purchasing/models.py:265
+#: purchasing/templates/purchasing/vendor_form.html:114 purchasing/views.py:525
+msgid "رقم اللجنة"
+msgstr "Committee number"
+
+#: purchasing/models.py:266
+#: purchasing/templates/purchasing/vendor_form.html:118 purchasing/views.py:526
+msgid "تاريخ اللجنة"
+msgstr "Committee date"
+
+#: purchasing/models.py:271
+#: purchasing/templates/purchasing/vendor_form.html:150 purchasing/views.py:532
+msgid "مستندات الوكالة"
+msgstr "Agency documents"
+
+#: purchasing/models.py:272 purchasing/models.py:486 purchasing/models.py:848
+#: purchasing/templates/purchasing/operation_vendors.html:111
+#: purchasing/templates/purchasing/operation_vendors.html:272
+#: purchasing/templates/purchasing/vendor_form.html:162 purchasing/views.py:528
+#: purchasing/views.py:1540
+msgid "رقم SAP"
+msgstr "SAP number"
+
+#: purchasing/models.py:273 purchasing/views.py:529
+msgid "مورد CD"
+msgstr "CD vendor"
+
+#: purchasing/models.py:274
+#: purchasing/templates/purchasing/vendor_form.html:174 purchasing/views.py:527
+msgid "اللجنة"
+msgstr "Committee"
+
+#: purchasing/models.py:280 purchasing/models.py:402
+msgid "معتمد"
+msgstr "Certified"
+
+#: purchasing/models.py:287 purchasing/views.py:503
+msgid "مسجل محليًا"
+msgstr "Registered locally"
+
+#: purchasing/models.py:288 purchasing/views.py:505
+msgid "مسجل بالخارج"
+msgstr "Registered abroad"
+
+#: purchasing/models.py:289
+#: purchasing/templates/purchasing/vendor_detail.html:23
+#: purchasing/templates/purchasing/vendor_form.html:188 purchasing/views.py:507
+msgid "موقوف"
+msgstr "Suspended"
+
+#: purchasing/models.py:290
+#: purchasing/templates/purchasing/vendor_detail.html:24
+#: purchasing/templates/purchasing/vendor_form.html:191 purchasing/views.py:509
+msgid "مشطوب"
+msgstr "Struck off"
+
+#: purchasing/models.py:292 purchasing/views.py:538
+msgid "البريد الإلكتروني"
+msgstr "Email"
+
+#: purchasing/models.py:293 purchasing/views.py:539 purchasing/views.py:587
+msgid "بريد إلكتروني ٢"
+msgstr "Email 2"
+
+#: purchasing/models.py:294 purchasing/views.py:540 purchasing/views.py:588
+msgid "بريد إلكتروني ٣"
+msgstr "Email 3"
+
+#: purchasing/models.py:295 purchasing/views.py:541 purchasing/views.py:577
+msgid "هاتف ١"
+msgstr "Phone 1"
+
+#: purchasing/models.py:296 purchasing/views.py:542 purchasing/views.py:578
+msgid "هاتف ٢"
+msgstr "Phone 2"
+
+#: purchasing/models.py:297 purchasing/views.py:543 purchasing/views.py:579
+msgid "هاتف ٣"
+msgstr "Phone 3"
+
+#: purchasing/models.py:298 purchasing/views.py:544 purchasing/views.py:580
+msgid "محمول ١"
+msgstr "Mobile 1"
+
+#: purchasing/models.py:299 purchasing/views.py:545 purchasing/views.py:581
+msgid "محمول ٢"
+msgstr "Mobile 2"
+
+#: purchasing/models.py:300 purchasing/views.py:546 purchasing/views.py:582
+msgid "محمول ٣"
+msgstr "Mobile 3"
+
+#: purchasing/models.py:301 purchasing/views.py:547 purchasing/views.py:583
+msgid "فاكس ١"
+msgstr "Fax 1"
+
+#: purchasing/models.py:302 purchasing/views.py:548 purchasing/views.py:584
+msgid "فاكس ٢"
+msgstr "Fax 2"
+
+#: purchasing/models.py:303
+#: purchasing/templates/purchasing/operation_print.html:43
+#: purchasing/templates/purchasing/operation_vendors.html:205
+#: purchasing/templates/purchasing/vendor_form.html:209
+#: purchasing/templates/purchasing/vendor_list.html:231 purchasing/views.py:550
+#: purchasing/views.py:589
+msgid "العنوان"
+msgstr "Address"
+
+#: purchasing/models.py:304 purchasing/views.py:549
+msgid "الموقع الإلكتروني"
+msgstr "Website"
+
+#: purchasing/models.py:305 purchasing/views.py:551
+msgid "مسؤول التواصل"
+msgstr "Contact person"
+
+#: purchasing/models.py:306 purchasing/views.py:552
+msgid "اسم المالك"
+msgstr "Owner name"
+
+#: purchasing/models.py:308 purchasing/views.py:558
+msgid "رقم السجل التجاري"
+msgstr "Trade register number"
+
+#: purchasing/models.py:309 purchasing/templates/purchasing/reports.html:134
+#: purchasing/views.py:559
+msgid "انتهاء السجل التجاري"
+msgstr "Trade register expiry"
+
+#: purchasing/models.py:310 purchasing/views.py:560
+msgid "رقم البطاقة الضريبية"
+msgstr "Tax card number"
+
+#: purchasing/models.py:311 purchasing/templates/purchasing/reports.html:135
+#: purchasing/views.py:561
+msgid "انتهاء البطاقة الضريبية"
+msgstr "Tax card expiry"
+
+#: purchasing/models.py:312 purchasing/views.py:562
+msgid "رقم ضريبة القيمة المضافة"
+msgstr "VAT number"
+
+#: purchasing/models.py:313 purchasing/views.py:563
+msgid "انتهاء ضريبة القيمة المضافة"
+msgstr "VAT expiry"
+
+#: purchasing/models.py:315 purchasing/views.py:567 purchasing/views.py:569
+msgid "رأس المال"
+msgstr "Capital"
+
+#: purchasing/models.py:323
+#: purchasing/templates/purchasing/vendor_form.html:225
+msgid "عنوان الوكيل"
+msgstr "Agent address"
+
+#: purchasing/models.py:324
+msgid "هاتف الوكيل ١"
+msgstr "Agent phone 1"
+
+#: purchasing/models.py:325
+msgid "هاتف الوكيل ٢"
+msgstr "Agent phone 2"
+
+#: purchasing/models.py:326
+msgid "هاتف الوكيل ٣"
+msgstr "Agent phone 3"
+
+#: purchasing/models.py:327
+msgid "محمول الوكيل ١"
+msgstr "Agent mobile 1"
+
+#: purchasing/models.py:328
+msgid "محمول الوكيل ٢"
+msgstr "Agent mobile 2"
+
+#: purchasing/models.py:329
+msgid "محمول الوكيل ٣"
+msgstr "Agent mobile 3"
+
+#: purchasing/models.py:330
+msgid "فاكس الوكيل ١"
+msgstr "Agent fax 1"
+
+#: purchasing/models.py:331
+msgid "فاكس الوكيل ٢"
+msgstr "Agent fax 2"
+
+#: purchasing/models.py:332
+msgid "فاكس الوكيل ٣"
+msgstr "Agent fax 3"
+
+#: purchasing/models.py:333
+msgid "بريد الوكيل ١"
+msgstr "Agent email 1"
+
+#: purchasing/models.py:334
+msgid "بريد الوكيل ٢"
+msgstr "Agent email 2"
+
+#: purchasing/models.py:335
+msgid "بريد الوكيل ٣"
+msgstr "Agent email 3"
+
+#: purchasing/models.py:337 purchasing/models.py:382 purchasing/models.py:687
+#: purchasing/models.py:701 purchasing/models.py:978
+#: purchasing/templates/purchasing/operation_evaluation.html:43
+#: purchasing/templates/purchasing/vendor_form.html:231
+#: purchasing/templates/purchasing/vendor_form.html:267 purchasing/views.py:593
+#: purchasing/views.py:595
+msgid "ملاحظات"
+msgstr "Notes"
+
+#: purchasing/models.py:338
+#: purchasing/templates/purchasing/vendor_form.html:235 purchasing/views.py:596
+msgid "ملاحظات خاصة"
+msgstr "Special notes"
+
+#: purchasing/models.py:339 purchasing/views.py:597
+msgid "ملاحظات ٢"
+msgstr "Notes 2"
+
+#: purchasing/models.py:340 purchasing/models.py:980
+msgid "تاريخ الإضافة"
+msgstr "Created on"
+
+#: purchasing/models.py:344
+msgid "مورد"
+msgstr "Vendor"
+
+#: purchasing/models.py:345 purchasing/templates/purchasing/dashboard.html:37
+#: purchasing/views.py:929
+msgid "الموردون"
+msgstr "Vendors"
+
+#: purchasing/models.py:359 purchasing/models.py:430 purchasing/models.py:959
+#: purchasing/templates/purchasing/operation_vendors.html:268
+#: purchasing/templates/purchasing/order_list.html:74
+#: purchasing/templates/purchasing/task_request_detail.html:35
+#: purchasing/templates/purchasing/vendor_form.html:197
+#: purchasing/views.py:1533
+msgid "المورد"
+msgstr "Vendor"
+
+#: purchasing/models.py:362
+#: purchasing/templates/purchasing/vendor_detail.html:65
+msgid "النشاط"
+msgstr "Activity"
+
+#: purchasing/models.py:372
+#: purchasing/templates/purchasing/vendor_detail.html:65
+msgid "العلامة التجارية"
+msgstr "Brand"
+
+#: purchasing/models.py:381
+#: purchasing/templates/purchasing/vendor_detail.html:79
+msgid "المصنع الأصلي"
+msgstr "Original factory"
+
+#: purchasing/models.py:386
+msgid "نشاط مورد"
+msgstr "Vendor activity"
+
+#: purchasing/models.py:387
+msgid "أنشطة الموردين"
+msgstr "Vendor activities"
+
+#: purchasing/models.py:400
+msgid "مسودة"
+msgstr "Draft"
+
+#: purchasing/models.py:401
+msgid "مقدَّم"
+msgstr "Submitted"
+
+#: purchasing/models.py:403 purchasing/templates/purchasing/dashboard.html:29
+msgid "مستلم"
+msgstr "Received"
+
+#: purchasing/models.py:404
+msgid "ملغي"
+msgstr "Cancelled"
+
+#: purchasing/models.py:416 purchasing/models.py:738
+#, fuzzy
+#| msgid "فئة المورد"
+msgid "معرف المصدر"
+msgstr "Vendor class"
+
+#: purchasing/models.py:417
+#: purchasing/templates/purchasing/operation_vendors.html:265
+#: purchasing/templates/purchasing/order_list.html:70
+#: purchasing/templates/purchasing/task_request_detail.html:33
+#: purchasing/templates/purchasing/vendor_detail.html:121
+msgid "الرقم"
+msgstr "Number"
+
+#: purchasing/models.py:420 purchasing/models.py:741 purchasing/models.py:955
+#: purchasing/templates/purchasing/dashboard.html:99
+#: purchasing/templates/purchasing/operation_vendors.html:33
+#: purchasing/templates/purchasing/operation_vendors.html:200
+#: purchasing/templates/purchasing/reports.html:99
+#: purchasing/templates/purchasing/task_request_list.html:72
+#: purchasing/templates/purchasing/vendor_detail.html:94
+msgid "رقم العملية"
+msgstr "Operation number"
+
+#: purchasing/models.py:426
+#: purchasing/templates/purchasing/operation_vendors.html:266
+#: purchasing/templates/purchasing/task_request_detail.html:34
+#: purchasing/views.py:1530
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "رقم أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:427 purchasing/views.py:1531
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "تاريخ أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:436
+#: purchasing/templates/purchasing/operation_evaluation.html:30
+#: purchasing/templates/purchasing/reports.html:132
+#, fuzzy
+#| msgid "اسم المورد"
+msgid "أسم المورد"
+msgstr "Vendor name"
+
+#: purchasing/models.py:437 purchasing/views.py:1542
+msgid "الوصف"
+msgstr "Description"
+
+#: purchasing/models.py:439
+#: purchasing/templates/purchasing/operation_vendors.html:270
+#: purchasing/templates/purchasing/task_request_detail.html:37
+#: purchasing/templates/purchasing/vendor_detail.html:121
+#: purchasing/views.py:1534
+msgid "المبلغ"
+msgstr "Amount"
+
+#: purchasing/models.py:450 purchasing/views.py:1536
+#, fuzzy
+#| msgid "الاسم بالإنجليزية"
+msgid "المبلغ بالجنيه"
+msgstr "English name"
+
+#: purchasing/models.py:453 purchasing/views.py:1537
+#, fuzzy
+#| msgid "مسجل بالخارج"
+msgid "المبلغ بالدولار"
+msgstr "Registered abroad"
+
+#: purchasing/models.py:455 purchasing/views.py:1538
+#, fuzzy
+#| msgid "طريقة التنفيذ"
+msgid "طريقة الدفع"
+msgstr "Execution method"
+
+#: purchasing/models.py:458 purchasing/models.py:835
+#: purchasing/templates/purchasing/operation_vendors.html:74
+#: purchasing/views.py:1539
+msgid "إسم المتابع"
+msgstr "Follow-up officer"
+
+#: purchasing/models.py:465
+#: purchasing/templates/purchasing/vendor_detail.html:121
+#: purchasing/views.py:1555
+msgid "مطلوب بحلول"
+msgstr "Needed by"
+
+#: purchasing/models.py:468 purchasing/views.py:1548
+#, fuzzy
+#| msgid "تاريخ الاستلام"
+msgid "تاريخ فتح الإعتماد"
+msgstr "Received date"
+
+#: purchasing/models.py:469 purchasing/views.py:1549
+#, fuzzy
+#| msgid "تاريخ الاستلام"
+msgid "تاريخ إستلام الـ L/C"
+msgstr "Received date"
+
+#: purchasing/models.py:470 purchasing/views.py:1550
+#, fuzzy
+#| msgid "طريقة التنفيذ"
+msgid "طريقة الشحن"
+msgstr "Execution method"
+
+#: purchasing/models.py:471 purchasing/views.py:1551
+#, fuzzy
+#| msgid "مدة الطرح بالأيام"
+msgid "مدة التوريد بالأيام"
+msgstr "Tender period (days)"
+
+#: purchasing/models.py:472 purchasing/views.py:1552
+#, fuzzy
+#| msgid "تاريخ إعتماد لجنة البت"
+msgid "بداية إحتساب مدة التوريد"
+msgstr "Committee approval date"
+
+#: purchasing/models.py:473 purchasing/views.py:1553
+#, fuzzy
+#| msgid "تاريخ التسليم للتنفيذ"
+msgid "التاريخ المتوقع للتوريد"
+msgstr "Execution delivery date"
+
+#: purchasing/models.py:474 purchasing/views.py:1554
+#, fuzzy
+#| msgid "تاريخ الفض المالى"
+msgid "تاريخ التوريد الفعلى"
+msgstr "Financial opening date"
+
+#: purchasing/models.py:475 purchasing/views.py:1556
+#, fuzzy
+#| msgid "تاريخ إعتماد لجنة البت"
+msgid "تاريخ إستلام مستندات الشحن"
+msgstr "Committee approval date"
+
+#: purchasing/models.py:476 purchasing/views.py:1557
+#, fuzzy
+#| msgid "تاريخ الإدخال"
+msgid "تاريخ التخليص"
+msgstr "Entered on"
+
+#: purchasing/models.py:477 purchasing/views.py:1558
+#, fuzzy
+#| msgid "تاريخ الإضافة"
+msgid "رقم إذن الإضافة"
+msgstr "Created on"
+
+#: purchasing/models.py:478 purchasing/views.py:1566
+#, fuzzy
+#| msgid "تاريخ الفض الفنى"
+msgid "تاريخ طلب الصرف"
+msgstr "Technical opening date"
+
+#: purchasing/models.py:479 purchasing/views.py:1567
+#, fuzzy
+#| msgid "تاريخ الفض المالى"
+msgid "تاريخ رد التأمين"
+msgstr "Financial opening date"
+
+#: purchasing/models.py:480 purchasing/models.py:974
+#: purchasing/templates/purchasing/operation_evaluation.html:39
+#: purchasing/views.py:1560
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "موقف التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:481 purchasing/views.py:1568
+#, fuzzy
+#| msgid "رقم العملية"
+msgid "رقم الشيك"
+msgstr "Operation number"
+
+#: purchasing/models.py:482 purchasing/views.py:1569
+#, fuzzy
+#| msgid "إسم المنفذ"
+msgid "إسم البنك"
+msgstr "Executor name"
+
+#: purchasing/models.py:483 purchasing/views.py:1570
+#, fuzzy
+#| msgid "تاريخ اللجنة"
+msgid "تاريخ الشيك"
+msgstr "Committee date"
+
+#: purchasing/models.py:484 purchasing/views.py:1559
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "مكان التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:485 purchasing/models.py:740 purchasing/models.py:979
+#, fuzzy
+#| msgid "الموقف العام"
+msgid "العام"
+msgstr "General position"
+
+#: purchasing/models.py:487
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "صورة أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:490
+#, fuzzy
+#| msgid "عدد العمليات المستلمة"
+msgid "تم توريد المهمات المطلوبة"
+msgstr "Received operations"
+
+#: purchasing/models.py:491
+#, fuzzy
+#| msgid "رقم ضريبة القيمة المضافة"
+msgid "تم توريد الكمية المطلوبة"
+msgstr "VAT number"
+
+#: purchasing/models.py:492
+#, fuzzy
+#| msgid "تم اعتماد المورد {}."
+msgid "تم التوريد فى الموعد المحدد"
+msgstr "Vendor {} was certified."
+
+#: purchasing/models.py:493
+#, fuzzy
+#| msgid "تاريخ التقرير الفنى النهائى"
+msgid "تم التوريد فى المكان المحدد"
+msgstr "Final technical report date"
+
+#: purchasing/models.py:494
+#, fuzzy
+#| msgid "تاريخ التقرير الفنى النهائى"
+msgid "تم التوريد مطابق للمواصفات"
+msgstr "Final technical report date"
+
+#: purchasing/models.py:495
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "تعبئة أمر التوريد سليمة"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:496
+#, fuzzy
+#| msgid "المستندات والتواريخ"
+msgid "إكتمال مستندات العملية والفاتورة"
+msgstr "Documents and dates"
+
+#: purchasing/models.py:498 purchasing/models.py:1020
+msgid "تاريخ الإنشاء"
+msgstr "Created at"
+
+#: purchasing/models.py:499 purchasing/models.py:889
+msgid "آخر تحديث"
+msgstr "Last updated"
+
+#: purchasing/models.py:503
+msgid "أمر شراء"
+msgstr "Purchase order"
+
+#: purchasing/models.py:504
+#: purchasing/templates/purchasing/vendor_detail.html:33
+#: purchasing/templates/purchasing/vendor_detail.html:118
+#: purchasing/templates/purchasing/vendor_list.html:242
+msgid "أوامر الشراء"
+msgstr "Purchase orders"
+
+#: purchasing/models.py:551 purchasing/models.py:795
+msgid "القطاع الرئيسي"
+msgstr "Main sector"
+
+#: purchasing/models.py:555
+msgid "قطاع رئيسي"
+msgstr "Main sector"
+
+#: purchasing/models.py:556
+msgid "القطاعات الرئيسية"
+msgstr "Main sectors"
+
+#: purchasing/models.py:563 purchasing/models.py:799
+msgid "الإدارة العامة"
+msgstr "General administration"
+
+#: purchasing/models.py:567
+msgid "إدارة عامة"
+msgstr "General administration"
+
+#: purchasing/models.py:568
+msgid "الإدارات العامة"
+msgstr "General administrations"
+
+#: purchasing/models.py:575 purchasing/models.py:803
+msgid "الإدارة"
+msgstr "Administration"
+
+#: purchasing/models.py:579
+msgid "إدارة"
+msgstr "Administration"
+
+#: purchasing/models.py:580
+msgid "الإدارات"
+msgstr "Administrations"
+
+#: purchasing/models.py:587 purchasing/models.py:807
+msgid "القسم"
+msgstr "Section"
+
+#: purchasing/models.py:591
+msgid "قسم"
+msgstr "Section"
+
+#: purchasing/models.py:592
+msgid "الأقسام"
+msgstr "Sections"
+
+#: purchasing/models.py:603
+msgid "عملة"
+msgstr "Currency"
+
+#: purchasing/models.py:604
+msgid "العملات"
+msgstr "Currencies"
+
+#: purchasing/models.py:611 purchasing/models.py:768
+#: purchasing/templates/purchasing/dashboard.html:101
+#: purchasing/templates/purchasing/operation_print.html:23
+#: purchasing/templates/purchasing/operation_vendors.html:52
+#: purchasing/templates/purchasing/reports.html:104
+#: purchasing/templates/purchasing/task_request_list.html:75
+msgid "الجهة الطالبة"
+msgstr "Requesting entity"
+
+#: purchasing/models.py:615
+msgid "جهة طالبة"
+msgstr "Requesting entity"
+
+#: purchasing/models.py:616
+msgid "الجهات الطالبة"
+msgstr "Requesting entities"
+
+#: purchasing/models.py:623 purchasing/models.py:781
+#: purchasing/templates/purchasing/dashboard.html:102
+#: purchasing/templates/purchasing/operation_print.html:24
+#: purchasing/templates/purchasing/operation_vendors.html:44
+#: purchasing/templates/purchasing/reports.html:27
+#: purchasing/templates/purchasing/reports.html:101
+#: purchasing/templates/purchasing/task_request_list.html:45
+#: purchasing/templates/purchasing/task_request_list.html:76
+msgid "إدارة الملف"
+msgstr "File administration"
+
+#: purchasing/models.py:627
+msgid "إدارة ملف"
+msgstr "File administration"
+
+#: purchasing/models.py:628
+msgid "إدارات الملف"
+msgstr "File administrations"
+
+#: purchasing/models.py:635 purchasing/models.py:777
+#: purchasing/templates/purchasing/operation_print.html:26
+#: purchasing/templates/purchasing/operation_vendors.html:50
+#: purchasing/templates/purchasing/reports.html:33
+#: purchasing/templates/purchasing/reports.html:103
+#: purchasing/templates/purchasing/task_request_list.html:51
+#: purchasing/templates/purchasing/task_request_list.html:78
+msgid "المنطقة"
+msgstr "Region"
+
+#: purchasing/models.py:639
+msgid "منطقة"
+msgstr "Region"
+
+#: purchasing/models.py:640
+msgid "المناطق"
+msgstr "Regions"
+
+#: purchasing/models.py:647 purchasing/models.py:651 purchasing/models.py:785
+msgid "مستلم طلب المهمات"
+msgstr "Task request receiver"
+
+#: purchasing/models.py:652
+msgid "مستلمو طلبات المهمات"
+msgstr "Task request receivers"
+
+#: purchasing/models.py:659
+msgid "كود مركز التكلفة"
+msgstr "Cost center code"
+
+#: purchasing/models.py:660
+msgid "اسم مركز التكلفة"
+msgstr "Cost center name"
+
+#: purchasing/models.py:664
+msgid "مركز تكلفة"
+msgstr "Cost center"
+
+#: purchasing/models.py:665
+msgid "مراكز التكلفة"
+msgstr "Cost centers"
+
+#: purchasing/models.py:672 purchasing/models.py:764
+#: purchasing/templates/purchasing/operation_vendors.html:51
+msgid "كود المشروع"
+msgstr "Project code"
+
+#: purchasing/models.py:673
+msgid "اسم المشروع"
+msgstr "Project name"
+
+#: purchasing/models.py:677
+msgid "مشروع"
+msgstr "Project"
+
+#: purchasing/models.py:678
+msgid "المشروعات"
+msgstr "Projects"
+
+#: purchasing/models.py:685 purchasing/models.py:754
+msgid "كود العميل"
+msgstr "Customer code"
+
+#: purchasing/models.py:686
+#, fuzzy
+#| msgid "اسم المالك"
+msgid "اسم العميل"
+msgstr "Owner name"
+
+#: purchasing/models.py:691
+msgid "عميل"
+msgstr "Client"
+
+#: purchasing/models.py:692
+#, fuzzy
+#| msgid "العملات"
+msgid "العملاء"
+msgstr "Currencies"
+
+#: purchasing/models.py:699 purchasing/models.py:773
+#, fuzzy
+#| msgid "كود المشروع"
+msgid "كود الموقع"
+msgstr "Project code"
+
+#: purchasing/models.py:700
+#, fuzzy
+#| msgid "اسم المشروع"
+msgid "اسم الموقع"
+msgstr "Project name"
+
+#: purchasing/models.py:705
+#, fuzzy
+#| msgid "كود المشروع"
+msgid "كود موقع"
+msgstr "Project code"
+
+#: purchasing/models.py:706
+#, fuzzy
+#| msgid "كود المنطقة"
+msgid "أكواد المواقع"
+msgstr "Region code"
+
+#: purchasing/models.py:715
+msgid "الاسم"
+msgstr "Name"
+
+#: purchasing/models.py:719
+msgid "عضو فريق"
+msgstr "Team member"
+
+#: purchasing/models.py:720
+msgid "أعضاء الفريق"
+msgstr "Team members"
+
+#: purchasing/models.py:730
+msgid "استرشادي"
+msgstr "Indicative"
+
+#: purchasing/models.py:731
+msgid "اعتماد تنمية الأعمال"
+msgstr "Business development approval"
+
+#: purchasing/models.py:732
+msgid "اعتماد القائمة من الجهة الطالبة"
+msgstr "Requesting entity approval"
+
+#: purchasing/models.py:735 purchasing/templates/purchasing/dashboard.html:24
+#: purchasing/templates/purchasing/dashboard.html:51
+#: purchasing/templates/purchasing/statistics.html:22
+msgid "مفتوح"
+msgstr "Open"
+
+#: purchasing/models.py:736
+msgid "مغلق"
+msgstr "Closed"
+
+#: purchasing/models.py:739
+#, fuzzy
+#| msgid "رقم العملية"
+msgid "رقم العملية بالعام"
+msgstr "Operation number"
+
+#: purchasing/models.py:743
+msgid "رقم طلب المهمات سابق"
+msgstr "Previous task request number"
+
+#: purchasing/models.py:746
+msgid "تاريخ استلام طلب المهمات"
+msgstr "Task request received date"
+
+#: purchasing/models.py:748
+#: purchasing/templates/purchasing/operation_vendors.html:39
+msgid "إجمالي القيمة التقديرية"
+msgstr "Estimated total value"
+
+#: purchasing/models.py:756
+#, fuzzy
+#| msgid "العملة"
+msgid "العميل"
+msgstr "Currency"
+
+#: purchasing/models.py:760
+msgid "مركز التكلفة"
+msgstr "Cost center"
+
+#: purchasing/models.py:771
+msgid "كود المنطقة"
+msgstr "Region code"
+
+#: purchasing/models.py:788
+#, fuzzy
+#| msgid "سجل الموردين"
+msgid "منفذ سجل الموردين"
+msgstr "Vendor register"
+
+#: purchasing/models.py:789
+#, fuzzy
+#| msgid "تحليلات المشتريات"
+msgid "إدارة المشتريات"
+msgstr "Purchasing analytics"
+
+#: purchasing/models.py:790
+#: purchasing/templates/purchasing/task_request_list.html:80
+msgid "بيان طلب المهمات"
+msgstr "Task request statement"
+
+#: purchasing/models.py:791
+msgid "مستندات خاصة بسجل الموردين"
+msgstr "Vendor register documents"
+
+#: purchasing/models.py:792
+msgid "مرفقات وملاحظات طلب المهمات"
+msgstr "Task request attachments and notes"
+
+#: purchasing/models.py:812 purchasing/models.py:912 purchasing/models.py:916
+#: purchasing/templates/purchasing/operation_print.html:25
+#: purchasing/templates/purchasing/operation_vendors.html:45
+#: purchasing/templates/purchasing/reports.html:39
+#: purchasing/templates/purchasing/reports.html:102
+#: purchasing/templates/purchasing/task_request_list.html:57
+#: purchasing/templates/purchasing/task_request_list.html:77
+msgid "طريقة التنفيذ"
+msgstr "Execution method"
+
+#: purchasing/models.py:815
+#: purchasing/templates/purchasing/operation_vendors.html:56
+msgid "تاريخ التسليم لقائمة الموردين"
+msgstr "Vendor list due date"
+
+#: purchasing/models.py:817
+#: purchasing/templates/purchasing/operation_vendors.html:57
+msgid "تاريخ اعتماد قائمة الموردين"
+msgstr "Vendor list approval date"
+
+#: purchasing/models.py:819
+#: purchasing/templates/purchasing/operation_vendors.html:58
+msgid "تاريخ التسليم للصنف"
+msgstr "Item delivery date"
+
+#: purchasing/models.py:820
+#: purchasing/templates/purchasing/operation_vendors.html:62
+msgid "إسم الممثل"
+msgstr "Representative name"
+
+#: purchasing/models.py:821
+#: purchasing/templates/purchasing/operation_vendors.html:63
+msgid "إسم المندوب"
+msgstr "Delegate name"
+
+#: purchasing/models.py:823
+msgid "موقف الاعتماد"
+msgstr "Approval status"
+
+#: purchasing/models.py:828
+#: purchasing/templates/purchasing/operation_vendors.html:46
+#: purchasing/templates/purchasing/operation_vendors.html:72
+#: purchasing/templates/purchasing/reports.html:21
+#: purchasing/templates/purchasing/task_request_list.html:39
+msgid "الموقف العام"
+msgstr "General position"
+
+#: purchasing/models.py:831
+#: purchasing/templates/purchasing/operation_vendors.html:73
+msgid "إسم المنفذ"
+msgstr "Executor name"
+
+#: purchasing/models.py:838
+#: purchasing/templates/purchasing/operation_vendors.html:92
+msgid "نوع لجنة البت"
+msgstr "Tender committee type"
+
+#: purchasing/models.py:840
+#: purchasing/templates/purchasing/operation_vendors.html:110
+msgid "مدة الطرح بالأيام"
+msgstr "Tender period (days)"
+
+#: purchasing/models.py:843
+#: purchasing/templates/purchasing/operation_vendors.html:109
+msgid "الموازنة"
+msgstr "Budget"
+
+#: purchasing/models.py:846
+#: purchasing/templates/purchasing/operation_vendors.html:75
+msgid "موقف أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:849
+#: purchasing/templates/purchasing/operation_vendors.html:112
+msgid "منشئ السجل"
+msgstr "Record creator"
+
+#: purchasing/models.py:850
+#: purchasing/templates/purchasing/operation_vendors.html:72
+msgid "توريدات عمومية"
+msgstr "General supplies"
+
+#: purchasing/models.py:851
+#: purchasing/templates/purchasing/operation_vendors.html:117
+msgid "المواصفات الفنية"
+msgstr "Technical specifications"
+
+#: purchasing/models.py:852
+msgid "صورة من طلب المهمات"
+msgstr "Task request scan"
+
+#: purchasing/models.py:853
+#: purchasing/templates/purchasing/operation_vendors.html:118
+msgid "ملاحظات تنفيذ"
+msgstr "Execution notes"
+
+#: purchasing/models.py:854
+#: purchasing/templates/purchasing/operation_vendors.html:119
+msgid "ملاحظات متابعة"
+msgstr "Follow-up notes"
+
+#: purchasing/models.py:855
+#: purchasing/templates/purchasing/operation_vendors.html:120
+msgid "ملاحظات طلبات"
+msgstr "Request notes"
+
+#: purchasing/models.py:857
+#: purchasing/templates/purchasing/operation_vendors.html:79
+msgid "تاريخ الطرح"
+msgstr "Tender issue date"
+
+#: purchasing/models.py:858
+#: purchasing/templates/purchasing/operation_vendors.html:80
+msgid "تاريخ الفض الفنى"
+msgstr "Technical opening date"
+
+#: purchasing/models.py:860
+#: purchasing/templates/purchasing/operation_vendors.html:81
+msgid "تاريخ إرسال العروض للجهة الطالبة"
+msgstr "Offers sent to requesting entity date"
+
+#: purchasing/models.py:863
+#: purchasing/templates/purchasing/operation_vendors.html:85
+msgid "تاريخ التقرير الفنى النهائى"
+msgstr "Final technical report date"
+
+#: purchasing/models.py:865
+#: purchasing/templates/purchasing/operation_vendors.html:86
+msgid "تاريخ الفض المالى"
+msgstr "Financial opening date"
+
+#: purchasing/models.py:867
+#: purchasing/templates/purchasing/operation_vendors.html:87
+msgid "تاريخ العرض على لجنة البت"
+msgstr "Committee review date"
+
+#: purchasing/models.py:870
+#: purchasing/templates/purchasing/operation_vendors.html:91
+msgid "تاريخ إعتماد لجنة البت"
+msgstr "Committee approval date"
+
+#: purchasing/models.py:872
+#: purchasing/templates/purchasing/operation_vendors.html:93
+msgid "تاريخ التسليم للتنفيذ"
+msgstr "Execution delivery date"
+
+#: purchasing/models.py:873
+#: purchasing/templates/purchasing/operation_vendors.html:97
+msgid "تاريخ اعداد القائمة"
+msgstr "Vendor list prepared date"
+
+#: purchasing/models.py:875
+#: purchasing/templates/purchasing/operation_vendors.html:98
+msgid "تاريخ إرسال القائمة للجهة الطالبة"
+msgstr "List sent to requesting entity date"
+
+#: purchasing/models.py:878
+#: purchasing/templates/purchasing/operation_vendors.html:99
+msgid "تاريخ إرسال القائمة للتنمية الاعمال"
+msgstr "List sent to business development date"
+
+#: purchasing/models.py:881
+#: purchasing/templates/purchasing/operation_vendors.html:103
+msgid "تاريخ إعتماد القائمة من الجهة الطالبة"
+msgstr "List approved by requesting entity date"
+
+#: purchasing/models.py:884
+#: purchasing/templates/purchasing/operation_vendors.html:104
+msgid "تاريخ إعتماد القائمة من تنمية الاعمال"
+msgstr "List approved by business development date"
+
+#: purchasing/models.py:886
+#: purchasing/templates/purchasing/operation_vendors.html:105
+msgid "تاريخ تسليم المتابعة"
+msgstr "Follow-up delivery date"
+
+#: purchasing/models.py:888
+msgid "تاريخ الإدخال"
+msgstr "Entered on"
+
+#: purchasing/models.py:893
+#: purchasing/templates/purchasing/task_request_detail.html:11
+msgid "طلب مهمات"
+msgstr "Task request"
+
+#: purchasing/models.py:894
+#: purchasing/templates/purchasing/operation_vendors.html:22
+#: purchasing/templates/purchasing/operation_vendors.html:300
+#: purchasing/templates/purchasing/task_request_detail.html:7
+#: purchasing/templates/purchasing/task_request_form.html:8
+#: purchasing/templates/purchasing/task_request_list.html:4
+msgid "طلبات المهمات"
+msgstr "Task requests"
+
+#: purchasing/models.py:917
+msgid "طرق التنفيذ"
+msgstr "Execution methods"
+
+#: purchasing/models.py:926 purchasing/models.py:963
+#: purchasing/templates/purchasing/operation_evaluation.html:31
+#: purchasing/templates/purchasing/operation_print.html:28
+#: purchasing/templates/purchasing/vendor_detail.html:96
+#: purchasing/templates/purchasing/vendor_form.html:170
+#: purchasing/templates/purchasing/vendor_list.html:74
+#: purchasing/templates/purchasing/vendor_list.html:215
+msgid "الفئة"
+msgstr "Class"
+
+#: purchasing/models.py:930
+#: purchasing/templates/purchasing/operation_vendors.html:141
+msgid "فئة المورد"
+msgstr "Vendor class"
+
+#: purchasing/models.py:931
+msgid "فئات الموردين"
+msgstr "Vendor classes"
+
+#: purchasing/models.py:966
+msgid "مسلسل"
+msgstr "No."
+
+#: purchasing/models.py:967
+#: purchasing/templates/purchasing/operation_evaluation.html:32
+#: purchasing/templates/purchasing/vendor_detail.html:97
+#, fuzzy
+#| msgid "موقف القائمة"
+msgid "موقف التقدم"
+msgstr "List status"
+
+#: purchasing/models.py:968
+#, fuzzy
+#| msgid "موقف الاعتماد"
+msgid "موقف التأمين الإبتدائى"
+msgstr "Approval status"
+
+#: purchasing/models.py:969
+#, fuzzy
+#| msgid "نوع لجنة البت"
+msgid "نوع التأمين الإبتدائى"
+msgstr "Tender committee type"
+
+#: purchasing/models.py:970
+#, fuzzy
+#| msgid "المواصفات الفنية"
+msgid "موقف الدراسة الفنية"
+msgstr "Technical specifications"
+
+#: purchasing/models.py:971
+#: purchasing/templates/purchasing/operation_evaluation.html:36
+#, fuzzy
+#| msgid "تاريخ الفض الفنى"
+msgid "سبب الرفض الفنى"
+msgstr "Technical opening date"
+
+#: purchasing/models.py:972
+#, fuzzy
+#| msgid "موقف التسجيل"
+msgid "موقف التأمين النهائى"
+msgstr "Registration status"
+
+#: purchasing/models.py:973
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "موقف إصدار أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:975
+#: purchasing/templates/purchasing/operation_evaluation.html:40
+#, fuzzy
+#| msgid "المواصفات الفنية"
+msgid "المطابقة الفنية"
+msgstr "Technical specifications"
+
+#: purchasing/models.py:976
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "موقف غرامة التأخير"
+msgstr "Purchase order status"
+
+#: purchasing/models.py:977
+#, fuzzy
+#| msgid "موقف الاعتماد"
+msgid "موقف الشهادات"
+msgstr "Approval status"
+
+#: purchasing/models.py:989
+msgid "مورد على عملية"
+msgstr "Operation vendor"
+
+#: purchasing/models.py:990
+msgid "موردو العمليات"
+msgstr "Operation vendors"
+
+#: purchasing/models.py:1014
+msgid "المستخدم"
+msgstr "User"
+
+#: purchasing/models.py:1018
+#: purchasing/templates/purchasing/vendor_list.html:165
+msgid "اسم التصفية"
+msgstr "Filter preset name"
+
+#: purchasing/models.py:1019
+msgid "الأعمدة"
+msgstr "Columns"
+
+#: purchasing/models.py:1029
+msgid "تصفية قائمة الموردين"
+msgstr "Vendor list preset"
+
+#: purchasing/models.py:1030
+msgid "تصفيات قائمة الموردين"
+msgstr "Vendor list presets"
+
+#: purchasing/templates/purchasing/base.html:8
+#: purchasing/templates/purchasing/base.html:27
+#: purchasing/templates/purchasing/operation_vendors.html:4
+msgid "المشتريات"
+msgstr "Purchasing"
+
+#: purchasing/templates/purchasing/base.html:17
+#: purchasing/templates/purchasing/base.html:87
+msgid "بتروليم مارين سيرفسز"
+msgstr "Petroleum Marine Services"
+
+#: purchasing/templates/purchasing/base.html:18
+msgid "مساحة عمل المشتريات"
+msgstr "Purchasing workspace"
+
+#: purchasing/templates/purchasing/base.html:25
+#: purchasing/templates/purchasing/dashboard.html:4
+msgid "لوحة التحكم"
+msgstr "Dashboard"
+
+#: purchasing/templates/purchasing/base.html:29
+#: purchasing/templates/purchasing/dashboard.html:27
+#: purchasing/templates/purchasing/order_form.html:8
+#: purchasing/templates/purchasing/order_list.html:10
+#: purchasing/templates/purchasing/statistics.html:30
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "أوامر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/base.html:31
+msgid "سجل الموردين"
+msgstr "Vendor register"
+
+#: purchasing/templates/purchasing/base.html:33
+#: purchasing/templates/purchasing/reports.html:4
+msgid "التقارير"
+msgstr "Reports"
+
+#: purchasing/templates/purchasing/base.html:35
+#: purchasing/templates/purchasing/statistics.html:4
+msgid "الإحصائيات"
+msgstr "Statistics"
+
+#: purchasing/templates/purchasing/base.html:42
+msgid "فتح PMS Drive"
+msgstr "Open PMS Drive"
+
+#: purchasing/templates/purchasing/base.html:42
+msgid "فتح PMS Drive في تبويب جديد"
+msgstr "Open PMS Drive in a new tab"
+
+#: purchasing/templates/purchasing/base.html:62
+msgid "الإشعارات"
+msgstr "Notifications"
+
+#: purchasing/templates/purchasing/base.html:68
+msgid "تسجيل الخروج"
+msgstr "Sign out"
+
+#: purchasing/templates/purchasing/base.html:88
+msgid "مساحة العمل الرقمية لخدمات البترول البحرية."
+msgstr "Digital workspace for petroleum marine services."
+
+#: purchasing/templates/purchasing/base.html:91
+msgid "إدارة تقنية المعلومات:"
+msgstr "IT Department:"
+
+#: purchasing/templates/purchasing/base.html:92
+msgid "أحمد فتحي"
+msgstr "Ahmed Fathy"
+
+#: purchasing/templates/purchasing/dashboard.html:9
+msgid "تحليلات المشتريات"
+msgstr "Purchasing analytics"
+
+#: purchasing/templates/purchasing/dashboard.html:10
+msgid "لوحتي"
+msgstr "My dashboard"
+
+#: purchasing/templates/purchasing/dashboard.html:11
+#, fuzzy
+#| msgid "تابع أوامر الشراء والالتزامات المالية وتغطية الموردين والنشاط الحالي في مكان واحد."
+msgid "تابع العمليات وطلبات المهمات وأوامر التوريد وتغطية الموردين والنشاط الحالي في مكان واحد."
+msgstr "Track purchase orders, committed value, vendor coverage and current activity in one place."
+
+#: purchasing/templates/purchasing/dashboard.html:14
+#: purchasing/templates/purchasing/task_request_list.html:14
+#: purchasing/views.py:1332
+msgid "طلب مهمات جديد"
+msgstr "New task request"
+
+#: purchasing/templates/purchasing/dashboard.html:15
+#: purchasing/templates/purchasing/operation_vendors.html:260
+#: purchasing/templates/purchasing/operation_vendors.html:294
+#: purchasing/templates/purchasing/order_list.html:14 purchasing/views.py:1506
+#, fuzzy
+#| msgid "أمر شراء جديد"
+msgid "أمر توريد جديد"
+msgstr "New purchase order"
+
+#: purchasing/templates/purchasing/dashboard.html:16
+#: purchasing/templates/purchasing/vendor_list.html:17 purchasing/views.py:923
+msgid "مورد جديد"
+msgstr "New vendor"
+
+#: purchasing/templates/purchasing/dashboard.html:22
+#, fuzzy
+#| msgid "مستلمو طلبات المهمات"
+msgid "العمليات وطلبات المهمات"
+msgstr "Task request receivers"
+
+#: purchasing/templates/purchasing/dashboard.html:29
+#, fuzzy
+#| msgid "طرق التنفيذ"
+msgid "قيد التنفيذ"
+msgstr "Execution methods"
+
+#: purchasing/templates/purchasing/dashboard.html:32
+#, fuzzy
+#| msgid "الالتزامات المفتوحة:"
+msgid "الالتزامات المالية المفتوحة"
+msgstr "Open commitments:"
+
+#: purchasing/templates/purchasing/dashboard.html:34
+#, fuzzy
+#| msgid "الأوامر المفتوحة"
+msgid "إجمالي أوامر التوريد المفتوحة"
+msgstr "Open orders"
+
+#: purchasing/templates/purchasing/dashboard.html:39
+msgid "مسجل"
+msgstr "Registered"
+
+#: purchasing/templates/purchasing/dashboard.html:39
+msgid "مستند ينتهي قريبًا"
+msgstr "Expiring documents"
+
+#: purchasing/templates/purchasing/dashboard.html:45
+#: purchasing/templates/purchasing/task_request_list.html:26
+#, fuzzy
+#| msgid "الالتزامات المفتوحة:"
+msgid "العمليات المفتوحة"
+msgstr "Open commitments:"
+
+#: purchasing/templates/purchasing/dashboard.html:46
+#, fuzzy
+#| msgid "نسبة الأوامر قيد التنفيذ"
+msgid "نسبة العمليات قيد التنفيذ"
+msgstr "Share of orders in progress"
+
+#: purchasing/templates/purchasing/dashboard.html:55
+#, fuzzy, python-format
+#| msgid "%(open_count)s من %(total_orders)s أوامر مفتوحة"
+msgid "%(open_operations)s من %(total_operations)s عملية مفتوحة"
+msgstr "%(open_count)s of %(total_orders)s orders open"
+
+#: purchasing/templates/purchasing/dashboard.html:56
+#, fuzzy
+#| msgid "عرض جميع الأوامر"
+msgid "عرض جميع العمليات"
+msgstr "View all orders"
+
+#: purchasing/templates/purchasing/dashboard.html:60
+#, fuzzy
+#| msgid "الأوامر حسب الحالة"
+msgid "أوامر التوريد حسب الحالة"
+msgstr "Orders by status"
+
+#: purchasing/templates/purchasing/dashboard.html:61
+msgid "التوزيع خلال دورة عمل المشتريات"
+msgstr "Distribution across the purchasing cycle"
+
+#: purchasing/templates/purchasing/dashboard.html:70
+#, fuzzy
+#| msgid "الأوامر المفتوحة"
+msgid "إدارة أوامر التوريد"
+msgstr "Open orders"
+
+#: purchasing/templates/purchasing/dashboard.html:74
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "أحدث أوامر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/dashboard.html:75
+#, fuzzy
+#| msgid "آخر حركة على أوامر الشراء"
+msgid "آخر حركة على أوامر التوريد"
+msgstr "Latest activity on purchase orders"
+
+#: purchasing/templates/purchasing/dashboard.html:88
+#, fuzzy
+#| msgid "لا توجد أوامر شراء بعد."
+msgid "لا توجد أوامر توريد بعد."
+msgstr "No purchase orders yet."
+
+#: purchasing/templates/purchasing/dashboard.html:91
+#, fuzzy
+#| msgid "تاريخ تسليم المتابعة"
+msgid "التقارير وتنبيهات المستندات"
+msgstr "Follow-up delivery date"
+
+#: purchasing/templates/purchasing/dashboard.html:95
+#, fuzzy
+#| msgid "مستلمو طلبات المهمات"
+msgid "أحدث العمليات وطلبات المهمات"
+msgstr "Task request receivers"
+
+#: purchasing/templates/purchasing/dashboard.html:100
+#: purchasing/templates/purchasing/reports.html:100
+#, fuzzy
+#| msgid "التالي"
+msgid "التاريخ"
+msgstr "Next"
+
+#: purchasing/templates/purchasing/dashboard.html:103
+#: purchasing/templates/purchasing/reports.html:106
+#: purchasing/templates/purchasing/vendor_detail.html:95
+#, fuzzy
+#| msgid "مسجل البيانات"
+msgid "البيان"
+msgstr "Data registrar"
+
+#: purchasing/templates/purchasing/dashboard.html:104
+#: purchasing/templates/purchasing/task_request_list.html:74
+#, fuzzy
+#| msgid "كل المواقف"
+msgid "الموقف"
+msgstr "All statuses"
+
+#: purchasing/templates/purchasing/dashboard.html:118
+#, fuzzy
+#| msgid "لا توجد سجلات بعد"
+msgid "لا توجد عمليات بعد."
+msgstr "No records yet"
+
+#: purchasing/templates/purchasing/module.html:9
+msgid "وحدة مشتريات"
+msgstr "Purchasing module"
+
+#: purchasing/templates/purchasing/module.html:16
+msgid "لا توجد سجلات بعد"
+msgstr "No records yet"
+
+#: purchasing/templates/purchasing/module.html:17
+msgid "هذه الوحدة جاهزة لدورة العمل والحقول الخاصة بها."
+msgstr "This module is ready with its workflow and fields."
+
+#: purchasing/templates/purchasing/operation_evaluation.html:4
+#: purchasing/templates/purchasing/operation_evaluation.html:15
+#, fuzzy
+#| msgid "موردو العمليات"
+msgid "تقييم موردي العملية"
+msgstr "Operation vendors"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:10
+#: purchasing/templates/purchasing/operation_form.html:10
+#, fuzzy
+#| msgid "مورد على عملية"
+msgid "العودة إلى العملية"
+msgstr "Operation vendor"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:33
+msgid "التأمين الإبتدائى"
+msgstr "Initial bond"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:34
+#, fuzzy
+#| msgid "نوع التسجيل"
+msgid "نوع التأمين"
+msgstr "Registration type"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:35
+#: purchasing/templates/purchasing/vendor_detail.html:98
+#, fuzzy
+#| msgid "المواصفات الفنية"
+msgid "الدراسة الفنية"
+msgstr "Technical specifications"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:37
+#, fuzzy
+#| msgid "تاريخ التقرير الفنى النهائى"
+msgid "التأمين النهائى"
+msgstr "Final technical report date"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:38
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "إصدار أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:41
+#, fuzzy
+#| msgid "العلامة التجارية"
+msgid "غرامة التأخير"
+msgstr "Brand"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:42
+msgid "الشهادات"
+msgstr "Certificates"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:68
+#, fuzzy
+#| msgid "لا يوجد موردون مسجلون على هذه العملية بعد."
+msgid "لا يوجد موردون مسجلون على هذه العملية لتقييمهم."
+msgstr "No vendors registered on this operation yet."
+
+#: purchasing/templates/purchasing/operation_evaluation.html:76
+#: purchasing/templates/purchasing/order_detail.html:68
+#, fuzzy
+#| msgid "طرق التنفيذ"
+msgid "حفظ التقييم"
+msgstr "Execution methods"
+
+#: purchasing/templates/purchasing/operation_evaluation.html:78
+#, fuzzy
+#| msgid "مورد على عملية"
+msgid "العودة للعملية"
+msgstr "Operation vendor"
+
+#: purchasing/templates/purchasing/operation_form.html:4
+#: purchasing/templates/purchasing/task_request_detail.html:17
+#, fuzzy
+#| msgid "دورة المناقصة"
+msgid "تعديل دورة المناقصة"
+msgstr "Tender cycle"
+
+#: purchasing/templates/purchasing/operation_form.html:13
+#, fuzzy
+#| msgid "اعتماد القائمة من الجهة الطالبة"
+msgid "دورة المناقصة والتنفيذ والمتابعة"
+msgstr "Requesting entity approval"
+
+#: purchasing/templates/purchasing/operation_form.html:29
+#, fuzzy
+#| msgid "بانتظار الاعتماد"
+msgid "بيانات التنفيذ والاعتماد"
+msgstr "Awaiting approval"
+
+#: purchasing/templates/purchasing/operation_form.html:50
+#, fuzzy
+#| msgid "تاريخ اعداد القائمة"
+msgid "تواريخ دورة المناقصة والقائمة"
+msgstr "Vendor list prepared date"
+
+#: purchasing/templates/purchasing/operation_form.html:73
+#, fuzzy
+#| msgid "الحالة والملاحظات"
+msgid "المواصفات والملاحظات"
+msgstr "Status and notes"
+
+#: purchasing/templates/purchasing/operation_form.html:83
+#, fuzzy
+#| msgid "إجمالي التعاملات"
+msgid "حفظ التعديلات"
+msgstr "Total value"
+
+#: purchasing/templates/purchasing/operation_form.html:84
+#: purchasing/templates/purchasing/order_form.html:95
+#: purchasing/templates/purchasing/task_request_form.html:35
+#: purchasing/templates/purchasing/vendor_form.html:247
+msgid "إلغاء"
+msgstr "Cancel"
+
+#: purchasing/templates/purchasing/operation_print.html:7
+#, python-format
+msgid "قائمة الموردين %(number)s"
+msgstr "Vendor list %(number)s"
+
+#: purchasing/templates/purchasing/operation_print.html:16
+msgid "بتروليم مارين سيرفسز — إدارة المشتريات"
+msgstr "Petroleum Marine Services — Purchasing Department"
+
+#: purchasing/templates/purchasing/operation_print.html:17
+#, fuzzy
+#| msgid "اعتماد القائمة من الجهة الطالبة"
+msgid "إعتماد قائمة الموردين الخاصة بالعملية"
+msgstr "Requesting entity approval"
+
+#: purchasing/templates/purchasing/operation_print.html:22
+#: purchasing/templates/purchasing/operation_vendors.html:34
+#: purchasing/views.py:1541
+msgid "السنة"
+msgstr "Year"
+
+#: purchasing/templates/purchasing/operation_print.html:27
+#: purchasing/templates/purchasing/reports.html:105
+#: purchasing/templates/purchasing/task_request_list.html:79
+msgid "القيمة التقديرية"
+msgstr "Estimated value"
+
+#: purchasing/templates/purchasing/operation_print.html:35
+msgid "م"
+msgstr "No."
+
+#: purchasing/templates/purchasing/operation_print.html:37
+#, fuzzy
+#| msgid "اسم المورد"
+msgid "إسم المورد"
+msgstr "Vendor name"
+
+#: purchasing/templates/purchasing/operation_print.html:40
+#: purchasing/templates/purchasing/vendor_form.html:198
+msgid "التليفون"
+msgstr "Phone"
+
+#: purchasing/templates/purchasing/operation_print.html:41
+#: purchasing/templates/purchasing/operation_vendors.html:203
+#: purchasing/templates/purchasing/vendor_form.html:203
+#: purchasing/templates/purchasing/vendor_list.html:223
+msgid "المحمول"
+msgstr "Mobile"
+
+#: purchasing/templates/purchasing/operation_print.html:60
+msgid "لا يوجد موردون في هذه القائمة."
+msgstr "No vendors in this list."
+
+#: purchasing/templates/purchasing/operation_print.html:67
+#, fuzzy
+#| msgid "تاريخ اعتماد قائمة الموردين"
+msgid "إعداد قائمة الموردين"
+msgstr "Vendor list approval date"
+
+#: purchasing/templates/purchasing/operation_print.html:71
+#, fuzzy
+#| msgid "التوزيع خلال دورة عمل المشتريات"
+msgid "اعتماد مدير عام المشتريات"
+msgstr "Distribution across the purchasing cycle"
+
+#: purchasing/templates/purchasing/operation_print.html:77
+msgid "عدد الموردين:"
+msgstr "Vendors count:"
+
+#: purchasing/templates/purchasing/operation_print.html:83
+msgid "طباعة"
+msgstr "Print"
+
+#: purchasing/templates/purchasing/operation_vendors.html:10
+msgid "تحميل عملية"
+msgstr "Load operation"
+
+#: purchasing/templates/purchasing/operation_vendors.html:19
+#, fuzzy
+#| msgid "رقم العملية"
+msgid "انتقال برقم العملية..."
+msgstr "Operation number"
+
+#: purchasing/templates/purchasing/operation_vendors.html:20
+#, fuzzy
+#| msgid "مفتوح"
+msgid "فتح"
+msgstr "Open"
+
+#: purchasing/templates/purchasing/operation_vendors.html:23
+#: purchasing/templates/purchasing/operation_vendors.html:301
+msgid "عملية جديدة"
+msgstr "New operation"
+
+#: purchasing/templates/purchasing/operation_vendors.html:25
+#, fuzzy
+#| msgid "تعديل البيانات"
+msgid "تعديل الدورة"
+msgstr "Edit data"
+
+#: purchasing/templates/purchasing/operation_vendors.html:26
+#: purchasing/templates/purchasing/task_request_detail.html:16
+#, fuzzy
+#| msgid "التقارير"
+msgid "التقييم"
+msgstr "Reports"
+
+#: purchasing/templates/purchasing/operation_vendors.html:35
+#: purchasing/templates/purchasing/vendor_list.html:12
+msgid "شاشة تسجيل قائمة الموردين"
+msgstr "Vendor list registration screen"
+
+#: purchasing/templates/purchasing/operation_vendors.html:64
+msgid "موقف القائمة"
+msgstr "List status"
+
+#: purchasing/templates/purchasing/operation_vendors.html:69
+msgid "دورة المناقصة"
+msgstr "Tender cycle"
+
+#: purchasing/templates/purchasing/operation_vendors.html:127
+msgid "عدد الموردين"
+msgstr "Vendors count"
+
+#: purchasing/templates/purchasing/operation_vendors.html:135
+#: purchasing/templates/purchasing/order_form.html:32
+#, fuzzy
+#| msgid "تم حفظ بيانات المورد {}."
+msgid "ابحث بكود أو اسم المورد..."
+msgstr "Vendor {} was saved."
+
+#: purchasing/templates/purchasing/operation_vendors.html:136
+#, fuzzy
+#| msgid "بطاقة المورد"
+msgid "بحث عن مورد"
+msgstr "Vendor card"
+
+#: purchasing/templates/purchasing/operation_vendors.html:138
+msgid "نتائج البحث"
+msgstr "Search results"
+
+#: purchasing/templates/purchasing/operation_vendors.html:139
+#, fuzzy
+#| msgid "— اختر موردًا —"
+msgid "— اختر من النتائج —"
+msgstr "— Select a vendor —"
+
+#: purchasing/templates/purchasing/operation_vendors.html:142
+msgid "بدون فئة"
+msgstr "No class"
+
+#: purchasing/templates/purchasing/operation_vendors.html:147
+msgid "إضافة مورد"
+msgstr "Add vendor"
+
+#: purchasing/templates/purchasing/operation_vendors.html:199
+msgid "اسم المورد"
+msgstr "Vendor name"
+
+#: purchasing/templates/purchasing/operation_vendors.html:202
+msgid "إيميل الوكيل"
+msgstr "Agent email"
+
+#: purchasing/templates/purchasing/operation_vendors.html:228
+msgid "حذف المورد من القائمة"
+msgstr "Remove vendor from the list"
+
+#: purchasing/templates/purchasing/operation_vendors.html:233
+msgid "لا يوجد موردون مسجلون على هذه العملية بعد."
+msgstr "No vendors registered on this operation yet."
+
+#: purchasing/templates/purchasing/operation_vendors.html:248
+msgid "طباعة القائمة A"
+msgstr "Print list A"
+
+#: purchasing/templates/purchasing/operation_vendors.html:249
+msgid "طباعة القائمة E"
+msgstr "Print list E"
+
+#: purchasing/templates/purchasing/operation_vendors.html:250
+msgid "طباعة ملحق"
+msgstr "Print appendix"
+
+#: purchasing/templates/purchasing/operation_vendors.html:253
+msgid "تحديث"
+msgstr "Refresh"
+
+#: purchasing/templates/purchasing/operation_vendors.html:259
+#, fuzzy
+#| msgid "التوزيع خلال دورة عمل المشتريات"
+msgid "أوامر التوريد الصادرة على العملية"
+msgstr "Distribution across the purchasing cycle"
+
+#: purchasing/templates/purchasing/operation_vendors.html:267
+#: purchasing/templates/purchasing/order_list.html:72
+#, fuzzy
+#| msgid "تاريخ الطرح"
+msgid "تاريخ الأمر"
+msgstr "Tender issue date"
+
+#: purchasing/templates/purchasing/operation_vendors.html:293
+#, fuzzy
+#| msgid "لا يوجد موردون مسجلون على هذه العملية بعد."
+msgid "لا توجد أوامر توريد مرتبطة بهذه العملية بعد."
+msgstr "No vendors registered on this operation yet."
+
+#: purchasing/templates/purchasing/operation_vendors.html:298
+msgid "لا توجد عمليات شراء بعد. ابدأ بإنشاء طلب مهمات."
+msgstr "No purchase operations yet. Start by creating a task request."
+
+#: purchasing/templates/purchasing/order_detail.html:7
+#: purchasing/templates/purchasing/order_list.html:22
+#, fuzzy
+#| msgid "جميع أوامر الشراء"
+msgid "جميع أوامر التوريد"
+msgstr "All purchase orders"
+
+#: purchasing/templates/purchasing/order_detail.html:11
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "أمر توريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/order_detail.html:20
+#: purchasing/templates/purchasing/order_list.html:73 purchasing/views.py:1532
+#, fuzzy
+#| msgid "العملة"
+msgid "العملية"
+msgstr "Currency"
+
+#: purchasing/templates/purchasing/order_detail.html:23
+#, fuzzy
+#| msgid "تصنيف المورد"
+msgid "ملف المورد"
+msgstr "Vendor category"
+
+#: purchasing/templates/purchasing/order_detail.html:25
+#: purchasing/views.py:1506
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "تعديل أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/order_detail.html:33
+#, fuzzy
+#| msgid "الحالة"
+msgid "تغيير الحالة:"
+msgstr "Status"
+
+#: purchasing/templates/purchasing/order_detail.html:56
+#: purchasing/templates/purchasing/order_form.html:24
+msgid "تقييم أمر التوريد المثالي (Perfect Order)"
+msgstr "Perfect Order Evaluation"
+
+#: purchasing/templates/purchasing/order_form.html:10
+#, fuzzy
+#| msgid "رقم الكراسة"
+msgid "الرقم المرجعي:"
+msgstr "Booklet number"
+
+#: purchasing/templates/purchasing/order_form.html:20
+#, fuzzy
+#| msgid "الالتزامات المالية"
+msgid "البيانات الأساسية والعملية"
+msgstr "Committed value"
+
+#: purchasing/templates/purchasing/order_form.html:22
+#, fuzzy
+#| msgid "المستندات والتواريخ"
+msgid "الشحن والإفراج والتوريد"
+msgstr "Documents and dates"
+
+#: purchasing/templates/purchasing/order_form.html:23 purchasing/views.py:1564
+msgid "الصرف والشيك والتأمين"
+msgstr "Payment, Cheque & Bond"
+
+#: purchasing/templates/purchasing/order_form.html:94
+#: purchasing/templates/purchasing/task_request_form.html:34
+#: purchasing/templates/purchasing/vendor_form.html:246
+msgid "حفظ"
+msgstr "Save"
+
+#: purchasing/templates/purchasing/order_list.html:4
+#, fuzzy
+#| msgid "أوامر الشراء"
+msgid "أوامر التوريد والشراء"
+msgstr "Purchase orders"
+
+#: purchasing/templates/purchasing/order_list.html:9
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "المتابعة وأوامر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/order_list.html:11
+#, fuzzy
+#| msgid "تابع أوامر الشراء والالتزامات المالية وتغطية الموردين والنشاط الحالي في مكان واحد."
+msgid "متابعة أوامر التوريد والشحن والاعتمادات المستندية وإذن الإضافة والصرف وتقييم أمر التوريد المثالي."
+msgstr "Track purchase orders, committed value, vendor coverage and current activity in one place."
+
+#: purchasing/templates/purchasing/order_list.html:20
+msgid "إجمالي الأوامر"
+msgstr "Total orders"
+
+#: purchasing/templates/purchasing/order_list.html:25
+#, fuzzy
+#| msgid "نسبة الأوامر قيد التنفيذ"
+msgid "أوامر قيد التنفيذ"
+msgstr "Share of orders in progress"
+
+#: purchasing/templates/purchasing/order_list.html:27
+#, fuzzy
+#| msgid "مسودة، مقدَّم، ومعتمد"
+msgid "مسودة ومقدم ومعتمد"
+msgstr "Draft, submitted and approved"
+
+#: purchasing/templates/purchasing/order_list.html:30
+#, fuzzy
+#| msgid "تاريخ الاستلام"
+msgid "تم الاستلام"
+msgstr "Received date"
+
+#: purchasing/templates/purchasing/order_list.html:32
+msgid "تم التوريد أو صدور إذن إضافة"
+msgstr "Delivered or addition permit issued"
+
+#: purchasing/templates/purchasing/order_list.html:37
+msgid "مستوفاة لجميع بنود التقييم (7/7)"
+msgstr "Passed all 7 evaluation criteria"
+
+#: purchasing/templates/purchasing/order_list.html:42
+msgid "بحث برقم الأمر أو العملية أو المورد أو SAP أو إذن الإضافة..."
+msgstr "Search by order, operation, vendor, SAP, or addition permit..."
+
+#: purchasing/templates/purchasing/order_list.html:44
+#, fuzzy
+#| msgid "الحالة والملاحظات"
+msgid "الحالة: الكل"
+msgstr "Status and notes"
+
+#: purchasing/templates/purchasing/order_list.html:50
+#, fuzzy
+#| msgid "العملة"
+msgid "العملة: الكل"
+msgstr "Currency"
+
+#: purchasing/templates/purchasing/order_list.html:55
+#: purchasing/templates/purchasing/order_list.html:75
+#, fuzzy
+#| msgid "إسم المتابع"
+msgid "المتابع"
+msgstr "Follow-up officer"
+
+#: purchasing/templates/purchasing/order_list.html:56
+#, fuzzy
+#| msgid "متابعة محلي"
+msgid "المتابع: الكل"
+msgstr "Local follow-up"
+
+#: purchasing/templates/purchasing/order_list.html:61
+#: purchasing/templates/purchasing/task_request_list.html:63
+#: purchasing/templates/purchasing/vendor_list.html:51
+#: purchasing/templates/purchasing/vendor_list.html:100
+msgid "بحث"
+msgstr "Search"
+
+#: purchasing/templates/purchasing/order_list.html:63
+#: purchasing/templates/purchasing/reports.html:47
+#: purchasing/templates/purchasing/task_request_list.html:65
+#: purchasing/templates/purchasing/vendor_list.html:102
+msgid "مسح"
+msgstr "Clear"
+
+#: purchasing/templates/purchasing/order_list.html:71
+#: purchasing/templates/purchasing/vendor_detail.html:99
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "أمر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/order_list.html:78
+msgid "القيمة"
+msgstr "Value"
+
+#: purchasing/templates/purchasing/order_list.html:105
+#, fuzzy
+#| msgid "لا توجد أوامر شراء بعد."
+msgid "لا توجد أوامر توريد مطابقة."
+msgstr "No purchase orders yet."
+
+#: purchasing/templates/purchasing/order_list.html:113
+#: purchasing/templates/purchasing/task_request_list.html:107
+#: purchasing/templates/purchasing/vendor_form.html:28
+#: purchasing/templates/purchasing/vendor_form.html:30
+#: purchasing/templates/purchasing/vendor_list.html:297
+#: purchasing/templates/purchasing/vendor_nav.html:6
+#: purchasing/templates/purchasing/vendor_nav.html:11
+msgid "السابق"
+msgstr "Previous"
+
+#: purchasing/templates/purchasing/order_list.html:116
+#: purchasing/templates/purchasing/task_request_list.html:110
+#: purchasing/templates/purchasing/vendor_list.html:300
+#, python-format
+msgid "%(start)s–%(end)s من %(count)s"
+msgstr "%(start)s–%(end)s of %(count)s"
+
+#: purchasing/templates/purchasing/order_list.html:117
+#: purchasing/templates/purchasing/task_request_list.html:111
+#: purchasing/templates/purchasing/vendor_list.html:301
+#, python-format
+msgid "صفحة %(page)s من %(pages)s"
+msgstr "Page %(page)s of %(pages)s"
+
+#: purchasing/templates/purchasing/order_list.html:120
+#: purchasing/templates/purchasing/task_request_list.html:114
+#: purchasing/templates/purchasing/vendor_form.html:34
+#: purchasing/templates/purchasing/vendor_form.html:36
+#: purchasing/templates/purchasing/vendor_list.html:304
+#: purchasing/templates/purchasing/vendor_nav.html:19
+#: purchasing/templates/purchasing/vendor_nav.html:25
+msgid "التالي"
+msgstr "Next"
+
+#: purchasing/templates/purchasing/reports.html:9
+#, fuzzy
+#| msgid "القيمة التقديرية"
+msgid "التقارير التشغيلية"
+msgstr "Estimated value"
+
+#: purchasing/templates/purchasing/reports.html:10
+#, fuzzy
+#| msgid "تاريخ التسليم لقائمة الموردين"
+msgid "تقارير المشتريات والموردين"
+msgstr "Vendor list due date"
+
+#: purchasing/templates/purchasing/reports.html:11
+msgid "تقارير العمليات حسب الإدارة والمنطقة وطريقة التنفيذ، وتنبيهات انتهاء مستندات الموردين، مع إمكانية التصدير إلى CSV."
+msgstr "Operational reports by department, region, and method, plus expiring vendor document alerts and CSV export."
+
+#: purchasing/templates/purchasing/reports.html:14
+#, fuzzy
+#| msgid "موردو العمليات"
+msgid "تصدير العمليات CSV"
+msgstr "Operation vendors"
+
+#: purchasing/templates/purchasing/reports.html:15
+#, fuzzy
+#| msgid "جميع أوامر الشراء"
+msgid "تصدير أوامر التوريد CSV"
+msgstr "All purchase orders"
+
+#: purchasing/templates/purchasing/reports.html:16
+#, fuzzy
+#| msgid "المستندات والتواريخ"
+msgid "تصدير المستندات المنتهية CSV"
+msgstr "Documents and dates"
+
+#: purchasing/templates/purchasing/reports.html:22
+#: purchasing/templates/purchasing/task_request_list.html:40
+#, fuzzy
+#| msgid "الموقف العام"
+msgid "الموقف: الكل"
+msgstr "General position"
+
+#: purchasing/templates/purchasing/reports.html:28
+#: purchasing/templates/purchasing/task_request_list.html:46
+#, fuzzy
+#| msgid "إدارة الملف"
+msgid "إدارة الملف: الكل"
+msgstr "File administration"
+
+#: purchasing/templates/purchasing/reports.html:34
+#: purchasing/templates/purchasing/task_request_list.html:52
+#, fuzzy
+#| msgid "المنطقة الحرة"
+msgid "المنطقة: الكل"
+msgstr "Free zone"
+
+#: purchasing/templates/purchasing/reports.html:40
+#: purchasing/templates/purchasing/task_request_list.html:58
+#, fuzzy
+#| msgid "طرق التنفيذ"
+msgid "التنفيذ: الكل"
+msgstr "Execution methods"
+
+#: purchasing/templates/purchasing/reports.html:45
+msgid "تطبيق"
+msgstr "Apply"
+
+#: purchasing/templates/purchasing/reports.html:53
+#, fuzzy
+#| msgid "إجمالي القيمة التقديرية"
+msgid "إجمالي القيمة التقديرية للعمليات حسب العملة"
+msgstr "Estimated total value"
+
+#: purchasing/templates/purchasing/reports.html:54
+#, fuzzy
+#| msgid "العلامة التجارية"
+msgid "وفق التصفية المختارة"
+msgstr "Brand"
+
+#: purchasing/templates/purchasing/reports.html:57
+#, fuzzy
+#| msgid "موردو العمليات"
+msgid "عدد العمليات"
+msgstr "Operation vendors"
+
+#: purchasing/templates/purchasing/reports.html:57
+#: purchasing/templates/purchasing/reports.html:78
+msgid "الإجمالي"
+msgstr "Total"
+
+#: purchasing/templates/purchasing/reports.html:67
+#: purchasing/templates/purchasing/reports.html:88
+#, fuzzy
+#| msgid "لا توجد سجلات بعد"
+msgid "لا توجد بيانات."
+msgstr "No records yet"
+
+#: purchasing/templates/purchasing/reports.html:74
+#, fuzzy
+#| msgid "الأوامر حسب الحالة"
+msgid "إجمالي أوامر التوريد حسب العملة"
+msgstr "Orders by status"
+
+#: purchasing/templates/purchasing/reports.html:75
+#, fuzzy
+#| msgid "جميع أوامر الشراء"
+msgid "جميع أوامر التوريد المسجلة"
+msgstr "All purchase orders"
+
+#: purchasing/templates/purchasing/reports.html:78
+#, fuzzy
+#| msgid "أحدث الأوامر"
+msgid "عدد الأوامر"
+msgstr "Latest orders"
+
+#: purchasing/templates/purchasing/reports.html:95
+#, fuzzy
+#| msgid "عدد العمليات المستلمة"
+msgid "أحدث العمليات المطابقة للتقرير"
+msgstr "Received operations"
+
+#: purchasing/templates/purchasing/reports.html:122
+#, fuzzy
+#| msgid "لا توجد عملية شراء"
+msgid "لا توجد عمليات مطابقة."
+msgstr "No purchase operation"
+
+#: purchasing/templates/purchasing/reports.html:127
+msgid "تنبيهات مستندات الموردين (منتهية أو تنتهي خلال 30 يومًا)"
+msgstr "Vendor document alerts (expired or expiring within 30 days)"
+
+#: purchasing/templates/purchasing/reports.html:136
+#, fuzzy
+#| msgid "انتهاء ضريبة القيمة المضافة"
+msgid "انتهاء القيمة المضافة"
+msgstr "VAT expiry"
+
+#: purchasing/templates/purchasing/reports.html:150
+#, fuzzy
+#| msgid "لا توجد أنشطة مسجلة لهذا المورد."
+msgid "لا توجد مستندات منتهية أو قريبة الانتهاء."
+msgstr "No activities registered for this vendor."
+
+#: purchasing/templates/purchasing/statistics.html:9
+#, fuzzy
+#| msgid "تحليلات المشتريات"
+msgid "تحليل الأداء"
+msgstr "Purchasing analytics"
+
+#: purchasing/templates/purchasing/statistics.html:10
+#, fuzzy
+#| msgid "تاريخ التسليم لقائمة الموردين"
+msgid "إحصائيات المشتريات والموردين"
+msgstr "Vendor list due date"
+
+#: purchasing/templates/purchasing/statistics.html:11
+msgid "مؤشرات الحجم والتوزيع الجغرافي وطرق التنفيذ وتصنيفات الموردين ونسبة استيفاء أوامر التوريد المثالية."
+msgstr "Volume, regional distribution, execution methods, vendor categories, and Perfect Order metrics."
+
+#: purchasing/templates/purchasing/statistics.html:14
+#, fuzzy
+#| msgid "القيمة التقديرية"
+msgid "التقارير التفصيلية"
+msgstr "Estimated value"
+
+#: purchasing/templates/purchasing/statistics.html:20
+#: purchasing/templates/purchasing/task_request_list.html:21
+#, fuzzy
+#| msgid "إجمالي التعاملات"
+msgid "إجمالي العمليات"
+msgstr "Total value"
+
+#: purchasing/templates/purchasing/statistics.html:25
+#, fuzzy
+#| msgid "الموردون في الدليل"
+msgid "الموردون المسجلون بالدليل"
+msgstr "Vendors in the register"
+
+#: purchasing/templates/purchasing/statistics.html:27
+#, fuzzy
+#| msgid "نشاط مورد"
+msgid "ربط نشاط بمورد"
+msgstr "Vendor activity"
+
+#: purchasing/templates/purchasing/statistics.html:32
+msgid "أمر مثالي (7/7)"
+msgstr "Perfect order (7/7)"
+
+#: purchasing/templates/purchasing/statistics.html:35
+msgid "نسبة Perfect Order"
+msgstr "Perfect Order Rate"
+
+#: purchasing/templates/purchasing/statistics.html:37
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "من إجمالي أوامر التوريد"
+msgstr "Purchase order status"
+
+#: purchasing/templates/purchasing/statistics.html:43
+#, fuzzy
+#| msgid "إدارة الملف"
+msgid "العمليات حسب إدارة الملف"
+msgstr "File administration"
+
+#: purchasing/templates/purchasing/statistics.html:44
+#, fuzzy
+#| msgid "التوزيع خلال دورة عمل المشتريات"
+msgid "توزيع العمليات بين إدارات المشتريات"
+msgstr "Distribution across the purchasing cycle"
+
+#: purchasing/templates/purchasing/statistics.html:56
+#, fuzzy
+#| msgid "طريقة التنفيذ"
+msgid "العمليات حسب طريقة التنفيذ"
+msgstr "Execution method"
+
+#: purchasing/templates/purchasing/statistics.html:57
+msgid "مناقصات وأوامر مباشرة وعاجلة"
+msgstr "Tenders, direct orders, and urgent purchases"
+
+#: purchasing/templates/purchasing/statistics.html:69
+#, fuzzy
+#| msgid "الأوامر حسب الحالة"
+msgid "العمليات حسب المنطقة"
+msgstr "Orders by status"
+
+#: purchasing/templates/purchasing/statistics.html:70
+#, fuzzy
+#| msgid "التوزيع خلال دورة عمل المشتريات"
+msgid "التوزيع الجغرافي للعمليات"
+msgstr "Distribution across the purchasing cycle"
+
+#: purchasing/templates/purchasing/statistics.html:84
+#, fuzzy
+#| msgid "الموردون في الدليل"
+msgid "الموردون حسب موقف التسجيل"
+msgstr "Vendors in the register"
+
+#: purchasing/templates/purchasing/statistics.html:85
+#, fuzzy
+#| msgid "بيانات التسجيل"
+msgid "حالة الاعتماد والتسجيل"
+msgstr "Registration data"
+
+#: purchasing/templates/purchasing/statistics.html:97
+#, fuzzy
+#| msgid "الموردون في الدليل"
+msgid "الموردون حسب نوع الكراسة والدولة"
+msgstr "Vendors in the register"
+
+#: purchasing/templates/purchasing/statistics.html:98
+#, fuzzy
+#| msgid "انتهاء السجل التجاري"
+msgid "التسجيل المحلي والخارجي"
+msgstr "Trade register expiry"
+
+#: purchasing/templates/purchasing/statistics.html:118
+#, fuzzy
+#| msgid "الأنشطة الرئيسية"
+msgid "أكثر الأنشطة الرئيسية تسجيلًا"
+msgstr "Main activities"
+
+#: purchasing/templates/purchasing/statistics.html:119
+#, fuzzy
+#| msgid "مستندات خاصة بسجل الموردين"
+msgid "أعلى 8 مجالات نشاط في سجل الموردين"
+msgstr "Vendor register documents"
+
+#: purchasing/templates/purchasing/statistics.html:133
+#, fuzzy
+#| msgid "موردو العمليات"
+msgid "موقف اعتماد قوائم العمليات"
+msgstr "Operation vendors"
+
+#: purchasing/templates/purchasing/statistics.html:145
+#, fuzzy
+#| msgid "الأوامر حسب الحالة"
+msgid "أوامر التوريد حسب العملة"
+msgstr "Orders by status"
+
+#: purchasing/templates/purchasing/task_request_detail.html:15
+#: purchasing/templates/purchasing/vendor_list.html:4
+msgid "قائمة الموردين"
+msgstr "Vendor List"
+
+#: purchasing/templates/purchasing/task_request_detail.html:18
+#, fuzzy
+#| msgid "تعديل البيانات"
+msgid "تعديل الطلب"
+msgstr "Edit data"
+
+#: purchasing/templates/purchasing/task_request_detail.html:29
+#, fuzzy
+#| msgid "أوامر مرتبطة"
+msgid "أوامر التوريد المرتبطة"
+msgstr "Linked orders"
+
+#: purchasing/templates/purchasing/task_request_form.html:11
+msgid "نموذج طلب المهمات"
+msgstr "Task request form"
+
+#: purchasing/templates/purchasing/task_request_form.html:16
+msgid "رقم العملية:"
+msgstr "Operation number:"
+
+#: purchasing/templates/purchasing/task_request_form.html:30
+msgid "الموقع التنظيمي"
+msgstr "Organisational position"
+
+#: purchasing/templates/purchasing/task_request_list.html:10
+#, fuzzy
+#| msgid "طلبات المهمات"
+msgid "طلبات المهمات والعمليات"
+msgstr "Task requests"
+
+#: purchasing/templates/purchasing/task_request_list.html:11
+#, fuzzy
+#| msgid "النموذج الذي يملأه موظف المشتريات: بيان الطلب والجهة الطالبة ومركز التكلفة والمشروع، وكل قائمة فيه جدول مستقل."
+msgid "سجل طلبات المهمات والعمليات الشرائية: بيان الطلب والجهة الطالبة وإدارة الملف وطريقة التنفيذ ودورة المناقصة."
+msgstr "The form completed by the purchasing employee: request statement, requesting entity, cost center and project; every list is its own table."
+
+#: purchasing/templates/purchasing/task_request_list.html:15
+#, fuzzy
+#| msgid "المشتريات"
+msgid "شاشة المشتريات"
+msgstr "Purchasing"
+
+#: purchasing/templates/purchasing/task_request_list.html:23
+#, python-format
+msgid "سنة %(year)s"
+msgstr "Year %(year)s"
+
+#: purchasing/templates/purchasing/task_request_list.html:28
+#, fuzzy
+#| msgid "تاريخ تسليم المتابعة"
+msgid "قيد التنفيذ والمتابعة"
+msgstr "Follow-up delivery date"
+
+#: purchasing/templates/purchasing/task_request_list.html:31
+#, fuzzy
+#| msgid "الأنشطة المسجلة"
+msgid "النتائج المطابقة"
+msgstr "Registered activities"
+
+#: purchasing/templates/purchasing/task_request_list.html:33
+#, fuzzy
+#| msgid "الجهة الطالبة"
+msgid "حسب التصفية الحالية"
+msgstr "Requesting entity"
+
+#: purchasing/templates/purchasing/task_request_list.html:38
+#, fuzzy
+#| msgid "تاريخ إعتماد القائمة من الجهة الطالبة"
+msgid "بحث برقم العملية أو البيان أو SAP أو الجهة الطالبة..."
+msgstr "List approved by requesting entity date"
+
+#: purchasing/templates/purchasing/task_request_list.html:73
+msgid "تاريخ الاستلام"
+msgstr "Received date"
+
+#: purchasing/templates/purchasing/task_request_list.html:96
+msgid "البطاقة"
+msgstr "Card"
+
+#: purchasing/templates/purchasing/task_request_list.html:99
+#, fuzzy
+#| msgid "لا توجد طلبات مهمات بعد."
+msgid "لا توجد طلبات مهمات مطابقة."
+msgstr "No task requests yet."
+
+#: purchasing/templates/purchasing/vendor_detail.html:7
+msgid "جميع الموردين"
+msgstr "All vendors"
+
+#: purchasing/templates/purchasing/vendor_detail.html:13
+#, python-format
+msgid "المورد %(supplier_id)s"
+msgstr "Vendor %(supplier_id)s"
+
+#: purchasing/templates/purchasing/vendor_detail.html:27
+msgid "تعديل البيانات"
+msgstr "Edit data"
+
+#: purchasing/templates/purchasing/vendor_detail.html:35
+msgid "أوامر مرتبطة"
+msgstr "Linked orders"
+
+#: purchasing/templates/purchasing/vendor_detail.html:38
+#: purchasing/templates/purchasing/vendor_list.html:246
+msgid "إجمالي التعاملات"
+msgstr "Total value"
+
+#: purchasing/templates/purchasing/vendor_detail.html:40
+msgid "جميع الأوامر"
+msgstr "All orders"
+
+#: purchasing/templates/purchasing/vendor_detail.html:45
+msgid "خدمات مسجلة"
+msgstr "Registered services"
+
+#: purchasing/templates/purchasing/vendor_detail.html:62
+#: purchasing/templates/purchasing/vendor_list.html:238
+msgid "الأنشطة المسجلة"
+msgstr "Registered activities"
+
+#: purchasing/templates/purchasing/vendor_detail.html:65
+msgid "التسجيل"
+msgstr "Registration"
+
+#: purchasing/templates/purchasing/vendor_detail.html:84
+#: purchasing/templates/purchasing/vendor_form.html:293
+msgid "لا توجد أنشطة مسجلة لهذا المورد."
+msgstr "No activities registered for this vendor."
+
+#: purchasing/templates/purchasing/vendor_detail.html:90
+#, fuzzy
+#| msgid "عدد العمليات المستلمة"
+msgid "العمليات المشارك بها"
+msgstr "Received operations"
+
+#: purchasing/templates/purchasing/vendor_form.html:13
+msgid "بيانات المورد الاساسية"
+msgstr "Master Vendor Data"
+
+#: purchasing/templates/purchasing/vendor_form.html:19
+#, fuzzy
+#| msgid "مورد جديد"
+msgid "تسجيل مورد جديد"
+msgstr "New vendor"
+
+#: purchasing/templates/purchasing/vendor_form.html:56
+#, fuzzy
+#| msgid "رقم ضريبة القيمة المضافة"
+msgid "يرجى مراجعة الحقول التالية:"
+msgstr "VAT number"
+
+#: purchasing/templates/purchasing/vendor_form.html:66
+msgid "أسم المورد / عربى"
+msgstr "Vendor name (Arabic)"
+
+#: purchasing/templates/purchasing/vendor_form.html:70
+msgid "أسم المورد / انجليزى"
+msgstr "Vendor name (English)"
+
+#: purchasing/templates/purchasing/vendor_form.html:74
+#: purchasing/templates/purchasing/vendor_list.html:219
+msgid "البلد"
+msgstr "Country"
+
+#: purchasing/templates/purchasing/vendor_form.html:78
+msgid "صاحب المنشأة"
+msgstr "Owner name"
+
+#: purchasing/templates/purchasing/vendor_form.html:82
+msgid "السجل التجاري"
+msgstr "Trade register"
+
+#: purchasing/templates/purchasing/vendor_form.html:86
+msgid "تاريخ انتهاء السجل"
+msgstr "Trade register expiry"
+
+#: purchasing/templates/purchasing/vendor_form.html:90
+msgid "البطاقة الضريبية"
+msgstr "Tax card"
+
+#: purchasing/templates/purchasing/vendor_form.html:94
+msgid "تاريخ انتهاء البطاقة"
+msgstr "Tax card expiry"
+
+#: purchasing/templates/purchasing/vendor_form.html:98
+msgid "القيمة المضافة"
+msgstr "VAT no."
+
+#: purchasing/templates/purchasing/vendor_form.html:102
+msgid "تاريخ انتهاء القيمة المضافة"
+msgstr "VAT expiry"
+
+#: purchasing/templates/purchasing/vendor_form.html:106
+msgid "مبلغ رأس المال"
+msgstr "Capital amount"
+
+#: purchasing/templates/purchasing/vendor_form.html:138
+#: purchasing/templates/purchasing/vendor_list.html:43
+#: purchasing/templates/purchasing/vendor_list.html:92 purchasing/views.py:522
+msgid "معتمد A"
+msgstr "A Certified"
+
+#: purchasing/templates/purchasing/vendor_form.html:142
+msgid "الشخص المتصل"
+msgstr "Contact person"
+
+#: purchasing/templates/purchasing/vendor_form.html:166
+msgid "CD Vendor"
+msgstr "CD Vendor"
+
+#: purchasing/templates/purchasing/vendor_form.html:182
+msgid "مسجل محلي"
+msgstr "Registered locally"
+
+#: purchasing/templates/purchasing/vendor_form.html:185
+msgid "مسجل خارجي"
+msgstr "Registered abroad"
+
+#: purchasing/templates/purchasing/vendor_form.html:201
+msgid "الفاكس"
+msgstr "Fax"
+
+#: purchasing/templates/purchasing/vendor_form.html:210
+msgid "الموقع الالكتروني"
+msgstr "Website"
+
+#: purchasing/templates/purchasing/vendor_form.html:213
+msgid "تليفون الوكيل"
+msgstr "Agent phone"
+
+#: purchasing/templates/purchasing/vendor_form.html:216
+msgid "فاكس الوكيل"
+msgstr "Agent fax"
+
+#: purchasing/templates/purchasing/vendor_form.html:219
+msgid "محمول الوكيل"
+msgstr "Agent mobile"
+
+#: purchasing/templates/purchasing/vendor_form.html:249
+msgid "بطاقة المورد"
+msgstr "Vendor card"
+
+#: purchasing/templates/purchasing/vendor_form.html:255
+msgid "أنشطة المورد"
+msgstr "Vendor activities"
+
+#: purchasing/templates/purchasing/vendor_form.html:260
+msgid "كود فرعى"
+msgstr "Sub-activity code"
+
+#: purchasing/templates/purchasing/vendor_form.html:261
+#: purchasing/templates/purchasing/vendor_form.html:262
+msgid "أسم النشاط الفرعى"
+msgstr "Sub-activity name"
+
+#: purchasing/templates/purchasing/vendor_form.html:268
+msgid "الماركة أو الفئة"
+msgstr "Brand or class"
+
+#: purchasing/templates/purchasing/vendor_form.html:288
+msgid "إزالة"
+msgstr "Remove"
+
+#: purchasing/templates/purchasing/vendor_form.html:301
+msgid "إضافة نشاط"
+msgstr "Add activity"
+
+#: purchasing/templates/purchasing/vendor_form.html:303
+#, fuzzy
+#| msgid "إضافة النشاط"
+msgid "تصفية قائمة الأنشطة"
+msgstr "Add activity"
+
+#: purchasing/templates/purchasing/vendor_form.html:304
+msgid "ابحث بالكود أو اسم النشاط..."
+msgstr "Search by activity code or name..."
+
+#: purchasing/templates/purchasing/vendor_form.html:317
+msgid "إضافة النشاط"
+msgstr "Add activity"
+
+#: purchasing/templates/purchasing/vendor_list.html:19
+msgid "قائمة"
+msgstr "List"
+
+#: purchasing/templates/purchasing/vendor_list.html:23
+msgid "كروت"
+msgstr "Cards"
+
+#: purchasing/templates/purchasing/vendor_list.html:31
+msgid "إجمالي الموردين"
+msgstr "Total vendors"
+
+#: purchasing/templates/purchasing/vendor_list.html:35
+msgid "المسجلون"
+msgstr "Registered"
+
+#: purchasing/templates/purchasing/vendor_list.html:39
+msgid "لديهم أنشطة مسجلة"
+msgstr "With activities"
+
+#: purchasing/templates/purchasing/vendor_list.html:53
+msgid "كود المورد أو الاسم أو الهاتف أو البريد أو النشاط"
+msgstr "Supplier ID, name, phone, email, or activity"
+
+#: purchasing/templates/purchasing/vendor_list.html:58
+#: purchasing/templates/purchasing/vendor_list.html:67
+#: purchasing/templates/purchasing/vendor_list.html:76
+#: purchasing/templates/purchasing/vendor_list.html:85
+#: purchasing/templates/purchasing/vendor_list.html:94
+msgid "الكل"
+msgstr "All"
+
+#: purchasing/templates/purchasing/vendor_list.html:108
+msgid "تصفياتي:"
+msgstr "My presets:"
+
+#: purchasing/templates/purchasing/vendor_list.html:121
+msgid "حذف التصفية"
+msgstr "Delete preset"
+
+#: purchasing/templates/purchasing/vendor_list.html:125
+msgid "لا توجد تصفيات محفوظة بعد."
+msgstr "No saved presets yet."
+
+#: purchasing/templates/purchasing/vendor_list.html:129
+#, python-format
+msgid "النتائج: %(count)s"
+msgstr "Results: %(count)s"
+
+#: purchasing/templates/purchasing/vendor_list.html:135
+msgid "اختيار الأعمدة وحفظ تصفية"
+msgstr "Choose columns & save preset"
+
+#: purchasing/templates/purchasing/vendor_list.html:154
+msgid "تطبيق الأعمدة"
+msgstr "Apply columns"
+
+#: purchasing/templates/purchasing/vendor_list.html:166
+msgid "حفظ كتصفية"
+msgstr "Save as preset"
+
+#: purchasing/templates/purchasing/vendor_list.html:227
+msgid "E_MAIL"
+msgstr "E-mail"
+
+#: purchasing/templates/purchasing/vendor_list.html:252
+msgid "فتح الملف"
+msgstr "Open profile"
+
+#: purchasing/templates/purchasing/vendor_list.html:256
+#: purchasing/templates/purchasing/vendor_list.html:287
+msgid "لا يوجد موردون مطابقون."
+msgstr "No matching vendors."
+
+#: purchasing/templates/registration/login.html:8
+msgid "المشتريات | تسجيل الدخول"
+msgstr "Purchasing | Sign in"
+
+#: purchasing/templates/registration/login.html:15
+msgid "الوصول الداخلي"
+msgstr "Internal access"
+
+#: purchasing/templates/registration/login.html:16
+msgid "مرحبًا بعودتك"
+msgstr "Welcome back"
+
+#: purchasing/templates/registration/login.html:17
+msgid "سجّل الدخول برقم الموظف وكلمة المرور الخاصة بالشركة للوصول إلى مساحة عمل المشتريات."
+msgstr "Sign in with your employee number and company password to reach the purchasing workspace."
+
+#: purchasing/templates/registration/login.html:38
+msgid "تسجيل الدخول"
+msgstr "Sign in"
+
+#: purchasing/views.py:284 purchasing/views.py:503 purchasing/views.py:505
+#: purchasing/views.py:507 purchasing/views.py:509
+msgid "نعم"
+msgstr "Yes"
+
+#: purchasing/views.py:450
+msgid "اكتب اسمًا للتصفية."
+msgstr "Please enter a preset name."
+
+#: purchasing/views.py:452
+msgid "اختر عمودًا واحدًا على الأقل."
+msgstr "Please select at least one column."
+
+#: purchasing/views.py:459
+msgid "تم حفظ التصفية «{}»."
+msgstr "Saved preset “{}”."
+
+#: purchasing/views.py:482
+msgid "تم حذف التصفية."
+msgstr "Preset deleted."
+
+#: purchasing/views.py:585
+msgid "فاكس ٣"
+msgstr "Fax 3"
+
+#: purchasing/views.py:586
+msgid "بريد إلكتروني ١"
+msgstr "Email 1"
+
+#: purchasing/views.py:735
+msgid "لم يتم العثور على عملية برقم «{}»."
+msgstr "No operation found with number “{}”."
+
+#: purchasing/views.py:745
+msgid "لا توجد عملية شراء"
+msgstr "No purchase operation"
+
+#: purchasing/views.py:761
+msgid "اختر موردًا صحيحًا لإضافته إلى القائمة."
+msgstr "Choose a valid vendor to add to the list."
+
+#: purchasing/views.py:766
+msgid "المورد {} مسجل بالفعل على هذه العملية."
+msgstr "Vendor {} is already registered on this operation."
+
+#: purchasing/views.py:773
+msgid "تمت إضافة المورد {} إلى قائمة العملية."
+msgstr "Vendor {} added to the operation list."
+
+#: purchasing/views.py:782
+msgid "تم حذف المورد {} من القائمة."
+msgstr "Vendor {} removed from the list."
+
+#: purchasing/views.py:789
+msgid "تم تحديث القائمة إلى: {}."
+msgstr "List updated to: {}."
+
+#: purchasing/views.py:832
+#, fuzzy
+#| msgid "تم حفظ بيانات المورد {}."
+msgid "تم تحديث بيانات العملية {}."
+msgstr "Vendor {} was saved."
+
+#: purchasing/views.py:859
+#, fuzzy
+#| msgid "تم حفظ بيانات المورد {}."
+msgid "تم حفظ تقييم الموردين للعملية {}."
+msgstr "Vendor {} was saved."
+
+#: purchasing/views.py:907
+msgid "تم حفظ بيانات المورد {}."
+msgstr "Vendor {} was saved."
+
+#: purchasing/views.py:923
+msgid "تعديل بيانات المورد"
+msgstr "Edit vendor data"
+
+#: purchasing/views.py:929
+msgid "بيانات المورد"
+msgstr "Vendor data"
+
+#: purchasing/views.py:987
+msgid "تمت إضافة النشاط للمورد {}."
+msgstr "The activity was added to vendor {}."
+
+#: purchasing/views.py:989
+msgid "تعذر إضافة النشاط، راجع البيانات المدخلة."
+msgstr "The activity could not be added; check the entered data."
+
+#: purchasing/views.py:998
+msgid "تم حذف النشاط من المورد {}."
+msgstr "The activity was removed from vendor {}."
+
+#: purchasing/views.py:1010
+msgid "غير محدد"
+msgstr "Unspecified"
+
+#: purchasing/views.py:1320
+msgid "تم حفظ طلب المهمات {}."
+msgstr "Task request {} saved."
+
+#: purchasing/views.py:1332
+msgid "تعديل طلب المهمات"
+msgstr "Edit task request"
+
+#: purchasing/views.py:1494
+#, fuzzy
+#| msgid "موقف أمر التوريد"
+msgid "تم حفظ أمر التوريد {}."
+msgstr "Purchase order status"
+
+#: purchasing/views.py:1527
+#, fuzzy
+#| msgid "بيانات المورد"
+msgid "بيانات أمر التوريد"
+msgstr "Vendor data"
+
+#: purchasing/views.py:1529
+#, fuzzy
+#| msgid "رقم الكراسة"
+msgid "الرقم المرجعي"
+msgstr "Booklet number"
+
+#: purchasing/views.py:1546
+#, fuzzy
+#| msgid "تتبع التسليم والاستلام لأوامر الشراء المحلية."
+msgid "الشحن والتوريد والإفراج الجمركي"
+msgstr "Delivery and receipt tracking for local purchase orders."
+
+#: purchasing/views.py:1591
+#, fuzzy
+#| msgid "تم تحديث القائمة إلى: {}."
+msgid "تم تحديث حالة أمر التوريد إلى: {}."
+msgstr "List updated to: {}."
+
+#: purchasing/views.py:1597
+msgid "تم تحديث تقييم أمر التوريد المثالي."
+msgstr "Perfect Order evaluation updated."
+
+#~ msgid "الأوامر المقدَّمة"
+#~ msgstr "Submitted orders"
+
+#, python-format
+#~ msgid "قائمة موردي العملية %(number)s"
+#~ msgstr "Vendor list of operation %(number)s"
+
+#~ msgid "تعديل"
+#~ msgstr "Edit"
+
+#~ msgid "مستلم الطلب"
+#~ msgstr "Request receiver"
+
+#~ msgid "إلغاء اعتماد A"
+#~ msgstr "Revoke A certification"
+
+#~ msgid "اعتماد المورد A"
+#~ msgstr "Certify vendor A"
+
+#~ msgid "المعتمدون A فقط"
+#~ msgstr "A-certified only"
+
+#~ msgid "تم إلغاء اعتماد المورد {}."
+#~ msgstr "The certification of vendor {} was revoked."
+
+#~ msgid "تقارير التشغيل والإنفاق عبر أنشطة المشتريات."
+#~ msgstr "Operations and spend reports across purchasing activities."
+
+#~ msgid "مؤشرات الحجم والقيمة وأداء الموردين."
+#~ msgstr "Volume, value and vendor performance indicators."
+
+#~ msgid "خارجي"
+#~ msgstr "Foreign"
+
+#~ msgid "محلي"
+#~ msgstr "Local"
+
+#~ msgid "متابعة خارجي"
+#~ msgstr "Foreign follow-up"
+
+#~ msgid "مشتريات عاجلة"
+#~ msgstr "Urgent purchasing"
+
+#~ msgid "نظرة عامة على المشتريات"
+#~ msgstr "Purchasing overview"
+
+#~ msgid "تابع الطلبات والاعتمادات والالتزامات المالية مع كل مورد في مكان واحد."
+#~ msgstr "Follow requests, approvals and committed value with every vendor in one place."
+
+#~ msgid "أدخل بيانات المورد ثم سجّل أنشطته من الشاشة نفسها."
+#~ msgstr "Enter the vendor data, then register its activities on the same screen."
+
+#~ msgid "دليل الموردين"
+#~ msgstr "Vendor directory"
+
+#~ msgid "الموردون المسجلون وتصنيفهم ودولتهم مع حجم أوامر الشراء وإجمالي التعاملات."
+#~ msgstr "Registered vendors with their category, country, purchase order volume and total value."
+
+#~ msgid "كل الأنواع"
+#~ msgstr "All types"
+
+#, python-format
+#~ msgid "%(total_vendors)s مورد"
+#~ msgstr "%(total_vendors)s vendors"
+
+#, python-format
+#~ msgid "مطابق لـ «%(query)s»"
+#~ msgstr "matching «%(query)s»"
+
+#~ msgid "التواصل"
+#~ msgstr "Contact"
+
+#~ msgid "A"
+#~ msgstr "A"
+
+#~ msgid "تم إنشاء أمر الشراء {}."
+#~ msgstr "Purchase order {} created."
+
+#~ msgid "لا يمكن نقل {} من {} إلى {}."
+#~ msgstr "Cannot move {} from {} to {}."
+
+#~ msgid "تم نقل {} إلى {}."
+#~ msgstr "{} moved to {}."
+
+#~ msgid "أوامر الاستيراد وشروط الشحن والتنسيق مع الموردين الأجانب."
+#~ msgstr "Import orders, shipping terms and coordination with foreign vendors."
+
+#~ msgid "الشحنات والجمارك ومراحل التسليم لأوامر الاستيراد."
+#~ msgstr "Shipments, customs and delivery stages for import orders."
+
+#~ msgid "مشتريات عاجلة تُنفَّذ بأسعار فورية."
+#~ msgstr "Urgent purchases at spot prices."

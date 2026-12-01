@@ -1,0 +1,104 @@
+{% load i18n %}
+<div class="record-form-sections agency-form-sections">
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">01</span>
+      <div>
+        <h3>{% trans "بيانات الوكالة" %}</h3>
+        <p class="muted-note">{% trans "الاسم والعنوان المعتمد للوكالة" %}</p>
+      </div>
+    </div>
+    <div class="form-grid-2 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "name" or field.name == "address" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">02</span>
+      <div>
+        <h3>{% trans "أرقام الهاتف" %}</h3>
+        <p class="muted-note">{% trans "أدخل رقمًا أساسيًا وأرقامًا بديلة عند الحاجة." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-3 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "phone_1" or field.name == "phone_2" or field.name == "phone_3" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">03</span>
+      <div>
+        <h3>{% trans "أرقام المحمول" %}</h3>
+        <p class="muted-note">{% trans "أضف أرقام المحمول المباشرة للوكالة." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-3 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "mobile_1" or field.name == "mobile_2" or field.name == "mobile_3" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">04</span>
+      <div>
+        <h3>{% trans "أرقام الفاكس" %}</h3>
+        <p class="muted-note">{% trans "أضف أرقام الفاكس المتاحة للوكالة." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-3 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "fax_1" or field.name == "fax_2" or field.name == "fax_3" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">05</span>
+      <div>
+        <h3>{% trans "البريد الإلكتروني" %}</h3>
+        <p class="muted-note">{% trans "أضف عناوين البريد الإلكتروني الرسمية للوكالة." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-3 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "email_1" or field.name == "email_2" or field.name == "email_3" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">06</span>
+      <div>
+        <h3>{% trans "الحالة والملاحظات" %}</h3>
+        <p class="muted-note">{% trans "حدد الوكيل الرئيسي وأضف أي تفاصيل مساندة." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-2 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "notes" or field.name == "is_primary" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>

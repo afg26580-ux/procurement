@@ -1,0 +1,103 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="agents" %}
+
+<div class="page-head page-head-tight">
+  <div>
+    <p class="eyebrow">{% trans "الوكلاء" %}</p>
+    <h1>{% trans "وكلاء المورد" %}</h1>
+    <p class="hero-copy">{% trans "إدارة الوكلاء والوكالات المرتبطة بهذا المورد" %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button secondary small" href="{% url 'purchasing:vendor_detail' vendor.pk %}">{% trans "بطاقة المورد" %}</a>
+    <a class="button secondary small" href="{% url 'purchasing:vendor_edit' vendor.pk %}">{% trans "بيانات المورد" %}</a>
+    <a class="button secondary small" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "جهات الاتصال" %}</a>
+  </div>
+</div>
+
+<section class="info-card">
+  <div class="activities-head">
+    <div>
+      <h2>{% trans "الوكلاء المسجلون" %}</h2>
+      <p class="muted-note">{% trans "كل وكيل مرتبط بهذا المورد مع بيانات التواصل الخاصة به." %}</p>
+    </div>
+    <span class="pill info">{{ agents|length }} {% trans "وكيل" %}</span>
+  </div>
+
+  {% if agents %}
+    <div class="vendor-table-wrap">
+      <table class="vendor-table">
+        <thead>
+          <tr>
+            <th>{% trans "اسم الوكيل" %}</th>
+            <th>{% trans "العنوان" %}</th>
+            <th>{% trans "هاتف" %}</th>
+            <th>{% trans "محمول" %}</th>
+            <th>{% trans "فاكس" %}</th>
+            <th>{% trans "بريد" %}</th>
+            <th>{% trans "رئيسي" %}</th>
+            <th class="actions-col">{% trans "إجراءات" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in agents %}
+            <tr>
+              <td class="name">{{ a.name }}</td>
+              <td>{{ a.address|default:"—" }}</td>
+              <td class="mono"><bdi dir="ltr">{{ a.phone_1|default:a.phone_2|default:a.phone_3|default:"—" }}</bdi></td>
+              <td class="mono"><bdi dir="ltr">{{ a.mobile_1|default:a.mobile_2|default:a.mobile_3|default:"—" }}</bdi></td>
+              <td class="mono"><bdi dir="ltr">{{ a.fax_1|default:a.fax_2|default:a.fax_3|default:"—" }}</bdi></td>
+              <td class="mono"><bdi dir="ltr">{{ a.email_1|default:a.email_2|default:a.email_3|default:"—" }}</bdi></td>
+              <td>{% if a.is_primary %}<span class="pill approved">{% trans "رئيسي" %}</span>{% else %}—{% endif %}</td>
+              <td class="row-actions">
+                <a class="button secondary small" href="{% url 'purchasing:vendor_agent_edit' vendor.pk a.pk %}">{% trans "تعديل" %}</a>
+                <form method="post" class="inline-form"
+                      action="{% url 'purchasing:vendor_agent_delete' vendor.pk a.pk %}"
+                      onsubmit="return confirm('{% trans "حذف الوكيل؟" %}');">
+                  {% csrf_token %}
+                  <button type="submit" class="button danger small">{% trans "حذف" %}</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">{% trans "لا يوجد وكلاء مسجلون لهذا المورد." %}</p>
+  {% endif %}
+</section>
+
+<section class="info-card form-card section-gap record-create-card">
+  <div class="record-editor-card-head">
+    <span class="record-editor-icon" aria-hidden="true">+</span>
+    <div>
+      <h2>{% trans "إضافة وكيل جديد" %}</h2>
+      <p class="muted-note">{% trans "أضف بيانات الوكالة ووسائل التواصل المرتبطة بها." %}</p>
+    </div>
+    <span class="record-create-label">{% trans "إضافة جديدة" %}</span>
+  </div>
+
+  {% if form.errors %}
+    <div class="form-errors" role="alert">
+      <strong>{% trans "يرجى مراجعة الحقول التالية:" %}</strong>
+      <ul>
+        {% for field in form %}{% if field.errors %}<li>{{ field.label }}: {{ field.errors|join:", " }}</li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post" class="supplier-form">
+    {% csrf_token %}
+    {% include "purchasing/vendor/_agent_form_fields.html" with form=form %}
+    <div class="form-actions record-form-actions">
+      <button type="submit" class="button">{% trans "إضافة الوكيل" %}</button>
+      <a class="button secondary" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "إلغاء" %}</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

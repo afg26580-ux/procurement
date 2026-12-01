@@ -20,22 +20,15 @@ The navbar contains:
 
 | Module | Route | State |
 | --- | --- | --- |
-| Dashboard | `/` | Order, spend, and vendor overview |
-| RFQ | `/rfq/` | Placeholder |
-| Foreign Purchasing | `/foreign-purchasing/` | Placeholder |
-| Local Purchasing | `/local-purchasing/` | Purchase order list |
-| Vendor List | `/vendor-list/` | Working vendor list |
-| Foreign Follow-up | `/foreign-follow-up/` | Placeholder |
-| Local Follow-up | `/local-follow-up/` | Placeholder |
-| Market Purchasing | `/market-purchasing/` | Placeholder |
-| Reports | `/reports/` | Placeholder |
-| Statistics | `/statistics/` | Placeholder |
+| Dashboard | `/` | Operations, PO, spend, and expiring-doc overview |
+| Purchasing (Operations) | `/purchasing/` | Operation vendor list, tender cycle edit, evaluation (`4.png`), F3/QP16 print (`5.png`) |
+| Task Requests (RFQ) | `/rfq/` | Searchable/filterable RFQ list, create, detail, and edit |
+| Purchase Orders | `/orders/` | Full PO tracking (L/C, shipping, clearance, checks) and 7-point Perfect Order evaluation |
+| Vendor List | `/vendor-list/` | Paginated vendor list/cards, column chooser, user presets, full profile, create/edit & activities |
+| Reports | `/reports/` | Operational and expiring-document reports with CSV export |
+| Statistics | `/statistics/` | Breakdowns by department, method, region, vendor status, category, and Perfect Order rate |
 
-The Dashboard at `/` summarizes open orders, committed spend, vendors, orders
-awaiting approval, status distribution, and recent activity. Local Purchasing
-holds the purchase-order demo (list, create, detail, and status transitions).
-Placeholder modules use the shared theme and are ready for their real fields
-and workflows.
+All views support Arabic (default) and English via the language toggle in the header (`/i18n/setlang/`).
 
 ## Vendor register
 
@@ -63,7 +56,7 @@ python3 manage.py import_vendors --file 2026.accdb
 ```
 
 The command upserts on supplier ID and activity code, so it is safe to re-run.
-The vendor list at `/vendor-list/` is paginated (50 per page) and searches
+The vendor list at `/vendor-list/` is paginated (52 per page) and searches
 supplier ID, both names, email and activity name/code. Each row opens
 `/vendor-list/<id>/`, which shows the full register: registration and committee
 details, booklet/SAP/CD data, all phone, mobile, fax and email slots, address and
@@ -94,7 +87,9 @@ Dependencies are installed in the local `.pylibs` folder (this machine has no
 ```bash
 export PYTHONPATH=.pylibs
 python3 manage.py migrate
-python3 manage.py seed_demo          # optional demo vendors/orders
+python3 manage.py import_vendors --json-dir resources_content/access/data
+python3 manage.py import_operations --json-dir resources_content/access/data
+python3 manage.py test purchasing
 python3 manage.py runserver 127.0.0.1:8000
 ```
 

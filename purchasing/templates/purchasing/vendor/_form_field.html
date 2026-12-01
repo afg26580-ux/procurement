@@ -1,0 +1,6 @@
+<div class="field field-{{ field.name }}{% if field.field.required %} is-required{% endif %}{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}{% if 'textarea' in field.field.widget.template_name %} full{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.help_text %}<span class="muted-note">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+</div>

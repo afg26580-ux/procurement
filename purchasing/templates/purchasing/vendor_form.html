@@ -1,0 +1,148 @@
+{% extends "purchasing/base.html" %}{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="form" %}
+
+{% if vendor %}{% include "purchasing/vendor_nav.html" %}{% endif %}
+
+{% if form.errors %}
+  <div class="form-errors" role="alert">
+    <strong>{% trans "يرجى مراجعة الحقول التالية:" %}</strong>
+    {% if form.non_field_errors %}<div>{{ form.non_field_errors|join:", " }}</div>{% endif %}
+    <ul>
+      {% for field in form %}{% if field.errors %}<li>{{ field.label }}: {{ field.errors|join:", " }}</li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<div class="supplier-form-wrap vendor-editor" data-tab-scope>
+  <div class="supplier-tabs" role="tablist">
+    {% for title, fields in form.tabs %}
+      <button type="button" class="tab-btn{% if forloop.first %} active{% endif %}" role="tab"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              data-tab-target="#pane-tab-{{ forloop.counter }}">
+        <span class="editor-tab-number">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+        <span>{{ title }}</span>
+      </button>
+    {% endfor %}
+    <button type="button" class="tab-btn" role="tab" aria-selected="false"
+            data-tab-target="#pane-activities">
+      <span class="editor-tab-number">06</span>
+      <span>{% trans "أنشطة المورد" %}</span>
+    </button>
+  </div>
+
+  <form method="post" class="supplier-form vendor-editor-form">
+    {% csrf_token %}
+
+    <div class="form-actions form-actions-top">
+      <button type="submit" class="button">
+        {% if vendor %}{% trans "حفظ التغييرات" %}{% else %}{% trans "حفظ بيانات المورد" %}{% endif %}
+      </button>
+      <a class="button secondary" href="{{ cancel_url }}">{% trans "إلغاء" %}</a>
+      {% if vendor %}
+        <a class="button secondary" href="{% url 'purchasing:vendor_detail' vendor.pk %}">{% trans "بطاقة المورد" %}</a>
+      {% endif %}
+      <span class="form-context">
+        {% if vendor %}{{ vendor.supplier_id }} · {{ total_vendors }} {% trans "مورد" %}{% else %}{% trans "إدخال مورد جديد" %}{% endif %}
+      </span>
+    </div>
+
+    {% for title, fields in form.tabs %}
+      <section class="tab-pane{% if forloop.first %} active{% endif %}" id="pane-tab-{{ forloop.counter }}" role="tabpanel">
+        <div class="info-card form-card">
+          <div class="editor-card-heading">
+            <span class="editor-step">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+            <div>
+              <h2>{{ title }}</h2>
+              <p class="muted-note">{% trans "أدخل المعلومات المطلوبة في هذا القسم، ويمكنك الانتقال بين الأقسام دون فقدان البيانات." %}</p>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            {% for field in fields %}
+              <div class="field field-{{ field.name }}{% if field.field.required %} is-required{% endif %}{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}{% if 'textarea' in field.field.widget.template_name %} full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<span class="muted-note">{{ field.help_text }}</span>{% endif %}
+                {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          {% if forloop.counter == 4 and vendor %}
+            <div class="form-actions">
+              <a class="button secondary small" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "إدارة جهات الاتصال" %}</a>
+              <span class="muted-note">{% trans "تُدار جهات الاتصال الإضافية من صفحة جهات الاتصال." %}</span>
+            </div>
+          {% elif forloop.counter == 5 and vendor %}
+            <div class="form-actions">
+              <a class="button secondary small" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "إدارة الوكلاء" %}</a>
+              <span class="muted-note">{% trans "تُدار الوكالات الإضافية من صفحة الوكلاء." %}</span>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    {% endfor %}
+
+    <div class="form-actions form-actions-bottom">
+      <button type="submit" class="button">
+        {% if vendor %}{% trans "حفظ التغييرات" %}{% else %}{% trans "حفظ بيانات المورد" %}{% endif %}
+      </button>
+      <a class="button secondary" href="{{ cancel_url }}">{% trans "إلغاء" %}</a>
+      {% if vendor %}
+        <a class="button secondary" href="{% url 'purchasing:vendor_detail' vendor.pk %}">{% trans "بطاقة المورد" %}</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <section class="tab-pane" id="pane-activities" role="tabpanel">
+    {% if vendor %}
+      {% include "purchasing/vendor/_activities_table.html" with vendor=vendor activities=activities %}
+
+      <div class="info-card form-card" style="margin-top:1rem;">
+        <h2>{% trans "إضافة نشاط" %}</h2>
+        <div class="field" style="margin-bottom:0.8rem;">
+          <label for="activity-filter">{% trans "تصفية قائمة الأنشطة" %}</label>
+          <input type="search" id="activity-filter" placeholder="{% trans 'ابحث بالكود أو اسم النشاط...' %}">
+        </div>
+        <form method="post" action="{% url 'purchasing:vendor_activity_add' vendor.pk %}">
+          {% csrf_token %}
+          <div class="form-grid-2">
+            {% for field in activity_form %}
+              <div class="field{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}{% if 'textarea' in field.field.widget.template_name %} full{% endif %}">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button">{% trans "إضافة النشاط" %}</button>
+          </div>
+        </form>
+      </div>
+      <script>
+        (function () {
+          var filterInput = document.getElementById("activity-filter");
+          var select = document.getElementById("id_activity");
+          if (!filterInput || !select) return;
+          var options = Array.prototype.slice.call(select.options);
+          filterInput.addEventListener("input", function () {
+            var q = filterInput.value.trim().toLowerCase();
+            options.forEach(function (opt) {
+              if (!opt.value) { opt.hidden = false; return; }
+              opt.hidden = q !== "" && opt.text.toLowerCase().indexOf(q) === -1;
+            });
+          });
+        })();
+      </script>
+    {% else %}
+      <div class="info-card form-card">
+        <h2>{% trans "أنشطة المورد" %}</h2>
+        <p class="muted-note">{% trans "احفظ المورد أولاً، ثم أضف أنشطته من هذه الشاشة." %}</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

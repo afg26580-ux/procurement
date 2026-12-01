@@ -1,0 +1,86 @@
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% blocktranslate with number=operation.number %}قائمة الموردين {{ number }}{% endblocktranslate %}</title>
+  <link rel="stylesheet" href="{% static 'purchasing/style.css' %}">
+</head>
+<body class="print-body">
+  <div class="print-sheet">
+    <header class="print-head">
+      <div style="display:flex;align-items:center;gap:0.8rem;">
+        <img src="{% static 'purchasing/pms-logo.svg' %}" alt="PMS" style="width:52px;height:52px;object-fit:contain;">
+        <div>
+          <p class="print-eyebrow">{% trans "بتروليم مارين سيرفسز — إدارة المشتريات" %}</p>
+          <h1>{% trans "إعتماد قائمة الموردين الخاصة بالعملية" %} {{ operation.number }}</h1>
+          <p class="print-sub">{{ operation.statement|default:"—" }}</p>
+        </div>
+      </div>
+      <dl class="print-meta">
+        <dt>{% trans "السنة" %}</dt><dd>{{ operation.year|default:operation.received_date|date:"Y" }}</dd>
+        <dt>{% trans "الجهة الطالبة" %}</dt><dd>{{ operation.requesting_entity|default:"—" }}</dd>
+        <dt>{% trans "إدارة الملف" %}</dt><dd>{{ operation.file_administration|default:"—" }}</dd>
+        <dt>{% trans "طريقة التنفيذ" %}</dt><dd>{{ operation.execution_method|default:"—" }}</dd>
+        <dt>{% trans "المنطقة" %}</dt><dd>{{ operation.region|default:"—" }}</dd>
+        <dt>{% trans "القيمة التقديرية" %}</dt><dd>{{ operation.estimated_value|floatformat:2 }} {{ operation.currency|default:"" }}</dd>
+        {% if vendor_class %}<dt>{% trans "الفئة" %}</dt><dd>{{ vendor_class }}</dd>{% endif %}
+      </dl>
+    </header>
+
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>{% trans "م" %}</th>
+          <th>{% trans "كود المورد" %}</th>
+          <th>{% trans "إسم المورد" %}</th>
+          <th>{% trans "موقف التسجيل" %}</th>
+          <th>{% trans "الوكيل" %}</th>
+          <th>{% trans "التليفون" %}</th>
+          <th>{% trans "المحمول" %}</th>
+          <th>E_MAIL</th>
+          <th>{% trans "العنوان" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for link in links %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td class="mono">{{ link.vendor.supplier_id }}</td>
+            <td>{{ link.vendor.name_ar|default:link.vendor.name_en|default:"—" }}</td>
+            <td>{{ link.vendor.registration_status|default:"—" }}</td>
+            <td>{{ link.vendor.agent_name|default:"—" }}</td>
+            <td class="mono">{{ link.vendor.phone|default:"—" }}</td>
+            <td class="mono">{{ link.vendor.mobile|default:"—" }}</td>
+            <td>{{ link.vendor.email|default:"—" }}</td>
+            <td>{{ link.vendor.address|default:"—" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9">{% trans "لا يوجد موردون في هذه القائمة." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="print-signatures" style="display:flex;justify-content:space-between;margin-top:24px;padding-top:12px;border-top:1px solid #d6e2ef;font-size:0.82rem;">
+      <div>
+        <strong>{% trans "إعداد قائمة الموردين" %}</strong>
+        <p style="margin:6px 0 0;">{{ operation.list_executor|default:operation.receiver|default:"........................" }}</p>
+      </div>
+      <div>
+        <strong>{% trans "اعتماد مدير عام المشتريات" %}</strong>
+        <p style="margin:6px 0 0;">........................</p>
+      </div>
+    </div>
+
+    <footer class="print-foot">
+      <span>{% trans "عدد الموردين:" %} {{ links|length }}</span>
+      <span>PMS-QP-16 &middot; F3/QP16</span>
+    </footer>
+  </div>
+
+  <div class="print-actions">
+    <button class="acc-btn acc-btn-primary" type="button" onclick="window.print()">{% trans "طباعة" %}</button>
+  </div>
+</body>
+</html>

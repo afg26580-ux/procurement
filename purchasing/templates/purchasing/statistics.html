@@ -1,0 +1,156 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "الإحصائيات" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">{% trans "تحليل الأداء" %}</p>
+    <h1>{% trans "إحصائيات المشتريات والموردين" %}</h1>
+    <p class="hero-copy">{% trans "مؤشرات الحجم والتوزيع الجغرافي وطرق التنفيذ وتصنيفات الموردين ونسبة استيفاء أوامر التوريد المثالية." %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button secondary" href="{% url 'purchasing:reports' %}">{% trans "التقارير التفصيلية" %}</a>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <span class="card-label">{% trans "إجمالي العمليات" %}</span>
+    <span class="card-value">{{ total_ops }}</span>
+    <span class="card-sub">{{ open_ops }} {% trans "مفتوح" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "الموردون المسجلون بالدليل" %}</span>
+    <span class="card-value">{{ total_vendors }}</span>
+    <span class="card-sub">{{ total_activities }} {% trans "ربط نشاط بمورد" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "أوامر التوريد" %}</span>
+    <span class="card-value">{{ total_orders }}</span>
+    <span class="card-sub">{{ perfect_orders }} {% trans "أمر مثالي (7/7)" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "نسبة Perfect Order" %}</span>
+    <span class="card-value">{{ perfect_pct }}%</span>
+    <span class="card-sub">{% trans "من إجمالي أوامر التوريد" %}</span>
+  </div>
+</section>
+
+<section class="panel-grid" style="margin-bottom:1.1rem;">
+  <article class="panel">
+    <h2>{% trans "العمليات حسب إدارة الملف" %}</h2>
+    <p class="panel-note">{% trans "توزيع العمليات بين إدارات المشتريات" %}</p>
+    <div class="bars">
+      {% for row in ops_by_admin %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "العمليات حسب طريقة التنفيذ" %}</h2>
+    <p class="panel-note">{% trans "مناقصات وأوامر مباشرة وعاجلة" %}</p>
+    <div class="bars">
+      {% for row in ops_by_method %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "العمليات حسب المنطقة" %}</h2>
+    <p class="panel-note">{% trans "التوزيع الجغرافي للعمليات" %}</p>
+    <div class="bars">
+      {% for row in ops_by_region %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="panel-grid" style="margin-bottom:1.1rem;">
+  <article class="panel">
+    <h2>{% trans "الموردون حسب موقف التسجيل" %}</h2>
+    <p class="panel-note">{% trans "حالة الاعتماد والتسجيل" %}</p>
+    <div class="bars">
+      {% for row in vendors_by_status %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "الموردون حسب نوع الكراسة والدولة" %}</h2>
+    <p class="panel-note">{% trans "التسجيل المحلي والخارجي" %}</p>
+    <div class="bars" style="margin-bottom:1rem;">
+      {% for row in vendors_by_type %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="bars">
+      {% for row in vendors_by_country %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "أكثر الأنشطة الرئيسية تسجيلًا" %}</h2>
+    <p class="panel-note">{% trans "أعلى 8 مجالات نشاط في سجل الموردين" %}</p>
+    <div class="bars">
+      {% for row in top_categories %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+
+<section class="panel-grid" style="grid-template-columns:1fr 1fr;">
+  <article class="panel">
+    <h2>{% trans "موقف اعتماد قوائم العمليات" %}</h2>
+    <div class="bars">
+      {% for row in ops_by_stage %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "أوامر التوريد حسب العملة" %}</h2>
+    <div class="bars">
+      {% for row in orders_by_currency %}
+        <div class="bar-row">
+          <div class="bar-head"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></div>
+          <div class="bar-track"><span class="bar-fill" style="width: {{ row.pct }}%"></span></div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="contacts" %}
+
+<div class="page-head page-head-tight record-editor-heading">
+  <div>
+    <p class="eyebrow">{% trans "جهات الاتصال" %}</p>
+    <h1>{% trans "تعديل جهة الاتصال" %}</h1>
+    <p class="hero-copy">{% trans "تحديث بيانات الشخص المرتبط بالمورد" %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button secondary small" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "رجوع لجهات الاتصال" %}</a>
+  </div>
+</div>
+
+{% if form.errors %}
+  <div class="form-errors" role="alert">
+    <strong>{% trans "يرجى مراجعة الحقول التالية:" %}</strong>
+    {% if form.non_field_errors %}<div>{{ form.non_field_errors|join:", " }}</div>{% endif %}
+    <ul>
+      {% for field in form %}{% if field.errors %}<li>{{ field.label }}: {{ field.errors|join:", " }}</li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<section class="info-card form-card record-editor-card">
+  <div class="record-editor-card-head">
+    <span class="record-editor-icon" aria-hidden="true">01</span>
+    <div>
+      <h2>{% trans "بيانات جهة الاتصال" %}</h2>
+      <p class="muted-note">{{ contact.name }} · {{ vendor.name }}</p>
+    </div>
+  </div>
+  <form method="post" class="supplier-form">
+    {% csrf_token %}
+    {% include "purchasing/vendor/_contact_form_fields.html" with form=form %}
+    <div class="form-actions record-form-actions">
+      <button type="submit" class="button">{% trans "حفظ جهة الاتصال" %}</button>
+      <a class="button secondary" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "إلغاء" %}</a>
+    </div>
+  </form>
+
+  <form method="post" class="record-delete-zone"
+        action="{% url 'purchasing:vendor_contact_delete' vendor.pk contact.pk %}"
+        onsubmit="return confirm('{% trans "حذف جهة الاتصال؟" %}');">
+    {% csrf_token %}
+    <div>
+      <strong>{% trans "منطقة الحذف" %}</strong>
+      <p class="muted-note">{% trans "سيؤدي حذف جهة الاتصال إلى إزالتها نهائيًا من سجل المورد." %}</p>
+    </div>
+    <button type="submit" class="button danger">{% trans "حذف جهة الاتصال" %}</button>
+  </form>
+</section>
+{% endblock %}

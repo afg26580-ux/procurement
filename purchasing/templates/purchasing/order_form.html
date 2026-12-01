@@ -1,17 +1,98 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
 {% block title %}{{ title }}{% endblock %}
 
 {% block content %}
 <div class="form-page">
-  <p class="breadcrumb"><a href="{{ cancel_url }}">&larr; {{ cancel_label }}</a></p>
+  <p class="breadcrumb"><a href="{% url 'purchasing:order_list' %}">&rarr; {% trans "أوامر التوريد" %}</a></p>
   <h1>{{ title }}</h1>
-  <form method="post" class="form">
-  {% csrf_token %}
-  {{ form.as_p }}
+  {% if order %}<p class="summary">{% trans "الرقم المرجعي:" %} <strong>{{ order.number }}</strong></p>{% endif %}
+
+  <form method="post" class="rfq-sheet" novalidate>
+    {% csrf_token %}
+    {% if form.errors %}
+      <div class="login-error" style="margin-bottom:0.8rem;">
+        {% for field in form %}{% if field.errors %}<div>{{ field.label }}: {{ field.errors|join:", " }}</div>{% endif %}{% endfor %}
+      </div>
+    {% endif %}
+
+    <h2 class="rfq-section" style="margin-top:0;">{% trans "البيانات الأساسية والعملية" %}</h2>
+    {% for field in form %}
+      {% if field.name == "lc_opening_date" %}<h2 class="rfq-section">{% trans "الشحن والإفراج والتوريد" %}</h2>{% endif %}
+      {% if field.name == "payment_request_date" %}<h2 class="rfq-section">{% trans "الصرف والشيك والتأمين" %}</h2>{% endif %}
+      {% if field.name == "eval_items_supplied" %}<h2 class="rfq-section">{% trans "تقييم أمر التوريد المثالي (Perfect Order)" %}</h2>{% endif %}
+      {% if field.name == "vendor" %}
+        <div class="rfq-row">
+          <label for="po-vendor-search">{{ field.label }}</label>
+          <div class="rfq-control">
+            {{ field }}
+            <input type="search" id="po-vendor-search" autocomplete="off"
+                   value="{% if order and order.vendor %}{{ order.vendor.supplier_id }} — {{ order.vendor.name }}{% endif %}"
+                   placeholder="{% trans 'ابحث بكود أو اسم المورد...' %}">
+            <select id="po-vendor-results" style="display:none;margin-top:0.35rem;"></select>
+            {% if field.errors %}<span class="login-error">{{ field.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+      {% else %}
+        <div class="rfq-row{% if field.name == 'description' %} wide{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="rfq-control">
+            {{ field }}
+            {% if field.errors %}<span class="login-error">{{ field.errors.0 }}</span>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <script>
+      (function () {
+        var input = document.getElementById("po-vendor-search");
+        var results = document.getElementById("po-vendor-results");
+        var hiddenId = document.getElementById("id_vendor");
+        if (!input || !results || !hiddenId) return;
+        var timer = null;
+        input.addEventListener("input", function () {
+          if (!input.value.trim()) { hiddenId.value = ""; }
+          if (timer) clearTimeout(timer);
+          var q = input.value.trim();
+          if (q.length < 2) { results.style.display = "none"; return; }
+          timer = setTimeout(function () {
+            fetch("{% url 'purchasing:vendor_search_api' %}?q=" + encodeURIComponent(q))
+              .then(function (r) { return r.json(); })
+              .then(function (data) {
+                results.innerHTML = "";
+                if (!data.results || !data.results.length) {
+                  results.style.display = "none";
+                  return;
+                }
+                var empty = document.createElement("option");
+                empty.value = "";
+                empty.textContent = "—";
+                results.appendChild(empty);
+                data.results.forEach(function (v) {
+                  var opt = document.createElement("option");
+                  opt.value = v.id;
+                  opt.textContent = v.supplier_id + " — " + v.name;
+                  results.appendChild(opt);
+                });
+                if (data.results.length === 1) {
+                  results.selectedIndex = 1;
+                  hiddenId.value = data.results[0].id;
+                }
+                results.style.display = "";
+              });
+          }, 220);
+        });
+        results.addEventListener("change", function () {
+          hiddenId.value = results.value;
+        });
+      })();
+    </script>
+
     <div class="actions">
-      <button type="submit" class="button">Save</button>
-      <a class="button secondary" href="{{ cancel_url }}">Cancel</a>
+      <button type="submit" class="button">{% trans "حفظ" %}</button>
+      <a class="button secondary" href="{% if order %}{% url 'purchasing:order_detail' order.pk %}{% else %}{% url 'purchasing:order_list' %}{% endif %}">{% trans "إلغاء" %}</a>
     </div>
   </form>
 </div>

@@ -1,0 +1,58 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="agents" %}
+
+<div class="page-head page-head-tight record-editor-heading">
+  <div>
+    <p class="eyebrow">{% trans "الوكلاء" %}</p>
+    <h1>{% trans "تعديل الوكيل" %}</h1>
+    <p class="hero-copy">{% trans "تحديث بيانات الوكالة ووسائل التواصل المرتبطة بالمورد" %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button secondary small" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "رجوع للوكلاء" %}</a>
+  </div>
+</div>
+
+{% if form.errors %}
+  <div class="form-errors" role="alert">
+    <strong>{% trans "يرجى مراجعة الحقول التالية:" %}</strong>
+    {% if form.non_field_errors %}<div>{{ form.non_field_errors|join:", " }}</div>{% endif %}
+    <ul>
+      {% for field in form %}{% if field.errors %}<li>{{ field.label }}: {{ field.errors|join:", " }}</li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<section class="info-card form-card record-editor-card">
+  <div class="record-editor-card-head">
+    <span class="record-editor-icon" aria-hidden="true">01</span>
+    <div>
+      <h2>{% trans "بيانات الوكيل" %}</h2>
+      <p class="muted-note">{{ agent.name }} · {{ vendor.name }}</p>
+    </div>
+  </div>
+  <form method="post" class="supplier-form">
+    {% csrf_token %}
+    {% include "purchasing/vendor/_agent_form_fields.html" with form=form %}
+    <div class="form-actions record-form-actions">
+      <button type="submit" class="button">{% trans "حفظ بيانات الوكيل" %}</button>
+      <a class="button secondary" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "إلغاء" %}</a>
+    </div>
+  </form>
+
+  <form method="post" class="record-delete-zone"
+        action="{% url 'purchasing:vendor_agent_delete' vendor.pk agent.pk %}"
+        onsubmit="return confirm('{% trans "حذف الوكيل؟" %}');">
+    {% csrf_token %}
+    <div>
+      <strong>{% trans "منطقة الحذف" %}</strong>
+      <p class="muted-note">{% trans "سيؤدي حذف الوكيل إلى إزالته نهائيًا من سجل المورد." %}</p>
+    </div>
+    <button type="submit" class="button danger">{% trans "حذف الوكيل" %}</button>
+  </form>
+</section>
+{% endblock %}

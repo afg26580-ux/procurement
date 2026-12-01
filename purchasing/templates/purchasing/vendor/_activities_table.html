@@ -1,0 +1,85 @@
+{% load i18n %}
+{# ActivitiesTable — searchable / sortable / filterable / paginated activities #}
+<section class="info-card activities-card">
+  <div class="activities-head">
+    <div>
+      <h2>{% trans "أنشطة المورد" %}</h2>
+      <p class="muted-note">{% trans "سجل الأنشطة والخدمات المسجلة لهذا المورد" %}</p>
+    </div>
+    <a class="button small" href="{% url 'purchasing:vendor_edit' vendor.pk %}#pane-activities">+ {% trans "إضافة نشاط" %}</a>
+  </div>
+
+  <div class="activities-toolbar">
+    <input type="search" id="activitySearch"
+           placeholder="{% trans 'ابحث بالكود أو اسم النشاط أو الماركة...' %}"
+           aria-label="{% trans 'بحث الأنشطة' %}">
+    <select id="activityFilter" data-from-rows="true" aria-label="{% trans 'تصفية الأنشطة' %}">
+      <option value="">{% trans "كل التصنيفات" %}</option>
+    </select>
+    <span class="activities-info" id="activityInfo"></span>
+  </div>
+
+  <div class="vendor-table-wrap">
+    <table class="vendor-table activities-table" id="activitiesTable">
+      <thead>
+        <tr>
+          <th data-sort="code">{% trans "الكود الفرعي" %}</th>
+          <th data-sort="name-ar">{% trans "اسم النشاط (عربي)" %}</th>
+          <th data-sort="name-en">{% trans "اسم النشاط (انجليزي)" %}</th>
+          <th data-sort="origin-country">{% trans "بلد المنشأ" %}</th>
+          <th data-sort="manufacturer">{% trans "المُصنّع" %}</th>
+          <th data-sort="reg-status">{% trans "موقف التسجيل" %}</th>
+          <th data-sort="reg-type">{% trans "نوع التسجيل" %}</th>
+          <th data-sort="brand">{% trans "الماركة" %}</th>
+          <th class="actions-col">{% trans "إجراءات" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for link in activities %}
+          <tr
+            data-search="{{ link.activity.code }} {{ link.activity.name_ar }} {{ link.activity.name_en }} {{ link.brand }} {{ link.origin_country }} {{ link.origin }}"
+            data-category="{{ link.activity.category.name_ar|default:link.activity.category.name_en }}"
+            data-code="{{ link.activity.code }}"
+            data-name-ar="{{ link.activity.name_ar }}"
+            data-name-en="{{ link.activity.name_en }}"
+            data-origin-country="{{ link.origin_country }}"
+            data-manufacturer="{% if link.original_factory %}{% trans 'المصنع الأصلي' %}{% else %}{{ link.origin }}{% endif %}"
+            data-reg-status="{{ vendor.registration_status }}"
+            data-reg-type="{{ link.registration_type }}"
+            data-brand="{{ link.brand }}">
+            <td class="mono">{{ link.activity.code }}</td>
+            <td class="name">{{ link.activity.name_ar|default:"—" }}</td>
+            <td>{{ link.activity.name_en|default:"—" }}</td>
+            <td>{{ link.origin_country|default:"—" }}</td>
+            <td>
+              {% if link.original_factory %}{% trans "المصنع الأصلي" %}{% else %}{{ link.origin|default:"—" }}{% endif %}
+            </td>
+            <td>
+              {% if vendor.registration_status %}
+                <span class="pill info">{{ vendor.registration_status }}</span>
+              {% else %}—{% endif %}
+              {% if link.capacity %}<span class="cell-sub">{{ link.capacity }}</span>{% endif %}
+            </td>
+            <td>{{ link.registration_type|default:"—" }}</td>
+            <td>{{ link.brand|default:"—" }}</td>
+            <td class="row-actions">
+              <a class="button secondary small" href="{% url 'purchasing:vendor_activity_edit' vendor.pk link.activity_id %}">{% trans "تعديل" %}</a>
+              <form method="post" class="inline-form"
+                    action="{% url 'purchasing:vendor_activity_remove' vendor.pk link.activity_id %}"
+                    onsubmit="return confirm('{% trans "حذف هذا النشاط من المورد؟" %}');">
+                {% csrf_token %}
+                <button type="submit" class="button danger small">{% trans "حذف" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        <tr class="empty-row" id="activitiesEmpty"{% if activities %} style="display:none"{% endif %}>
+          <td colspan="9" class="empty">{% trans "لا توجد أنشطة مطابقة." %}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="activities-pager" id="activityPager"
+       data-prev="{% trans 'السابق' %}" data-next="{% trans 'التالي' %}"></div>
+</section>

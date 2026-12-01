@@ -1,0 +1,306 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "المشتريات" %}{% endblock %}
+
+{% block content %}
+<section class="acc-shell">
+  <div class="acc-form">
+    <div class="op-pickerbar">
+      <span class="acc-label blue">{% trans "تحميل عملية" %}</span>
+      <select class="op-picker" onchange="if (this.value) { window.location.href = this.value; }">
+        {% for item in operations %}
+          <option value="{% url 'purchasing:operation_detail' item.pk %}"{% if operation and item.pk == operation.pk %} selected{% endif %}>
+            {{ item.number }} — {{ item.statement|default:"—"|truncatechars:48 }}
+          </option>
+        {% endfor %}
+      </select>
+      <form method="get" action="{% url 'purchasing:operation_screen' %}" style="display:flex;gap:4px;margin:0;">
+        <input type="text" name="op" placeholder="{% trans 'انتقال برقم العملية...' %}" style="width:9.5rem;padding:0.2rem 0.4rem;border:1px solid #93a3b3;border-radius:3px;font-size:0.75rem;">
+        <button class="acc-btn" type="submit">{% trans "فتح" %}</button>
+      </form>
+      <a class="acc-btn acc-btn-primary" href="{% url 'purchasing:rfq' %}">{% trans "طلبات المهمات" %}</a>
+      <a class="acc-btn" href="{% url 'purchasing:rfq_create' %}">{% trans "عملية جديدة" %}</a>
+      {% if operation %}
+        <a class="acc-btn" href="{% url 'purchasing:operation_edit' operation.pk %}">{% trans "تعديل الدورة" %}</a>
+        <a class="acc-btn" href="{% url 'purchasing:operation_evaluation' operation.pk %}" style="background:#b3232e;color:#fff;border-color:#7a0000;">{% trans "التقييم" %}</a>
+      {% endif %}
+    </div>
+
+    {% if operation %}
+      <div class="op-rows">
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label">{% trans "رقم العملية" %}</span><span class="acc-value mono">{{ operation.number }}</span></div>
+          <div class="op-cell short"><span class="acc-label">{% trans "السنة" %}</span><span class="acc-value mono">{{ year }}</span></div>
+          <div class="op-cell grow"><span class="acc-value op-title">{% trans "شاشة تسجيل قائمة الموردين" %}</span></div>
+        </div>
+
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label">{% trans "إجمالي القيمة التقديرية" %}</span><span class="acc-value mono">{{ operation.estimated_value|floatformat:2 }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "العملة" %}</span><span class="acc-value">{{ operation.currency|default:"—" }}</span></div>
+        </div>
+
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label">{% trans "إدارة الملف" %}</span><span class="acc-value">{{ operation.file_administration|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "طريقة التنفيذ" %}</span><span class="acc-value">{{ operation.execution_method|default:"—" }}</span></div>
+          <div class="op-cell grow"><span class="acc-label">{% trans "الموقف العام" %}</span><span class="acc-value">{{ operation.statement|default:"—" }}</span></div>
+        </div>
+
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label">{% trans "المنطقة" %}</span><span class="acc-value">{{ operation.region|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "كود المشروع" %}</span><span class="acc-value mono">{{ operation.project|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "الجهة الطالبة" %}</span><span class="acc-value">{{ operation.requesting_entity|default:"—" }}</span></div>
+        </div>
+
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label invert">{% trans "تاريخ التسليم لقائمة الموردين" %}</span><span class="acc-value mono">{{ operation.vendors_list_due|date:"d/m/Y"|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label invert">{% trans "تاريخ اعتماد قائمة الموردين" %}</span><span class="acc-value mono">{{ operation.vendors_list_approval_date|date:"d/m/Y"|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label invert">{% trans "تاريخ التسليم للصنف" %}</span><span class="acc-value mono">{{ operation.items_due|date:"d/m/Y"|default:"—" }}</span></div>
+        </div>
+
+        <div class="op-row">
+          <div class="op-cell"><span class="acc-label">{% trans "إسم الممثل" %}</span><span class="acc-value">{{ operation.representative|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "إسم المندوب" %}</span><span class="acc-value">{{ operation.delegate|default:"—" }}</span></div>
+          <div class="op-cell"><span class="acc-label">{% trans "موقف القائمة" %}</span><span class="acc-value op-stage">{{ operation.get_stage_display }}</span></div>
+        </div>
+      </div>
+
+      <div class="op-cycle">
+        <span class="op-cycle-title">{% trans "دورة المناقصة" %}</span>
+        <div class="op-rows">
+          <div class="op-row">
+            <div class="op-cell short"><span class="acc-label">{% trans "الموقف العام" %}</span><span class="acc-value">{{ operation.get_state_display }}{% if operation.general_supplies %} · {% trans "توريدات عمومية" %}{% endif %}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "إسم المنفذ" %}</span><span class="acc-value">{{ operation.executor|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "إسم المتابع" %}</span><span class="acc-value">{{ operation.follower|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "موقف أمر التوريد" %}</span><span class="acc-value">{{ operation.purchase_order_status|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ الطرح" %}</span><span class="acc-value mono">{{ operation.tender_issue_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ الفض الفنى" %}</span><span class="acc-value mono">{{ operation.technical_opening_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إرسال العروض للجهة الطالبة" %}</span><span class="acc-value mono">{{ operation.offers_sent_date|date:"d/m/Y"|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ التقرير الفنى النهائى" %}</span><span class="acc-value mono">{{ operation.technical_report_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ الفض المالى" %}</span><span class="acc-value mono">{{ operation.financial_opening_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ العرض على لجنة البت" %}</span><span class="acc-value mono">{{ operation.committee_review_date|date:"d/m/Y"|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إعتماد لجنة البت" %}</span><span class="acc-value mono">{{ operation.committee_approval_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "نوع لجنة البت" %}</span><span class="acc-value">{{ operation.committee_type|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ التسليم للتنفيذ" %}</span><span class="acc-value mono">{{ operation.execution_due|date:"d/m/Y"|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ اعداد القائمة" %}</span><span class="acc-value mono">{{ operation.list_prepared_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إرسال القائمة للجهة الطالبة" %}</span><span class="acc-value mono">{{ operation.list_sent_requester_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إرسال القائمة للتنمية الاعمال" %}</span><span class="acc-value mono">{{ operation.list_sent_bd_date|date:"d/m/Y"|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إعتماد القائمة من الجهة الطالبة" %}</span><span class="acc-value mono">{{ operation.list_approved_requester_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ إعتماد القائمة من تنمية الاعمال" %}</span><span class="acc-value mono">{{ operation.list_approved_bd_date|date:"d/m/Y"|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "تاريخ تسليم المتابعة" %}</span><span class="acc-value mono">{{ operation.followup_due|date:"d/m/Y"|default:"—" }}</span></div>
+          </div>
+
+          <div class="op-row">
+            <div class="op-cell"><span class="acc-label">{% trans "الموازنة" %}</span><span class="acc-value mono">{{ operation.budget|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "مدة الطرح بالأيام" %}</span><span class="acc-value mono">{{ operation.tender_days|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "رقم SAP" %}</span><span class="acc-value mono">{{ operation.sap_no|default:"—" }}</span></div>
+            <div class="op-cell"><span class="acc-label">{% trans "منشئ السجل" %}</span><span class="acc-value">{{ operation.maker_name|default:"—" }}</span></div>
+          </div>
+        </div>
+
+        <div class="op-notes">
+          <div class="op-note"><span class="acc-label">{% trans "المواصفات الفنية" %}</span><span class="acc-value">{{ operation.technical_specs|default:"—"|linebreaksbr }}</span></div>
+          <div class="op-note"><span class="acc-label">{% trans "ملاحظات تنفيذ" %}</span><span class="acc-value">{{ operation.execution_notes|default:"—"|linebreaksbr }}</span></div>
+          <div class="op-note"><span class="acc-label">{% trans "ملاحظات متابعة" %}</span><span class="acc-value">{{ operation.followup_notes|default:"—"|linebreaksbr }}</span></div>
+          <div class="op-note"><span class="acc-label">{% trans "ملاحظات طلبات" %}</span><span class="acc-value">{{ operation.request_notes|default:"—"|linebreaksbr }}</span></div>
+        </div>
+      </div>
+
+      <div class="op-classbar">
+        <span class="op-class-label">Class A</span>
+        <span class="op-class-count">{{ class_a }}</span>
+        <span class="op-class-label">{% trans "عدد الموردين" %}</span>
+        <span class="op-class-count">{{ vendors_count }}</span>
+
+        <form class="op-addform" method="post" action="{% url 'purchasing:operation_detail' operation.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="add_vendor">
+          <input type="hidden" name="vendor" id="op-vendor-id" value="">
+          <input type="search" id="op-vendor-search" name="supplier_id" autocomplete="off"
+                 placeholder="{% trans 'ابحث بكود أو اسم المورد...' %}"
+                 aria-label="{% trans 'بحث عن مورد' %}"
+                 style="width:14rem;padding:0.2rem 0.4rem;border:1px solid #93a3b3;border-radius:3px;font-size:0.74rem;background:#fff;">
+          <select id="op-vendor-results" aria-label="{% trans 'نتائج البحث' %}" style="display:none;max-width:18rem;">
+            <option value="">{% trans "— اختر من النتائج —" %}</option>
+          </select>
+          <select name="vendor_class" aria-label="{% trans 'فئة المورد' %}">
+            <option value="">{% trans "بدون فئة" %}</option>
+            {% for item in vendor_classes %}
+              <option value="{{ item.pk }}">{{ item.name }}</option>
+            {% endfor %}
+          </select>
+          <button class="acc-btn" type="submit">{% trans "إضافة مورد" %}</button>
+        </form>
+        <script>
+          (function () {
+            var input = document.getElementById("op-vendor-search");
+            var results = document.getElementById("op-vendor-results");
+            var hiddenId = document.getElementById("op-vendor-id");
+            if (!input || !results || !hiddenId) return;
+            var timer = null;
+            input.addEventListener("input", function () {
+              hiddenId.value = "";
+              var q = input.value.trim();
+              if (timer) clearTimeout(timer);
+              if (q.length < 2) { results.style.display = "none"; return; }
+              timer = setTimeout(function () {
+                fetch("{% url 'purchasing:vendor_search_api' %}?exclude_op={{ operation.pk }}&q=" + encodeURIComponent(q))
+                  .then(function (r) { return r.json(); })
+                  .then(function (data) {
+                    results.innerHTML = "";
+                    if (!data.results || !data.results.length) {
+                      results.style.display = "none";
+                      return;
+                    }
+                    var placeholder = document.createElement("option");
+                    placeholder.value = "";
+                    placeholder.textContent = "— " + data.results.length + " —";
+                    results.appendChild(placeholder);
+                    data.results.forEach(function (v) {
+                      var opt = document.createElement("option");
+                      opt.value = v.id;
+                      opt.textContent = v.supplier_id + " — " + v.name + (v.status ? " (" + v.status + ")" : "");
+                      results.appendChild(opt);
+                    });
+                    if (data.results.length === 1) {
+                      results.selectedIndex = 1;
+                      hiddenId.value = data.results[0].id;
+                    }
+                    results.style.display = "";
+                  });
+              }, 220);
+            });
+            results.addEventListener("change", function () {
+              hiddenId.value = results.value;
+            });
+          })();
+        </script>
+      </div>
+
+      <table class="acc-grid-table op-table">
+        <thead>
+          <tr>
+            <th>{% trans "كود المورد" %}</th>
+            <th>{% trans "اسم المورد" %}</th>
+            <th>{% trans "رقم العملية" %}</th>
+            <th>{% trans "الوكيل" %}</th>
+            <th>{% trans "إيميل الوكيل" %}</th>
+            <th>{% trans "المحمول" %}</th>
+            <th>E_MAIL</th>
+            <th>{% trans "العنوان" %}</th>
+            <th class="op-col-x"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for link in links %}
+            <tr>
+              <td class="mono">
+                {{ link.vendor.supplier_id }}
+                {% if link.vendor_class %}<span class="op-tag">{{ link.vendor_class.name }}</span>{% endif %}
+              </td>
+              <td>{{ link.vendor.name_ar|default:link.vendor.name_en|default:"—" }}</td>
+              <td class="mono">{{ operation.number }}</td>
+              <td>{{ link.vendor.agent_name|default:"—" }}</td>
+              <td>{{ link.vendor.agent_email_1|default:"—" }}</td>
+              <td class="mono">{{ link.vendor.mobile|default:"—" }}</td>
+              <td>{{ link.vendor.email|default:"—" }}</td>
+              <td class="op-addr">{{ link.vendor.address|default:"—" }}</td>
+              <td class="op-col-x">
+                <form method="post" action="{% url 'purchasing:operation_detail' operation.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="remove_vendor">
+                  <input type="hidden" name="link" value="{{ link.pk }}">
+                  <button class="op-x" type="submit" title="{% trans 'حذف المورد من القائمة' %}">✕</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="9" class="acc-grid-empty">{% trans "لا يوجد موردون مسجلون على هذه العملية بعد." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="op-bottombar">
+        <form class="op-stages" method="post" action="{% url 'purchasing:operation_detail' operation.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="stage">
+          {% for value, label in stages %}
+            <button class="acc-btn{% if operation.stage == value %} acc-btn-primary{% endif %}" type="submit" name="stage" value="{{ value }}">{{ label }}</button>
+          {% endfor %}
+        </form>
+
+        <div class="op-prints">
+          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?class=A" target="_blank" rel="noopener">{% trans "طباعة القائمة A" %}</a>
+          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?class=E" target="_blank" rel="noopener">{% trans "طباعة القائمة E" %}</a>
+          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}" target="_blank" rel="noopener">{% trans "طباعة ملحق" %}</a>
+        </div>
+
+        <a class="acc-btn" href="{{ request.get_full_path }}">{% trans "تحديث" %}</a>
+      </div>
+
+      {% if purchase_orders %}
+        <div class="op-cycle" style="margin-top:0.8rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.3rem;">
+            <span class="op-cycle-title" style="margin:0;">{% trans "أوامر التوريد الصادرة على العملية" %} ({{ purchase_orders|length }})</span>
+            <a class="acc-btn" href="{% url 'purchasing:order_create' %}?operation={{ operation.pk }}">+ {% trans "أمر توريد جديد" %}</a>
+          </div>
+          <table class="acc-grid-table">
+            <thead>
+              <tr>
+                <th>{% trans "الرقم" %}</th>
+                <th>{% trans "رقم أمر التوريد" %}</th>
+                <th>{% trans "تاريخ الأمر" %}</th>
+                <th>{% trans "المورد" %}</th>
+                <th>{% trans "الحالة" %}</th>
+                <th>{% trans "المبلغ" %}</th>
+                <th>{% trans "العملة" %}</th>
+                <th>{% trans "رقم SAP" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for po in purchase_orders %}
+                <tr>
+                  <td class="mono"><a href="{% url 'purchasing:order_detail' po.pk %}">{{ po.number }}</a></td>
+                  <td class="mono">{{ po.po_number|default:"—" }}</td>
+                  <td class="mono">{{ po.po_date|date:"d/m/Y"|default:"—" }}</td>
+                  <td>{{ po.vendor_display }}</td>
+                  <td>{{ po.get_status_display }}</td>
+                  <td class="mono">{{ po.amount|floatformat:2 }}</td>
+                  <td>{{ po.currency|default:"—" }}</td>
+                  <td class="mono">{{ po.sap_no|default:"—" }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="op-cycle" style="margin-top:0.8rem;display:flex;align-items:center;justify-content:space-between;">
+          <span class="acc-empty" style="padding:0;">{% trans "لا توجد أوامر توريد مرتبطة بهذه العملية بعد." %}</span>
+          <a class="acc-btn" href="{% url 'purchasing:order_create' %}?operation={{ operation.pk }}">+ {% trans "أمر توريد جديد" %}</a>
+        </div>
+      {% endif %}
+    {% else %}
+      <p class="acc-empty">{% trans "لا توجد عمليات شراء بعد. ابدأ بإنشاء طلب مهمات." %}</p>
+      <div class="acc-actions">
+        <a class="acc-btn acc-btn-primary" href="{% url 'purchasing:rfq' %}">{% trans "طلبات المهمات" %}</a>
+        <a class="acc-btn" href="{% url 'purchasing:rfq_create' %}">{% trans "عملية جديدة" %}</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

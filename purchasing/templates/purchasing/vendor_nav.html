@@ -1,0 +1,28 @@
+{% load i18n %}
+{# Prev/next record navigation. Order and filters match the list view. #}
+<nav class="vendor-nav">
+  {% if previous_vendor %}
+    <a class="button secondary vendor-nav-btn" href="{% url 'purchasing:vendor_detail' previous_vendor.pk %}{% if nav_query %}?{{ nav_query }}{% endif %}">
+      <span dir="ltr">&rarr;</span> {% trans "السابق" %}
+      <span class="vendor-nav-name">{{ previous_vendor.name }}</span>
+    </a>
+  {% else %}
+    <span class="button secondary vendor-nav-btn is-disabled" aria-disabled="true">
+      <span dir="ltr">&rarr;</span> {% trans "السابق" %}
+    </span>
+  {% endif %}
+
+  <span class="vendor-nav-spacer"></span>
+
+  {% if next_vendor %}
+    <a class="button secondary vendor-nav-btn" href="{% url 'purchasing:vendor_detail' next_vendor.pk %}{% if nav_query %}?{{ nav_query }}{% endif %}">
+      {% trans "التالي" %}
+      <span class="vendor-nav-name">{{ next_vendor.name }}</span>
+      <span dir="ltr">&larr;</span>
+    </a>
+  {% else %}
+    <span class="button secondary vendor-nav-btn is-disabled" aria-disabled="true">
+      {% trans "التالي" %} <span dir="ltr">&larr;</span>
+    </span>
+  {% endif %}
+</nav>

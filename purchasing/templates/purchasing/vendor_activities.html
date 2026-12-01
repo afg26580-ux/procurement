@@ -1,0 +1,75 @@
+{% extends "purchasing/base.html" %}{% load i18n %}
+
+{% block title %}{% trans "الأنشطة" %}{% endblock %}
+
+{% block content %}
+<div class="page-head page-head-tight">
+  <div>
+    <p class="eyebrow">{% trans "سجل الأنشطة" %}</p>
+    <h1>{% trans "الأنشطة" %}</h1>
+    <p class="hero-copy">{% blocktranslate with count=total %}{{ count }} نشاط مسجل{% endblocktranslate %}</p>
+  </div>
+</div>
+
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ query }}"
+         placeholder="{% trans 'كود النشاط أو الاسم أو التصنيف' %}">
+  <button class="button" type="submit">{% trans "بحث" %}</button>
+  {% if query %}<a class="button secondary" href="{% url 'purchasing:vendor_activities' %}">{% trans "مسح" %}</a>{% endif %}
+</form>
+
+<section class="info-card">
+  <div class="activities-head">
+    <div>
+      <h2>{% trans "الأنشطة المسجلة" %}</h2>
+      <p class="muted-note">{% trans "قائمة الأنشطة الرئيسية والفرعية مع عدد الموردين المسجلين في كل نشاط." %}</p>
+    </div>
+    <span class="pill info">{{ total }} {% trans "نشاط" %}</span>
+  </div>
+
+  <div class="vendor-table-wrap">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+          <th>{% trans "الكود" %}</th>
+          <th>{% trans "اسم النشاط (عربي)" %}</th>
+          <th>{% trans "اسم النشاط (انجليزي)" %}</th>
+          <th>{% trans "التصنيف" %}</th>
+          <th>{% trans "عدد الموردين" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for activity in page_obj %}
+          <tr>
+            <td class="mono">{{ activity.code }}</td>
+            <td class="name">{{ activity.name_ar|default:"—" }}</td>
+            <td>{{ activity.name_en|default:"—" }}</td>
+            <td>{{ activity.category.name_ar|default:activity.category.name_en|default:"—" }}</td>
+            <td class="num">{{ activity.vendor_count }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="empty">{% trans "لا توجد أنشطة مطابقة." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="activities-pager">
+      {% if page_obj.has_previous %}
+        <a class="page-btn nav-btn" href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a>
+      {% else %}
+        <span class="page-btn nav-btn is-disabled">{% trans "السابق" %}</span>
+      {% endif %}
+      <span class="pager-info">
+        {% blocktranslate with page=page_obj.number pages=page_obj.paginator.num_pages %}صفحة {{ page }} من {{ pages }}{% endblocktranslate %}
+      </span>
+      {% if page_obj.has_next %}
+        <a class="page-btn nav-btn" href="?{% if query %}q={{ query|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a>
+      {% else %}
+        <span class="page-btn nav-btn is-disabled">{% trans "التالي" %}</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

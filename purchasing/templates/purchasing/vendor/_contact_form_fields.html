@@ -1,0 +1,53 @@
+{% load i18n %}
+<div class="record-form-sections">
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">01</span>
+      <div>
+        <h3>{% trans "بيانات جهة الاتصال" %}</h3>
+        <p class="muted-note">{% trans "الاسم والمسمى والقسم" %}</p>
+      </div>
+    </div>
+    <div class="form-grid-2 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "name" or field.name == "title" or field.name == "department" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">02</span>
+      <div>
+        <h3>{% trans "بيانات التواصل" %}</h3>
+        <p class="muted-note">{% trans "يمكنك إضافة هاتف أو بريد إلكتروني لتسهيل الوصول." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-2 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "phone" or field.name == "mobile" or field.name == "email" or field.name == "fax" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="record-form-section">
+    <div class="record-form-section-head">
+      <span class="record-section-number">03</span>
+      <div>
+        <h3>{% trans "معلومات إضافية" %}</h3>
+        <p class="muted-note">{% trans "حدد جهة الاتصال الرئيسية أو أضف ملاحظة داخلية." %}</p>
+      </div>
+    </div>
+    <div class="form-grid-2 record-form-grid">
+      {% for field in form %}
+        {% if field.name == "notes" or field.name == "is_primary" %}
+          {% include "purchasing/vendor/_form_field.html" with field=field %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>

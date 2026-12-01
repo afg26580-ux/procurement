@@ -1,0 +1,54 @@
+{% load i18n %}
+{# SupplierHeader — profile banner + key data cards (details / edit / create) #}
+<section class="supplier-header" id="supplier-profile">
+  <div class="sh-top">
+    <div class="sh-id">
+      <p class="sh-eyebrow">
+        {% if vendor %}{% if header_page == "form" %}{% trans "تعديل بيانات المورد" %}{% else %}{% trans "بطاقة المورد" %}{% endif %}{% else %}{% trans "تسجيل مورد جديد" %}{% endif %}
+      </p>
+      <h1 class="sh-name">
+        {% if vendor %}{% firstof vendor.name_ar vendor.name_en vendor.supplier_id %}{% else %}{% trans "مورد جديد" %}{% endif %}
+      </h1>
+      {% if vendor and vendor.name_en %}
+        <p class="sh-name-en" dir="ltr">{{ vendor.name_en }}</p>
+      {% endif %}
+      <div class="sh-meta">
+        {% if vendor %}<span class="sh-code">{{ vendor.supplier_id }}</span>{% endif %}
+        {% if vendor.registration_status %}<span class="pill info">{{ vendor.registration_status }}</span>{% endif %}
+        {% if vendor.vendor_type %}<span class="pill">{{ vendor.vendor_type }}</span>{% endif %}
+        {% if vendor.category %}<span class="pill">{{ vendor.category }}</span>{% endif %}
+        {% if vendor.registered_local %}<span class="pill success">{% trans "مسجل محلي" %}</span>{% endif %}
+        {% if vendor.registered_foreign %}<span class="pill success">{% trans "مسجل خارجي" %}</span>{% endif %}
+        {% if vendor.suspended %}<span class="pill danger">{% trans "موقوف" %}</span>{% endif %}
+        {% if vendor.struck_off %}<span class="pill danger">{% trans "مشطوب" %}</span>{% endif %}
+      </div>
+    </div>
+
+    <div class="sh-actions">
+      {% if vendor %}
+        {% if header_page == "form" %}
+          <a class="button secondary small" href="{% url 'purchasing:vendor_detail' vendor.pk %}">{% trans "بطاقة المورد" %}</a>
+        {% else %}
+          <a class="button small" href="{% url 'purchasing:vendor_edit' vendor.pk %}">{% trans "تعديل البيانات" %}</a>
+          <a class="button secondary small" href="{% url 'purchasing:vendor_detail' vendor.pk %}">{% trans "بطاقة المورد" %}</a>
+        {% endif %}
+        <a class="button secondary small" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "جهات الاتصال" %}</a>
+        <a class="button secondary small" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "الوكلاء" %}</a>
+        <a class="button secondary small" href="{% url 'purchasing:vendor_edit' vendor.pk %}#pane-activities">{% trans "إضافة نشاط" %}</a>
+      {% endif %}
+      <a class="button secondary small" href="{% url 'purchasing:vendor_list' %}">{% trans "العودة لقائمة الموردين" %}</a>
+    </div>
+  </div>
+
+  <div class="sh-cards">
+    {% for card in header_cards %}
+      <div class="stat-card">
+        <span class="sc-label">{{ card.label }}</span>
+        <span class="sc-value">{{ card.value }}</span>
+        {% if card.sub %}<span class="sc-sub">{{ card.sub }}</span>{% endif %}
+      </div>
+    {% empty %}
+      <div class="stat-card"><span class="sc-label">{% trans "بيانات المورد" %}</span><span class="sc-value">—</span></div>
+    {% endfor %}
+  </div>
+</section>

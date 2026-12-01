@@ -1,0 +1,118 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "طلبات المهمات" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Requests Form &middot; {{ year }}</p>
+    <h1>{% trans "طلبات المهمات والعمليات" %}</h1>
+    <p class="hero-copy">{% trans "سجل طلبات المهمات والعمليات الشرائية: بيان الطلب والجهة الطالبة وإدارة الملف وطريقة التنفيذ ودورة المناقصة." %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="{% url 'purchasing:rfq_create' %}">{% trans "طلب مهمات جديد" %}</a>
+    <a class="button secondary" href="{% url 'purchasing:operation_screen' %}">{% trans "شاشة المشتريات" %}</a>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <span class="card-label">{% trans "إجمالي العمليات" %}</span>
+    <span class="card-value">{{ total_count }}</span>
+    <span class="card-sub">{% blocktranslate %}سنة {{ year }}{% endblocktranslate %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "العمليات المفتوحة" %}</span>
+    <span class="card-value">{{ open_count }}</span>
+    <span class="card-sub">{% trans "قيد التنفيذ والمتابعة" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "النتائج المطابقة" %}</span>
+    <span class="card-value">{{ received_count }}</span>
+    <span class="card-sub">{% trans "حسب التصفية الحالية" %}</span>
+  </div>
+</section>
+
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="{% trans 'بحث برقم العملية أو البيان أو SAP أو الجهة الطالبة...' %}">
+  <select class="filter" name="state" aria-label="{% trans 'الموقف العام' %}">
+    <option value="">{% trans "الموقف: الكل" %}</option>
+    {% for value, label in states %}
+      <option value="{{ value }}"{% if state == value %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="file_admin" aria-label="{% trans 'إدارة الملف' %}">
+    <option value="">{% trans "إدارة الملف: الكل" %}</option>
+    {% for item in file_admins %}
+      <option value="{{ item.pk }}"{% if file_admin_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="region" aria-label="{% trans 'المنطقة' %}">
+    <option value="">{% trans "المنطقة: الكل" %}</option>
+    {% for item in regions %}
+      <option value="{{ item.pk }}"{% if region_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="method" aria-label="{% trans 'طريقة التنفيذ' %}">
+    <option value="">{% trans "التنفيذ: الكل" %}</option>
+    {% for item in methods %}
+      <option value="{{ item.pk }}"{% if method_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="button">{% trans "بحث" %}</button>
+  {% if query or state or file_admin_id or region_id or method_id %}
+    <a class="button secondary" href="{% url 'purchasing:rfq' %}">{% trans "مسح" %}</a>
+  {% endif %}
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>{% trans "رقم العملية" %}</th>
+      <th>{% trans "تاريخ الاستلام" %}</th>
+      <th>{% trans "الموقف" %}</th>
+      <th>{% trans "الجهة الطالبة" %}</th>
+      <th>{% trans "إدارة الملف" %}</th>
+      <th>{% trans "طريقة التنفيذ" %}</th>
+      <th>{% trans "المنطقة" %}</th>
+      <th class="num">{% trans "القيمة التقديرية" %}</th>
+      <th>{% trans "بيان طلب المهمات" %}</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in task_requests %}
+      <tr>
+        <td class="mono"><a href="{% url 'purchasing:operation_detail' item.pk %}">{{ item.number }}</a></td>
+        <td class="mono">{{ item.received_date|date:"d/m/Y" }}</td>
+        <td><span class="pill {% if item.state == 'open' %}approved{% else %}cancelled{% endif %}">{{ item.get_state_display }}</span></td>
+        <td>{{ item.requesting_entity|default:"—" }}</td>
+        <td>{{ item.file_administration|default:"—" }}</td>
+        <td>{{ item.execution_method|default:"—" }}</td>
+        <td>{{ item.region|default:"—" }}</td>
+        <td class="num"><bdi dir="ltr">{{ item.estimated_value|floatformat:2 }} {{ item.currency|default:"" }}</bdi></td>
+        <td>{{ item.statement|default:"—"|truncatechars:55 }}</td>
+        <td><a href="{{ item.get_absolute_url }}">{% trans "البطاقة" %}</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="10" class="empty">{% trans "لا توجد طلبات مهمات مطابقة." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if paginator.num_pages > 1 %}
+  <nav class="pager">
+    {% if page_obj.has_previous %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a>
+    {% endif %}
+    <span class="pager-info">
+      {% blocktranslate with start=page_obj.start_index end=page_obj.end_index count=paginator.count %}{{ start }}–{{ end }} من {{ count }}{% endblocktranslate %}
+      &middot; {% blocktranslate with page=page_obj.number pages=paginator.num_pages %}صفحة {{ page }} من {{ pages }}{% endblocktranslate %}
+    </span>
+    {% if page_obj.has_next %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

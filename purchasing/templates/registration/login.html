@@ -1,20 +1,20 @@
-{% load static %}
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#072949">
-  <title>Procurement | Login</title>
+  <title>{% trans "المشتريات | تسجيل الدخول" %}</title>
   <link rel="stylesheet" href="{% static 'purchasing/style.css' %}">
 </head>
 <body class="login-body">
   <section class="login-shell">
     <article class="login-panel">
       <img class="login-logo" src="{% static 'purchasing/pms-logo.svg' %}" alt="PMS Offshore">
-      <p class="login-label">Internal Access</p>
-      <h1>Welcome Back</h1>
-      <p class="login-subtitle">Sign in with your employee ID and company password to access the procurement workspace.</p>
+      <p class="login-label">{% trans "الوصول الداخلي" %}</p>
+      <h1>{% trans "مرحبًا بعودتك" %}</h1>
+      <p class="login-subtitle">{% trans "سجّل الدخول برقم الموظف وكلمة المرور الخاصة بالشركة للوصول إلى مساحة عمل المشتريات." %}</p>
 
       <form method="post" class="stack" novalidate>
         {% csrf_token %}
@@ -23,19 +23,31 @@
         {% endif %}
 
         <label>
-          Employee ID
+          {% trans "رقم الموظف" %}
           {{ form.username }}
           {% if form.username.errors %}<span class="login-error">{{ form.username.errors.0 }}</span>{% endif %}
         </label>
 
         <label>
-          Password
+          {% trans "كلمة المرور" %}
           {{ form.password }}
           {% if form.password.errors %}<span class="login-error">{{ form.password.errors.0 }}</span>{% endif %}
         </label>
 
         {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-        <button type="submit">Sign In</button>
+        <button type="submit">{% trans "تسجيل الدخول" %}</button>
+      </form>
+
+      <form class="login-lang" method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == 'ar' %}
+          <input type="hidden" name="language" value="en">
+          <button type="submit" class="btn-outline">English</button>
+        {% else %}
+          <input type="hidden" name="language" value="ar">
+          <button type="submit" class="btn-outline">العربية</button>
+        {% endif %}
       </form>
     </article>
   </section>

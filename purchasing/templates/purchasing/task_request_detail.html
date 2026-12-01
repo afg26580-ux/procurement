@@ -1,0 +1,53 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ task_request.number }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="{% url 'purchasing:rfq' %}">&rarr; {% trans "طلبات المهمات" %}</a></p>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">{% trans "طلب مهمات" %} &middot; {{ task_request.get_state_display }}</p>
+    <h1>{{ task_request.number }}</h1>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="{% url 'purchasing:operation_detail' task_request.pk %}">{% trans "قائمة الموردين" %} ({{ vendor_count }})</a>
+    <a class="button secondary" href="{% url 'purchasing:operation_evaluation' task_request.pk %}">{% trans "التقييم" %}</a>
+    <a class="button secondary" href="{% url 'purchasing:operation_edit' task_request.pk %}">{% trans "تعديل دورة المناقصة" %}</a>
+    <a class="button secondary" href="{% url 'purchasing:rfq_edit' task_request.pk %}">{% trans "تعديل الطلب" %}</a>
+  </div>
+</div>
+
+<dl class="detail rfq-detail">
+  {% for row in rows %}
+    <dt>{{ row.label }}</dt><dd>{{ row.value|linebreaksbr }}</dd>
+  {% endfor %}
+</dl>
+
+{% if purchase_orders %}
+  <h2 class="block-title">{% trans "أوامر التوريد المرتبطة" %}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>{% trans "الرقم" %}</th>
+        <th>{% trans "رقم أمر التوريد" %}</th>
+        <th>{% trans "المورد" %}</th>
+        <th>{% trans "الحالة" %}</th>
+        <th class="num">{% trans "المبلغ" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in purchase_orders %}
+        <tr>
+          <td class="mono"><a href="{% url 'purchasing:order_detail' order.pk %}">{{ order.number }}</a></td>
+          <td class="mono">{{ order.po_number|default:"—" }}</td>
+          <td>{{ order.vendor_display }}</td>
+          <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td class="num"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

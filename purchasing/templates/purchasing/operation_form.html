@@ -1,0 +1,89 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "تعديل دورة المناقصة" %} — {{ operation.number }}{% endblock %}
+{% block body_class %}access-page{% endblock %}
+
+{% block content %}
+<section class="acc-shell">
+  <div class="acc-form">
+    <p class="breadcrumb"><a href="{% url 'purchasing:operation_detail' operation.pk %}">&rarr; {% trans "العودة إلى العملية" %} {{ operation.number }}</a></p>
+
+    <div class="acc-head">
+      <span class="acc-head-title">{% trans "دورة المناقصة والتنفيذ والمتابعة" %}</span>
+      <div class="acc-group">
+        <div class="acc-group-name">{{ operation.number }}</div>
+        <div class="acc-group-name alt">{{ operation.statement|default:"—"|truncatechars:90 }}</div>
+      </div>
+    </div>
+
+    <form method="post" class="vform" novalidate>
+      {% csrf_token %}
+      {% if form.errors %}
+        <div class="vform-error" style="padding:0.4rem 0.6rem;background:#fff;border:1px solid #b42318;margin:0.4rem 0;">
+          {% for field in form %}{% if field.errors %}<div>{{ field.label }}: {{ field.errors|join:", " }}</div>{% endif %}{% endfor %}
+        </div>
+      {% endif %}
+
+      <fieldset class="vform-group">
+        <legend>{% trans "بيانات التنفيذ والاعتماد" %}</legend>
+        <div class="vform-grid">
+          <p class="vform-field"><label for="{{ form.state.id_for_label }}">{{ form.state.label }}</label>{{ form.state }}</p>
+          <p class="vform-field"><label for="{{ form.stage.id_for_label }}">{{ form.stage.label }}</label>{{ form.stage }}</p>
+          <p class="vform-field"><label for="{{ form.execution_method.id_for_label }}">{{ form.execution_method.label }}</label>{{ form.execution_method }}</p>
+          <p class="vform-field"><label for="{{ form.executor.id_for_label }}">{{ form.executor.label }}</label>{{ form.executor }}</p>
+          <p class="vform-field"><label for="{{ form.follower.id_for_label }}">{{ form.follower.label }}</label>{{ form.follower }}</p>
+          <p class="vform-field"><label for="{{ form.list_executor.id_for_label }}">{{ form.list_executor.label }}</label>{{ form.list_executor }}</p>
+          <p class="vform-field"><label for="{{ form.representative.id_for_label }}">{{ form.representative.label }}</label>{{ form.representative }}</p>
+          <p class="vform-field"><label for="{{ form.delegate.id_for_label }}">{{ form.delegate.label }}</label>{{ form.delegate }}</p>
+          <p class="vform-field"><label for="{{ form.committee_type.id_for_label }}">{{ form.committee_type.label }}</label>{{ form.committee_type }}</p>
+          <p class="vform-field"><label for="{{ form.tender_days.id_for_label }}">{{ form.tender_days.label }}</label>{{ form.tender_days }}</p>
+          <p class="vform-field"><label for="{{ form.budget.id_for_label }}">{{ form.budget.label }}</label>{{ form.budget }}</p>
+          <p class="vform-field"><label for="{{ form.purchase_order_status.id_for_label }}">{{ form.purchase_order_status.label }}</label>{{ form.purchase_order_status }}</p>
+          <p class="vform-field"><label for="{{ form.sap_no.id_for_label }}">{{ form.sap_no.label }}</label>{{ form.sap_no }}</p>
+          <p class="vform-field"><label for="{{ form.maker_name.id_for_label }}">{{ form.maker_name.label }}</label>{{ form.maker_name }}</p>
+          <p class="vform-field check">{{ form.general_supplies }}<label for="{{ form.general_supplies.id_for_label }}">{{ form.general_supplies.label }}</label></p>
+        </div>
+      </fieldset>
+
+      <fieldset class="vform-group">
+        <legend>{% trans "تواريخ دورة المناقصة والقائمة" %}</legend>
+        <div class="vform-grid">
+          <p class="vform-field"><label for="{{ form.vendors_list_due.id_for_label }}">{{ form.vendors_list_due.label }}</label>{{ form.vendors_list_due }}</p>
+          <p class="vform-field"><label for="{{ form.vendors_list_approval_date.id_for_label }}">{{ form.vendors_list_approval_date.label }}</label>{{ form.vendors_list_approval_date }}</p>
+          <p class="vform-field"><label for="{{ form.items_due.id_for_label }}">{{ form.items_due.label }}</label>{{ form.items_due }}</p>
+          <p class="vform-field"><label for="{{ form.list_prepared_date.id_for_label }}">{{ form.list_prepared_date.label }}</label>{{ form.list_prepared_date }}</p>
+          <p class="vform-field"><label for="{{ form.list_sent_requester_date.id_for_label }}">{{ form.list_sent_requester_date.label }}</label>{{ form.list_sent_requester_date }}</p>
+          <p class="vform-field"><label for="{{ form.list_sent_bd_date.id_for_label }}">{{ form.list_sent_bd_date.label }}</label>{{ form.list_sent_bd_date }}</p>
+          <p class="vform-field"><label for="{{ form.list_approved_requester_date.id_for_label }}">{{ form.list_approved_requester_date.label }}</label>{{ form.list_approved_requester_date }}</p>
+          <p class="vform-field"><label for="{{ form.list_approved_bd_date.id_for_label }}">{{ form.list_approved_bd_date.label }}</label>{{ form.list_approved_bd_date }}</p>
+          <p class="vform-field"><label for="{{ form.tender_issue_date.id_for_label }}">{{ form.tender_issue_date.label }}</label>{{ form.tender_issue_date }}</p>
+          <p class="vform-field"><label for="{{ form.technical_opening_date.id_for_label }}">{{ form.technical_opening_date.label }}</label>{{ form.technical_opening_date }}</p>
+          <p class="vform-field"><label for="{{ form.offers_sent_date.id_for_label }}">{{ form.offers_sent_date.label }}</label>{{ form.offers_sent_date }}</p>
+          <p class="vform-field"><label for="{{ form.technical_report_date.id_for_label }}">{{ form.technical_report_date.label }}</label>{{ form.technical_report_date }}</p>
+          <p class="vform-field"><label for="{{ form.financial_opening_date.id_for_label }}">{{ form.financial_opening_date.label }}</label>{{ form.financial_opening_date }}</p>
+          <p class="vform-field"><label for="{{ form.committee_review_date.id_for_label }}">{{ form.committee_review_date.label }}</label>{{ form.committee_review_date }}</p>
+          <p class="vform-field"><label for="{{ form.committee_approval_date.id_for_label }}">{{ form.committee_approval_date.label }}</label>{{ form.committee_approval_date }}</p>
+          <p class="vform-field"><label for="{{ form.execution_due.id_for_label }}">{{ form.execution_due.label }}</label>{{ form.execution_due }}</p>
+          <p class="vform-field"><label for="{{ form.followup_due.id_for_label }}">{{ form.followup_due.label }}</label>{{ form.followup_due }}</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="vform-group">
+        <legend>{% trans "المواصفات والملاحظات" %}</legend>
+        <div class="vform-grid" style="grid-template-columns:1fr 1fr;">
+          <p class="vform-field"><label for="{{ form.technical_specs.id_for_label }}">{{ form.technical_specs.label }}</label>{{ form.technical_specs }}</p>
+          <p class="vform-field"><label for="{{ form.execution_notes.id_for_label }}">{{ form.execution_notes.label }}</label>{{ form.execution_notes }}</p>
+          <p class="vform-field"><label for="{{ form.followup_notes.id_for_label }}">{{ form.followup_notes.label }}</label>{{ form.followup_notes }}</p>
+          <p class="vform-field"><label for="{{ form.request_notes.id_for_label }}">{{ form.request_notes.label }}</label>{{ form.request_notes }}</p>
+        </div>
+      </fieldset>
+
+      <div class="acc-actions">
+        <button type="submit" class="acc-btn acc-btn-primary">{% trans "حفظ التعديلات" %}</button>
+        <a class="acc-btn" href="{% url 'purchasing:operation_detail' operation.pk %}">{% trans "إلغاء" %}</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

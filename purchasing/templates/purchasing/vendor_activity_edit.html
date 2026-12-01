@@ -1,0 +1,41 @@
+{% extends "purchasing/base.html" %}{% load i18n %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="form" %}
+
+<div class="info-card form-card">
+  <h2>{% trans "تعديل نشاط المورد" %}</h2>
+  <p class="muted-note">
+    <span class="mono">{{ activity.activity.code }}</span> —
+    {{ activity.activity.name_ar|default:activity.activity.name_en }}
+  </p>
+
+  {% if form.errors %}
+    <div class="form-errors" role="alert">
+      <strong>{% trans "يرجى مراجعة الحقول التالية:" %}</strong>
+      <ul>
+        {% for field in form %}{% if field.errors %}<li>{{ field.label }}: {{ field.errors|join:", " }}</li>{% endif %}{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-grid-2">
+      {% for field in form %}
+        <div class="field{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}{% if 'textarea' in field.field.widget.template_name %} full{% endif %}">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<span class="field-error">{{ field.errors|join:", " }}</span>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="button">{% trans "حفظ" %}</button>
+      <a class="button secondary" href="{% url 'purchasing:vendor_edit' vendor.pk %}#pane-activities">{% trans "إلغاء" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

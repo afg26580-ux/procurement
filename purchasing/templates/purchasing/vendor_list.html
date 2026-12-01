@@ -1,80 +1,265 @@
-{% extends "purchasing/base.html" %}
+{% extends "purchasing/base.html" %}{% load i18n %}
 
-{% block title %}Vendors{% endblock %}
+{% block title %}{% trans "قائمة الموردين" %}{% endblock %}
 
 {% block content %}
-<section class="hero">
+<div class="page-head" style="margin-bottom:0.6rem;gap:0.6rem;">
   <div>
-    <p class="eyebrow">Vendor directory</p>
-    <h1>Vendors</h1>
-    <p class="hero-copy">Registered suppliers, their category and country, with purchase order volume and total spend.</p>
+    <p class="eyebrow" style="margin:0 0 0.15rem;font-size:0.65rem;">{% trans "سجل الموردين" %}</p>
+    <h1 style="font-size:1.2rem;margin:0;">{% trans "قائمة الموردين" %}</h1>
+    <p class="hero-copy" style="margin:0.15rem 0 0;font-size:0.82rem;">{% blocktranslate with count=paginator.count %}{{ count }} مورد{% endblocktranslate %}</p>
   </div>
-  <div class="hero-actions">
-    <a class="button" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
-    <a class="button secondary" href="{% url 'purchasing:order_create' %}">New purchase order</a>
+  <div class="hero-actions" style="gap:0.35rem;">
+    <a class="button" href="{% url 'purchasing:vendor_create' %}" style="padding:0.4rem 0.8rem;font-size:0.82rem;">+ {% trans "مورد جديد" %}</a>
+    <a class="button{% if view_mode == 'list' %}{% else %} secondary{% endif %}"
+       href="?{{ filter_query }}view=list" title="{% trans 'قائمة' %}" aria-label="{% trans 'قائمة' %}" style="padding:0.35rem 0.5rem;">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </a>
+    <a class="button{% if view_mode == 'card' %}{% else %} secondary{% endif %}"
+       href="?{{ filter_query }}view=card" title="{% trans 'كروت' %}" aria-label="{% trans 'كروت' %}" style="padding:0.35rem 0.5rem;">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg>
+    </a>
+  </div>
+</div>
+
+<section class="cards" style="margin-bottom:0.7rem;gap:0.6rem;">
+  <div class="card" style="padding:0.6rem 0.8rem;gap:0;">
+    <span class="card-label" style="font-size:0.62rem;">{% trans "إجمالي الموردين" %}</span>
+    <span class="card-value" style="font-size:1.3rem;line-height:1.1;">{{ stats.total }}</span>
+    <span class="card-sub" style="font-size:0.7rem;">{% trans "جميع الموردين" %}</span>
+  </div>
+  <div class="card" style="padding:0.6rem 0.8rem;gap:0;">
+    <span class="card-label" style="font-size:0.62rem;">{% trans "المسجلون" %}</span>
+    <span class="card-value" style="font-size:1.3rem;line-height:1.1;">{{ stats.registered }}</span>
+    <span class="card-sub" style="font-size:0.7rem;">{% trans "مسجلون" %}</span>
+  </div>
+  <div class="card" style="padding:0.6rem 0.8rem;gap:0;">
+    <span class="card-label" style="font-size:0.62rem;">{% trans "لديهم أنشطة مسجلة" %}</span>
+    <span class="card-value" style="font-size:1.3rem;line-height:1.1;">{{ stats.with_activities }}</span>
+    <span class="card-sub" style="font-size:0.7rem;">{% trans "خدمات مسجلة" %}</span>
   </div>
 </section>
 
-<form class="searchbar" method="get">
-  <input type="search" name="q" value="{{ query }}" placeholder="Search supplier ID, name, email or activity">
-  <button class="button" type="submit">Search</button>
-  {% if query %}<a class="link" href="{% url 'purchasing:vendor_list' %}">clear</a>{% endif %}
+<form class="searchbar" method="get" style="margin-bottom:0.6rem;gap:0.4rem;">
+  <style>.searchbar input,.searchbar select.filter{padding:0.4rem 0.6rem;font-size:0.82rem;}</style>
+  <input type="hidden" name="view" value="{{ view_mode }}">
+  <input type="search" name="q" value="{{ query }}"
+         placeholder="{% trans 'كود المورد أو الاسم أو الهاتف أو البريد أو النشاط' %}">
+  <select name="type" class="filter">
+    <option value="">{% trans "نوع الكراسة: الكل" %}</option>
+    {% for item in types %}
+      <option value="{{ item.pk }}"{% if type_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" class="filter">
+    <option value="">{% trans "موقف التسجيل: الكل" %}</option>
+    {% for item in statuses %}
+      <option value="{{ item.pk }}"{% if status_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="category" class="filter">
+    <option value="">{% trans "الفئة: الكل" %}</option>
+    {% for item in categories %}
+      <option value="{{ item.pk }}"{% if category_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="country" class="filter">
+    <option value="">{% trans "الدولة: الكل" %}</option>
+    {% for item in countries %}
+      <option value="{{ item.pk }}"{% if country_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="button" type="submit">{% trans "بحث" %}</button>
+  {% if query or type_id or status_id or category_id or country_id %}
+    <a class="button secondary" href="{% url 'purchasing:vendor_list' %}?view={{ view_mode }}">{% trans "مسح" %}</a>
+  {% endif %}
 </form>
 
-<p class="summary">{{ total_vendors }} vendors{% if query %} matching “{{ query }}”{% endif %} &middot; page {{ page_obj.number }} of {{ paginator.num_pages }}</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Supplier ID</th>
-      <th>Vendor</th>
-      <th>Type</th>
-      <th>Registration</th>
-      <th>Category</th>
-      <th>Country</th>
-      <th>Contact</th>
-      <th class="num">Orders</th>
-      <th class="num">Total spend</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for vendor in vendors %}
-      <tr>
-        <td class="mono"><a href="{% url 'purchasing:vendor_detail' vendor.pk %}">{{ vendor.supplier_id }}</a></td>
-        <td>
-          <a class="name-stack" href="{% url 'purchasing:vendor_detail' vendor.pk %}">
-            <strong>{{ vendor.name }}</strong>
-            {% if vendor.name_en and vendor.name_ar %}<span>{{ vendor.name_en }}</span>{% endif %}
-          </a>
-        </td>
-        <td>{{ vendor.vendor_type|default:"—" }}</td>
-        <td>{{ vendor.registration_status|default:"—" }}</td>
-        <td>{{ vendor.category|default:"—" }}</td>
-        <td>{{ vendor.country|default:"—" }}</td>
-        <td>
-          <span class="name-stack">
-            <span>{{ vendor.email|default:"—" }}</span>
-            {% if vendor.phone %}<span>{{ vendor.phone }}</span>{% endif %}
-          </span>
-        </td>
-        <td class="num">{{ vendor.order_count }}</td>
-        <td class="num">${{ vendor.order_total|default:0|floatformat:2 }}</td>
-      </tr>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.35rem;">
+    <span style="font-size:0.85rem;font-weight:700;color:var(--pms-navy);">{% trans "تصفياتي:" %}</span>
+    {% for preset in presets %}
+      <span class="preset-chip{% if active_preset and active_preset.pk == preset.pk %} is-active{% endif %}">
+        <a href="?{{ filter_query }}preset={{ preset.pk }}">{{ preset.name }}</a>
+        <form method="post" action="{% url 'purchasing:vendor_preset_delete' %}">
+          {% csrf_token %}
+          <input type="hidden" name="preset_id" value="{{ preset.pk }}">
+          {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+          {% if type_id %}<input type="hidden" name="type" value="{{ type_id }}">{% endif %}
+          {% if status_id %}<input type="hidden" name="status" value="{{ status_id }}">{% endif %}
+          {% if category_id %}<input type="hidden" name="category" value="{{ category_id }}">{% endif %}
+          {% if country_id %}<input type="hidden" name="country" value="{{ country_id }}">{% endif %}
+          <button type="submit" title="{% trans 'حذف التصفية' %}">&times;</button>
+        </form>
+      </span>
     {% empty %}
-      <tr><td colspan="9" class="empty">No vendors found.</td></tr>
+      <span style="font-size:0.82rem;color:var(--pms-muted);">{% trans "لا توجد تصفيات محفوظة بعد." %}</span>
     {% endfor %}
-  </tbody>
-</table>
+  </div>
+  <span style="font-size:0.82rem;font-weight:700;color:var(--pms-deep);">{% blocktranslate with count=paginator.count %}النتائج: {{ count }}{% endblocktranslate %}</span>
+</div>
+
+{% if view_mode == "list" %}
+  <details style="margin-bottom:0.9rem;border:1px solid var(--pms-line);border-radius:10px;background:#fff;overflow:hidden;">
+    <summary style="cursor:pointer;background:#f7fafc;padding:0.5rem 0.75rem;font-size:0.85rem;font-weight:700;color:var(--pms-navy);list-style:none;">
+      <svg class="chooser-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:0.3rem;"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      {% trans "اختيار الأعمدة وحفظ تصفية" %}
+    </summary>
+    <div style="padding:0.75rem;">
+      <form id="vendor-cols-form" method="get" style="margin-bottom:0.6rem;">
+        <input type="hidden" name="view" value="list">
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        {% if type_id %}<input type="hidden" name="type" value="{{ type_id }}">{% endif %}
+        {% if status_id %}<input type="hidden" name="status" value="{{ status_id }}">{% endif %}
+        {% if category_id %}<input type="hidden" name="category" value="{{ category_id }}">{% endif %}
+        {% if country_id %}<input type="hidden" name="country" value="{{ country_id }}">{% endif %}
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0.15rem 0.8rem;margin-bottom:0.55rem;">
+          {% for column in all_columns %}
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:600;">
+              <input type="checkbox" name="cols" value="{{ column.key }}"{% if column.checked %} checked{% endif %}>
+              {{ column.label }}
+            </label>
+          {% endfor %}
+        </div>
+        <button class="button" type="submit">{% trans "تطبيق الأعمدة" %}</button>
+      </form>
+      <form id="vendor-preset-form" style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;border-top:1px solid var(--pms-line);padding-top:0.55rem;margin:0;" method="post" action="{% url 'purchasing:vendor_preset_save' %}">
+        {% csrf_token %}
+        {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+        {% if type_id %}<input type="hidden" name="type" value="{{ type_id }}">{% endif %}
+        {% if status_id %}<input type="hidden" name="status" value="{{ status_id }}">{% endif %}
+        {% if category_id %}<input type="hidden" name="category" value="{{ category_id }}">{% endif %}
+        {% if country_id %}<input type="hidden" name="country" value="{{ country_id }}">{% endif %}
+        <input type="text" name="name" maxlength="80" placeholder="{% trans 'اسم التصفية' %}" style="padding:0.5rem 0.6rem;border:1px solid var(--pms-line);border-radius:8px;font:inherit;font-size:0.85rem;">
+        <button class="button secondary" type="submit">{% trans "حفظ كتصفية" %}</button>
+      </form>
+      <script>
+        (function () {
+          var presetForm = document.getElementById("vendor-preset-form");
+          var colsForm = document.getElementById("vendor-cols-form");
+          if (!presetForm || !colsForm) return;
+          presetForm.addEventListener("submit", function () {
+            presetForm.querySelectorAll("input[name='columns']").forEach(function (el) { el.remove(); });
+            colsForm.querySelectorAll("input[name='cols']:checked").forEach(function (cb) {
+              var hidden = document.createElement("input");
+              hidden.type = "hidden";
+              hidden.name = "columns";
+              hidden.value = cb.value;
+              presetForm.appendChild(hidden);
+            });
+          });
+        })();
+      </script>
+    </div>
+  </details>
+
+  <div class="vendor-table-wrap">
+    <table class="vendor-table">
+      <thead>
+        <tr>
+          {% for col in columns %}
+            <th>{{ col.label }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            {% for cell in row.cells %}
+              <td class="{{ cell.cls|default:'' }}{% if cell.pill %} num{% endif %}">
+                {% if cell.href %}
+                  <a href="{{ cell.href }}">{{ cell.text|default:"" }}</a>
+                {% elif cell.pill %}
+                  <span class="pill approved">{{ cell.text }}</span>
+                {% else %}
+                  {{ cell.text|default:"" }}
+                {% endif %}
+                {% if cell.sub %}
+                  <span class="cell-sub">{{ cell.sub }}</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% empty %}
+          <tr><td colspan="{{ columns|length }}" class="empty">{% trans "لا يوجد موردون." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% if view_mode == "card" %}
+  <div class="vendor-card-grid">
+    {% for card in cards %}
+      <article class="vendor-card">
+        <div class="vc-header">
+          <div class="vc-id-badge">{{ card.vendor.supplier_id }}</div>
+          <h3 class="vc-name">{{ card.vendor.name }}</h3>
+          {% if card.vendor.registration_status %}
+            <span class="vc-status">{{ card.vendor.registration_status }}</span>
+          {% endif %}
+        </div>
+
+        <div class="vc-body">
+          <div class="vc-field">
+            <span class="vc-label">{% trans "نوع الكراسة" %}</span>
+            <span class="vc-value">{{ card.vendor.vendor_type|default:"—" }}</span>
+          </div>
+          <div class="vc-field">
+            <span class="vc-label">{% trans "الفئة" %}</span>
+            <span class="vc-value">{{ card.vendor.category|default:"—" }}</span>
+          </div>
+          <div class="vc-field">
+            <span class="vc-label">{% trans "البلد" %}</span>
+            <span class="vc-value">{{ card.vendor.country|default:"—" }}</span>
+          </div>
+          <div class="vc-field">
+            <span class="vc-label">{% trans "المحمول" %}</span>
+            <span class="vc-value mono" dir="ltr">{{ card.vendor.phone|default:"—" }}</span>
+          </div>
+          <div class="vc-field">
+            <span class="vc-label">{% trans "E_MAIL" %}</span>
+            <span class="vc-value mono" dir="ltr">{{ card.vendor.email|default:"—" }}</span>
+          </div>
+        </div>
+
+        <div class="vc-stats">
+          <div class="vc-stat">
+            <span class="vc-stat-value">{{ card.activity_count }}</span>
+            <span class="vc-stat-label">{% trans "الأنشطة" %}</span>
+          </div>
+          <div class="vc-stat">
+            <span class="vc-stat-value">{{ card.order_count }}</span>
+            <span class="vc-stat-label">{% trans "الطلبات" %}</span>
+          </div>
+          <div class="vc-stat">
+            <span class="vc-stat-value">${{ card.order_total|floatformat:0 }}</span>
+            <span class="vc-stat-label">{% trans "المجموع" %}</span>
+          </div>
+        </div>
+
+        <div class="vc-footer">
+          <a class="vc-btn" href="{{ card.detail }}">{% trans "فتح الملف" %}</a>
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty-panel"><span class="empty-title">{% trans "لا يوجد موردونMatching." %}</span></p>
+    {% endfor %}
+  </div>
+{% endif %}
 
 {% if paginator.num_pages > 1 %}
-<nav class="pager">
-  {% if page_obj.has_previous %}
-    <a class="button secondary" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
-  {% endif %}
-  <span class="pager-info">{{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ paginator.count }}</span>
-  {% if page_obj.has_next %}
-    <a class="button secondary" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
-  {% endif %}
-</nav>
+  <nav class="pager">
+    {% if page_obj.has_previous %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a>
+    {% endif %}
+    <span class="pager-info">
+      {% blocktranslate with start=page_obj.start_index end=page_obj.end_index count=paginator.count %}{{ start }}–{{ end }} من {{ count }}{% endblocktranslate %}
+      &middot; {% blocktranslate with page=page_obj.number pages=paginator.num_pages %}صفحة {{ page }} من {{ pages }}{% endblocktranslate %}
+    </span>
+    {% if page_obj.has_next %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a>
+    {% endif %}
+  </nav>
 {% endif %}
 {% endblock %}

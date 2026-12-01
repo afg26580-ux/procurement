@@ -19,7 +19,16 @@ from django.db import transaction
 from purchasing.models import (
     Activity,
     ActivityCategory,
+    CapitalCurrency,
+    CertifiedStatus,
     Country,
+    DataRegistrar,
+    FreeZone,
+    LegacyRegistrationStatus,
+    OriginCountry,
+    OriginType,
+    RegistrationCapacity,
+    RegistrationKind,
     RegistrationStatus,
     Vendor,
     VendorActivity,
@@ -112,41 +121,97 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--file", default="2026.accdb", help="Path to the .accdb file.")
+        parser.add_argument(
+            "--json-dir",
+            default="resources_content/access/data",
+            help="Directory of tables exported from Access (tools/access_export_data.ps1).",
+        )
+
+    @staticmethod
+    def _json_tables(directory):
+        import json
+        from pathlib import Path
+
+        tables = {}
+        for path in sorted(Path(directory).glob("*.json")):
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(payload, list):
+                payload = payload[0]
+            tables[payload["table"]] = payload["rows"]
+        return tables
 
     def handle(self, *args, **options):
-        try:
-            from access_parser import AccessParser
-        except ImportError as exc:  # pragma: no cover - environment issue
-            raise CommandError(
-                "access_parser is required: python3 -m pip install --target .pylibs access-parser"
-            ) from exc
+        json_dir = options.get("json_dir") or ""
+        if json_dir:
+            tables = self._json_tables(json_dir)
+            self.stdout.write(f"Reading tables exported to {json_dir} ...")
+            vendor_rows = tables.get("Vendors", [])
+            category_rows = tables.get("Tasks", [])
+            activity_rows = tables.get("Tasks sub", [])
+            link_rows = tables.get("Vendor VS Tasks", [])
+        else:
+            try:
+                from access_parser import AccessParser
+            except ImportError as exc:  # pragma: no cover - environment issue
+                raise CommandError(
+                    "access_parser is required: python3 -m pip install --target .pylibs access-parser"
+                ) from exc
 
-        path = options["file"]
-        try:
-            database = AccessParser(path)
-        except Exception as exc:  # pragma: no cover - bad file
-            raise CommandError(f"Cannot open {path}: {exc}") from exc
+            path = options["file"]
+            try:
+                database = AccessParser(path)
+            except Exception as exc:  # pragma: no cover - bad file
+                raise CommandError(f"Cannot open {path}: {exc}") from exc
 
-        self.stdout.write(f"Reading {path} ...")
-        vendor_rows = self._rows(database.parse_table("Vendors"))
-        category_rows = self._rows(database.parse_table("Tasks"))
-        activity_rows = self._rows(database.parse_table("Tasks sub"))
-        link_rows = self._rows(database.parse_table("Vendor VS Tasks"))
+            self.stdout.write(f"Reading {path} ...")
+            vendor_rows = self._rows(database.parse_table("Vendors"))
+            category_rows = self._rows(database.parse_table("Tasks"))
+            activity_rows = self._rows(database.parse_table("Tasks sub"))
+            link_rows = self._rows(database.parse_table("Vendor VS Tasks"))
 
         with transaction.atomic():
-            types = self._lookup(VendorType, vendor_rows, "نوع الكراسة")
-            statuses = self._lookup(RegistrationStatus, vendor_rows, "موقف التسجيل جديد")
-            categories = self._lookup(VendorCategory, vendor_rows, "Categry")
-            countries = self._lookup(Country, vendor_rows, "البلد", limit=80)
+            # Every dropdown gets its own lookup table, built from the distinct
+            # values of the Access column that feeds it.
+            lookups = {
+                "vendor_type": self._lookup(VendorType, vendor_rows, "نوع الكراسة"),
+                "registration_status": self._lookup(
+                    RegistrationStatus, vendor_rows, "موقف التسجيل جديد"
+                ),
+                "category": self._lookup(VendorCategory, vendor_rows, "Categry"),
+                "country": self._lookup(Country, vendor_rows, "البلد", limit=80),
+                "capital_currency": self._lookup(
+                    CapitalCurrency, vendor_rows, "عملة رأس المال", limit=60
+                ),
+                "free_zone": self._lookup(FreeZone, vendor_rows, "منطقة حرة"),
+                "certified": self._lookup(
+                    CertifiedStatus, vendor_rows, "A certified", limit=20
+                ),
+                "data_registrar": self._lookup(DataRegistrar, vendor_rows, "مسجل البيانات"),
+                "legacy_status": self._lookup(
+                    LegacyRegistrationStatus, vendor_rows, "موقف  التسجيل"
+                ),
+                "registration_kind": self._lookup(
+                    RegistrationKind, link_rows, "نوع التسجيل", limit=60
+                ),
+                "registration_capacity": self._lookup(
+                    RegistrationCapacity, link_rows, "صفة التسجيل", limit=60
+                ),
+                "origin": self._lookup(OriginType, link_rows, "المنشأ", limit=60),
+                "origin_country": self._lookup(
+                    OriginCountry, link_rows, "بلد المنشأ", limit=80
+                ),
+            }
+            for key, mapping in lookups.items():
+                self.stdout.write(f"  lookup {key}: {len(mapping)}")
 
             self._load_activities(category_rows, activity_rows)
             self.stdout.write(f"  activities: {ActivityCategory.objects.count()} categories, "
                               f"{Activity.objects.count()} sub-activities")
 
-            vendors = self._load_vendors(vendor_rows, types, statuses, categories, countries)
+            vendors = self._load_vendors(vendor_rows, lookups)
             self.stdout.write(f"  vendors: {Vendor.objects.count()}")
 
-            links = self._load_links(link_rows, vendors)
+            links = self._load_links(link_rows, vendors, lookups)
             self.stdout.write(f"  vendor-activity links: {links}")
 
         self.stdout.write(self.style.SUCCESS("Vendor register imported."))
@@ -200,7 +265,7 @@ class Command(BaseCommand):
             update_fields=["category", "name_ar", "name_en"],
         )
 
-    def _load_vendors(self, rows, types, statuses, categories, countries):
+    def _load_vendors(self, rows, lookups):
         objects = {}
         for row in rows:
             supplier_id = supplier_key(row.get("Supplier ID"))
@@ -210,20 +275,27 @@ class Command(BaseCommand):
                 supplier_id=supplier_id,
                 name_ar=text(row.get("أسم المورد A")),
                 name_en=text(row.get("أسم المورد E")),
-                vendor_type=types.get(text(row.get("نوع الكراسة"), 60)),
-                registration_status=statuses.get(text(row.get("موقف التسجيل جديد"), 60)),
-                category=categories.get(text(row.get("Categry"), 120)),
-                country=countries.get(text(row.get("البلد"), 80)),
+                vendor_type=lookups["vendor_type"].get(text(row.get("نوع الكراسة"), 60)),
+                registration_status=lookups["registration_status"].get(
+                    text(row.get("موقف التسجيل جديد"), 60)
+                ),
+                legacy_status=lookups["legacy_status"].get(
+                    text(row.get("موقف  التسجيل"), 120)
+                ),
+                category=lookups["category"].get(text(row.get("Categry"), 120)),
+                country=lookups["country"].get(text(row.get("البلد"), 80)),
                 booklet_no=text(row.get("رقم الكراسة"), 60),
                 committee_no=text(row.get("رقم اللجنة"), 60),
                 committee_date=as_date(row.get("تاريخ اللجنة")),
-                free_zone=text(row.get("منطقة حرة"), 120),
+                free_zone=lookups["free_zone"].get(text(row.get("منطقة حرة"), 120)),
                 agency_documents=text(row.get("مستندات الوكالة")),
                 sap_no=text(row.get("رقم الساب"), 60),
                 cd_vendor=text(row.get("CD Vendor"), 60),
                 committee=text(row.get("committee"), 120),
-                data_registrar=text(row.get("مسجل البيانات"), 120),
-                certified=text(row.get("A certified"), 20),
+                data_registrar=lookups["data_registrar"].get(
+                    text(row.get("مسجل البيانات"), 120)
+                ),
+                certified=lookups["certified"].get(text(row.get("A certified"), 20)),
                 registered_local=is_true(row.get("مسجل محلي")),
                 registered_foreign=is_true(row.get("مسجل خارجى")),
                 suspended=is_true(row.get("موقوف")),
@@ -250,7 +322,9 @@ class Command(BaseCommand):
                 vat_no=text(row.get("القيمة المضافه"), 60),
                 vat_expiry=as_date(row.get("تاريخ انتهاء ضريبة القيمة المضافة")),
                 capital_amount=as_decimal(row.get("مبلغ رأس المال")),
-                capital_currency=text(row.get("عملة رأس المال"), 40),
+                capital_currency=lookups["capital_currency"].get(
+                    text(row.get("عملة رأس المال"), 60)
+                ),
                 agent_name=text(row.get("الوكيل")),
                 agent_address=text(row.get("عنوان الوكيل")),
                 agent_phone_1=text(row.get("تليفون الوكيل 1"), 120),
@@ -282,7 +356,7 @@ class Command(BaseCommand):
         )
         return dict(Vendor.objects.values_list("supplier_id", "id"))
 
-    def _load_links(self, rows, vendors):
+    def _load_links(self, rows, vendors, lookups):
         activity_ids = dict(Activity.objects.values_list("code", "id"))
         links = {}
         for row in rows:
@@ -294,11 +368,15 @@ class Command(BaseCommand):
             links[(vendor_id, activity_id)] = VendorActivity(
                 vendor_id=vendor_id,
                 activity_id=activity_id,
-                registration_type=text(row.get("نوع التسجيل"), 60),
-                capacity=capacity,
+                registration_type=lookups["registration_kind"].get(
+                    text(row.get("نوع التسجيل"), 60)
+                ),
+                capacity=lookups["registration_capacity"].get(capacity),
                 brand=text(row.get("الماركة"), 120),
-                origin_country=text(row.get("بلد المنشأ"), 80),
-                origin=text(row.get("المنشأ"), 120),
+                origin_country=lookups["origin_country"].get(
+                    text(row.get("بلد المنشأ"), 80)
+                ),
+                origin=lookups["origin"].get(text(row.get("المنشأ"), 60)),
                 original_factory=is_true(row.get("مصنع أصلى")) or capacity == "مصنع أصلى",
                 notes=text(row.get("ملاحظات"), 2000),
             )

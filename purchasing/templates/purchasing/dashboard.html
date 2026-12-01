@@ -1,61 +1,64 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}{% trans "لوحة التحكم" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
   <div>
-    <p class="eyebrow">Procurement analytics</p>
-    <h1>My Dashboard</h1>
-    <p class="hero-copy">Track purchase orders, committed spend, supplier coverage, and current activity in one view.</p>
+    <p class="eyebrow">{% trans "تحليلات المشتريات" %}</p>
+    <h1>{% trans "لوحتي" %}</h1>
+    <p class="hero-copy">{% trans "تابع العمليات وطلبات المهمات وأوامر التوريد وتغطية الموردين والنشاط الحالي في مكان واحد." %}</p>
   </div>
   <div class="hero-actions">
-    <a class="button" href="{% url 'purchasing:order_create' %}">New purchase order</a>
-    <a class="button secondary" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
+    <a class="button" href="{% url 'purchasing:rfq_create' %}">+ {% trans "طلب مهمات جديد" %}</a>
+    <a class="button secondary" href="{% url 'purchasing:order_create' %}">+ {% trans "أمر توريد جديد" %}</a>
+    <a class="button secondary" href="{% url 'purchasing:vendor_create' %}">+ {% trans "مورد جديد" %}</a>
   </div>
 </section>
 
 <section class="cards">
   <div class="card">
-    <span class="card-label">Total orders</span>
+    <span class="card-label">{% trans "العمليات وطلبات المهمات" %}</span>
+    <span class="card-value">{{ total_operations }}</span>
+    <span class="card-sub">{{ open_operations }} {% trans "مفتوح" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "أوامر التوريد" %}</span>
     <span class="card-value">{{ total_orders }}</span>
-    <span class="card-sub">All purchase orders</span>
+    <span class="card-sub">{{ open_count }} {% trans "قيد التنفيذ" %} &middot; {{ received_orders }} {% trans "مستلم" %}</span>
   </div>
   <div class="card">
-    <span class="card-label">Committed spend</span>
-    <span class="card-value">${{ committed|floatformat:2 }}</span>
-    <span class="card-sub">Draft, submitted, and approved</span>
+    <span class="card-label">{% trans "الالتزامات المالية المفتوحة" %}</span>
+    <span class="card-value"><bdi dir="ltr">{{ committed|floatformat:0 }}</bdi></span>
+    <span class="card-sub">{% trans "إجمالي أوامر التوريد المفتوحة" %}</span>
   </div>
   <div class="card">
-    <span class="card-label">Vendors</span>
+    <span class="card-label">{% trans "الموردون" %}</span>
     <span class="card-value">{{ vendor_count }}</span>
-    <span class="card-sub">Suppliers in the directory</span>
-  </div>
-  <div class="card">
-    <span class="card-label">Awaiting approval</span>
-    <span class="card-value">{{ awaiting_count }}</span>
-    <span class="card-sub">Submitted orders</span>
+    <span class="card-sub">{{ registered_vendors }} {% trans "مسجل" %} &middot; {{ expiring_docs }} {% trans "مستند ينتهي قريبًا" %}</span>
   </div>
 </section>
 
 <section class="panel-grid">
   <article class="panel">
-    <h2>Open Orders</h2>
-    <p class="panel-note">Share of orders still in progress</p>
+    <h2>{% trans "العمليات المفتوحة" %}</h2>
+    <p class="panel-note">{% trans "نسبة العمليات قيد التنفيذ" %}</p>
     <div class="donut-wrap">
-      <div class="donut" style="background: conic-gradient(#072949 0 {{ open_pct }}%, #e8eff7 {{ open_pct }}% 100%);">
+      <div class="donut" style="background: conic-gradient(#072949 0 {{ open_ops_pct }}%, #e8eff7 {{ open_ops_pct }}% 100%);">
         <div class="donut-inner">
-          <span class="donut-value">{{ open_pct }}%</span>
-          <span class="donut-label">Open</span>
+          <span class="donut-value">{{ open_ops_pct }}%</span>
+          <span class="donut-label">{% trans "مفتوح" %}</span>
         </div>
       </div>
     </div>
-    <p class="panel-foot">{{ open_count }} of {{ total_orders }} orders open</p>
+    <p class="panel-foot">{% blocktranslate %}{{ open_operations }} من {{ total_operations }} عملية مفتوحة{% endblocktranslate %}</p>
+    <a class="panel-link" href="{% url 'purchasing:rfq' %}">{% trans "عرض جميع العمليات" %} &larr;</a>
   </article>
 
   <article class="panel">
-    <h2>Orders by Status</h2>
-    <p class="panel-note">Distribution across the purchasing workflow</p>
+    <h2>{% trans "أوامر التوريد حسب الحالة" %}</h2>
+    <p class="panel-note">{% trans "التوزيع خلال دورة عمل المشتريات" %}</p>
     <div class="bars">
       {% for row in status_rows %}
         <div class="bar-row">
@@ -64,27 +67,56 @@
         </div>
       {% endfor %}
     </div>
+    <a class="panel-link" href="{% url 'purchasing:order_list' %}">{% trans "إدارة أوامر التوريد" %} &larr;</a>
   </article>
 
   <article class="panel">
-    <h2>Recent Orders</h2>
-    <p class="panel-note">Latest purchase order activity</p>
+    <h2>{% trans "أحدث أوامر التوريد" %}</h2>
+    <p class="panel-note">{% trans "آخر حركة على أوامر التوريد" %}</p>
     <ul class="recent-list">
       {% for order in recent_orders %}
         <li>
-          <a class="recent-item" href="{{ order.get_absolute_url }}">
+          <a class="recent-item" href="{% url 'purchasing:order_detail' order.pk %}">
             <span class="recent-main">
-              <span class="recent-number">{{ order.number }}</span>
-              <span class="recent-vendor">{{ order.vendor.name }}</span>
+              <span class="recent-number">{{ order.po_number|default:order.number }}</span>
+              <span class="recent-vendor">{{ order.vendor_display }}</span>
             </span>
-            <span class="recent-amount">${{ order.amount|floatformat:2 }}</span>
+            <span class="recent-amount"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></span>
           </a>
         </li>
       {% empty %}
-        <li class="recent-empty">No purchase orders yet.</li>
+        <li class="recent-empty">{% trans "لا توجد أوامر توريد بعد." %}</li>
       {% endfor %}
     </ul>
-    <a class="panel-link" href="{% url 'purchasing:order_list' %}">View all orders</a>
+    <a class="panel-link" href="{% url 'purchasing:reports' %}">{% trans "التقارير وتنبيهات المستندات" %} &larr;</a>
   </article>
 </section>
+
+<h2 class="block-title">{% trans "أحدث العمليات وطلبات المهمات" %}</h2>
+<table>
+  <thead>
+    <tr>
+      <th>{% trans "رقم العملية" %}</th>
+      <th>{% trans "التاريخ" %}</th>
+      <th>{% trans "الجهة الطالبة" %}</th>
+      <th>{% trans "إدارة الملف" %}</th>
+      <th>{% trans "البيان" %}</th>
+      <th>{% trans "الموقف" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for op in recent_operations %}
+      <tr>
+        <td class="mono"><a href="{% url 'purchasing:operation_detail' op.pk %}">{{ op.number }}</a></td>
+        <td class="mono">{{ op.received_date|date:"d/m/Y" }}</td>
+        <td>{{ op.requesting_entity|default:"—" }}</td>
+        <td>{{ op.file_administration|default:"—" }}</td>
+        <td>{{ op.statement|default:"—"|truncatechars:70 }}</td>
+        <td><span class="pill {% if op.state == 'open' %}approved{% else %}cancelled{% endif %}">{{ op.get_state_display }}</span></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="empty">{% trans "لا توجد عمليات بعد." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
 {% endblock %}

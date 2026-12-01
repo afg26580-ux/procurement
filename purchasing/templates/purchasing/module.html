@@ -1,18 +1,19 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
 {% block title %}{{ title }}{% endblock %}
 
 {% block content %}
 <section class="hero">
   <div>
-    <p class="eyebrow">Procurement module</p>
+    <p class="eyebrow">{% trans "وحدة مشتريات" %}</p>
     <h1>{{ title }}</h1>
     <p class="hero-copy">{{ description }}</p>
   </div>
 </section>
 
 <section class="empty-panel">
-  <p class="empty-title">No records yet</p>
-  <p class="empty-copy">This module is staged for its workflow and fields. Tell me what belongs here and I will build it.</p>
+  <p class="empty-title">{% trans "لا توجد سجلات بعد" %}</p>
+  <p class="empty-copy">{% trans "هذه الوحدة جاهزة لدورة العمل والحقول الخاصة بها." %}</p>
 </section>
 {% endblock %}

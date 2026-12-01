@@ -1,0 +1,17 @@
+﻿1 rows=0 cols=1 -> 01_1.json
+Client Code rows=63 cols=4 -> 02_Client Code.json
+Cost Center rows=72 cols=4 -> 03_Cost Center.json
+Data rows=105 cols=7 -> 04_Data.json
+Location Code rows=10 cols=4 -> 05_Location Code.json
+Oprations rows=2790 cols=54 -> 06_Oprations.json
+passwords rows=88 cols=12 -> 07_passwords.json
+Perchase Orders rows=224 cols=40 -> 08_Perchase Orders.json
+Project Code rows=19 cols=5 -> 09_Project Code.json
+Tasks rows=107 cols=4 -> 10_Tasks.json
+Tasks sub rows=846 cols=7 -> 11_Tasks sub.json
+Vendor Opration rows=8903 cols=17 -> 12_Vendor Opration.json
+Vendor VS Tasks rows=23775 cols=11 -> 13_Vendor VS Tasks.json
+Vendors rows=8983 cols=64 -> 14_Vendors.json
+أجازات rows=3 cols=11 -> 15_أجازات.json
+الأنشطة rows=759 cols=8 -> 16_الأنشطة.json
+موقف الموردين من الأنشطة rows=25465 cols=13 -> 17_موقف الموردين من الأنشطة.json

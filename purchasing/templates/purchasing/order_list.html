@@ -1,51 +1,124 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
-{% block title %}Purchase orders{% endblock %}
+{% block title %}{% trans "أوامر التوريد والشراء" %}{% endblock %}
 
 {% block content %}
 <section class="hero">
   <div>
-    <p class="eyebrow">Procurement overview</p>
-    <h1>Purchase orders</h1>
-    <p class="hero-copy">Track requests, approvals, and committed spend across every vendor in one view.</p>
+    <p class="eyebrow">{% trans "المتابعة وأوامر التوريد" %}</p>
+    <h1>{% trans "أوامر التوريد" %}</h1>
+    <p class="hero-copy">{% trans "متابعة أوامر التوريد والشحن والاعتمادات المستندية وإذن الإضافة والصرف وتقييم أمر التوريد المثالي." %}</p>
   </div>
   <div class="hero-actions">
-    <a class="button" href="{% url 'purchasing:order_create' %}">New purchase order</a>
-    <a class="button secondary" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
+    <a class="button" href="{% url 'purchasing:order_create' %}">+ {% trans "أمر توريد جديد" %}</a>
   </div>
 </section>
 
 <section class="cards">
-  {% for status in statuses %}
-    <a class="card{% if active_status == status.value %} active{% endif %}"
-       href="?{% if active_status == status.value %}{% else %}status={{ status.value }}{% endif %}">
-      <span class="card-label">{{ status.label }}</span>
-      <span class="card-value">{{ status.count }}</span>
-      <span class="card-sub">${{ status.total|floatformat:2 }}</span>
-    </a>
-  {% endfor %}
+  <div class="card">
+    <span class="card-label">{% trans "إجمالي الأوامر" %}</span>
+    <span class="card-value">{{ total_orders }}</span>
+    <span class="card-sub">{% trans "جميع أوامر التوريد" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "أوامر قيد التنفيذ" %}</span>
+    <span class="card-value">{{ open_orders_count }}</span>
+    <span class="card-sub">{% trans "مسودة ومقدم ومعتمد" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "تم الاستلام" %}</span>
+    <span class="card-value">{{ received_count }}</span>
+    <span class="card-sub">{% trans "تم التوريد أو صدور إذن إضافة" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Perfect Orders</span>
+    <span class="card-value">{{ perfect_count }}</span>
+    <span class="card-sub">{% trans "مستوفاة لجميع بنود التقييم (7/7)" %}</span>
+  </div>
 </section>
 
-<p class="summary">Open commitment: <strong>${{ open_total|floatformat:2 }}</strong>
-  {% if active_status %} &middot; <a href="{% url 'purchasing:order_list' %}">clear filter</a>{% endif %}
-</p>
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="{% trans 'بحث برقم الأمر أو العملية أو المورد أو SAP أو إذن الإضافة...' %}">
+  <select class="filter" name="status" aria-label="{% trans 'الحالة' %}">
+    <option value="">{% trans "الحالة: الكل" %}</option>
+    {% for value, label in statuses %}
+      <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="currency" aria-label="{% trans 'العملة' %}">
+    <option value="">{% trans "العملة: الكل" %}</option>
+    {% for item in currencies %}
+      <option value="{{ item.pk }}"{% if currency_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="follower" aria-label="{% trans 'المتابع' %}">
+    <option value="">{% trans "المتابع: الكل" %}</option>
+    {% for item in followers %}
+      <option value="{{ item.pk }}"{% if follower_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="button">{% trans "بحث" %}</button>
+  {% if query or status or currency_id or follower_id %}
+    <a class="button secondary" href="{% url 'purchasing:order_list' %}">{% trans "مسح" %}</a>
+  {% endif %}
+</form>
 
 <table>
   <thead>
-    <tr><th>Number</th><th>Vendor</th><th>Status</th><th>Needed by</th><th class="num">Amount</th></tr>
+    <tr>
+      <th>{% trans "الرقم" %}</th>
+      <th>{% trans "أمر التوريد" %}</th>
+      <th>{% trans "تاريخ الأمر" %}</th>
+      <th>{% trans "العملية" %}</th>
+      <th>{% trans "المورد" %}</th>
+      <th>{% trans "المتابع" %}</th>
+      <th>{% trans "الحالة" %}</th>
+      <th>Perfect Order</th>
+      <th class="num">{% trans "القيمة" %}</th>
+    </tr>
   </thead>
   <tbody>
     {% for order in orders %}
       <tr>
-        <td><a href="{{ order.get_absolute_url }}">{{ order.number }}</a></td>
-        <td>{{ order.vendor.name }}</td>
+        <td class="mono"><a href="{% url 'purchasing:order_detail' order.pk %}">{{ order.number }}</a></td>
+        <td class="mono">{{ order.po_number|default:"—" }}</td>
+        <td class="mono">{{ order.po_date|date:"d/m/Y"|default:"—" }}</td>
+        <td class="mono">
+          {% if order.task_request %}
+            <a href="{% url 'purchasing:operation_detail' order.task_request_id %}">{{ order.task_request.number }}</a>
+          {% else %}—{% endif %}
+        </td>
+        <td>
+          {% if order.vendor %}
+            <a href="{% url 'purchasing:vendor_detail' order.vendor_id %}">{{ order.vendor_display }}</a>
+          {% else %}
+            {{ order.vendor_display }}
+          {% endif %}
+        </td>
+        <td>{{ order.follower|default:"—" }}</td>
         <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
-        <td>{{ order.needed_by|date:"M j, Y"|default:"—" }}</td>
-        <td class="num">${{ order.amount|floatformat:2 }}</td>
+        <td class="mono">{{ order.perfect_order_count }}/7 ({{ order.perfect_order_pct }}%)</td>
+        <td class="num"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></td>
       </tr>
     {% empty %}
-      <tr><td colspan="5" class="empty">No purchase orders yet.</td></tr>
+      <tr><td colspan="9" class="empty">{% trans "لا توجد أوامر توريد مطابقة." %}</td></tr>
     {% endfor %}
   </tbody>
 </table>
+
+{% if paginator.num_pages > 1 %}
+  <nav class="pager">
+    {% if page_obj.has_previous %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a>
+    {% endif %}
+    <span class="pager-info">
+      {% blocktranslate with start=page_obj.start_index end=page_obj.end_index count=paginator.count %}{{ start }}–{{ end }} من {{ count }}{% endblocktranslate %}
+      &middot; {% blocktranslate with page=page_obj.number pages=paginator.num_pages %}صفحة {{ page }} من {{ pages }}{% endblocktranslate %}
+    </span>
+    {% if page_obj.has_next %}
+      <a class="button secondary" href="?{{ filter_query }}page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a>
+    {% endif %}
+  </nav>
+{% endif %}
 {% endblock %}

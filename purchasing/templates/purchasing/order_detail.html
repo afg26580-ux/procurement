@@ -1,34 +1,72 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
-{% block title %}{{ order.number }}{% endblock %}
+{% block title %}{{ order.po_number|default:order.number }}{% endblock %}
 
 {% block content %}
-<p class="breadcrumb"><a href="{% url 'purchasing:order_list' %}">&larr; All orders</a></p>
+<p class="breadcrumb"><a href="{% url 'purchasing:order_list' %}">&rarr; {% trans "جميع أوامر التوريد" %}</a></p>
+
 <div class="page-head">
-  <h1>{{ order.number }}</h1>
-  <span class="pill {{ order.status }}">{{ order.get_status_display }}</span>
+  <div>
+    <p class="eyebrow">{% trans "أمر توريد" %} &middot; {{ order.number }}</p>
+    <h1>{{ order.po_number|default:order.number }} — {{ order.vendor_display }}</h1>
+  </div>
+  <div class="head-pills">
+    <span class="pill {{ order.status }}">{{ order.get_status_display }}</span>
+    <span class="pill {% if order.is_perfect_order %}approved{% endif %}">Perfect Order: {{ order.perfect_order_count }}/7</span>
+  </div>
+  <div class="hero-actions">
+    {% if order.task_request %}
+      <a class="button secondary" href="{% url 'purchasing:operation_detail' order.task_request_id %}">{% trans "العملية" %} {{ order.task_request.number }}</a>
+    {% endif %}
+    {% if order.vendor %}
+      <a class="button secondary" href="{% url 'purchasing:vendor_detail' order.vendor_id %}">{% trans "ملف المورد" %}</a>
+    {% endif %}
+    <a class="button" href="{% url 'purchasing:order_edit' order.pk %}">{% trans "تعديل أمر التوريد" %}</a>
+  </div>
 </div>
 
-<dl class="detail">
-  <dt>Vendor</dt><dd>{{ order.vendor.name }}</dd>
-  <dt>Amount</dt><dd>${{ order.amount|floatformat:2 }}</dd>
-  <dt>Needed by</dt><dd>{{ order.needed_by|date:"M j, Y"|default:"—" }}</dd>
-  <dt>Created</dt><dd>{{ order.created_at|date:"M j, Y H:i" }}</dd>
-  <dt>Updated</dt><dd>{{ order.updated_at|date:"M j, Y H:i" }}</dd>
-  <dt>Description</dt><dd>{{ order.description|default:"—"|linebreaksbr }}</dd>
-</dl>
-
-{% if next_statuses %}
-  <div class="actions">
-    {% for status in next_statuses %}
-      <form method="post" action="{% url 'purchasing:order_transition' order.pk %}">
-        {% csrf_token %}
-        <input type="hidden" name="status" value="{{ status }}">
-        <button type="submit" class="{% if status == 'cancelled' %}button danger{% else %}button{% endif %}">
-          {{ status|capfirst }}
-        </button>
-      </form>
+<div class="actions" style="margin-top:0;margin-bottom:1.1rem;">
+  <form method="post" style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="status">
+    <span style="color:var(--pms-muted);font-size:0.85rem;font-weight:700;">{% trans "تغيير الحالة:" %}</span>
+    {% for value, label in statuses %}
+      <button type="submit" name="status" value="{{ value }}"
+              class="button {% if order.status == value %}{% else %}secondary{% endif %}">
+        {{ label }}
+      </button>
     {% endfor %}
-  </div>
-{% endif %}
+  </form>
+</div>
+
+<section class="section-grid">
+  {% for section in sections %}
+    <article class="info-card">
+      <h2>{{ section.title }}</h2>
+      <dl class="info-list">
+        {% for row in section.rows %}
+          <dt>{{ row.label }}</dt><dd>{{ row.value|linebreaksbr }}</dd>
+        {% endfor %}
+      </dl>
+    </article>
+  {% endfor %}
+
+  <article class="info-card">
+    <h2>{% trans "تقييم أمر التوريد المثالي (Perfect Order)" %} — {{ order.perfect_order_pct }}%</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="perfect_order">
+      <div style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:0.9rem;">
+        {% for item in perfect_items %}
+          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.88rem;cursor:pointer;">
+            <input type="checkbox" name="{{ item.name }}" value="1"{% if item.checked %} checked{% endif %}>
+            <span>{{ item.label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      <button type="submit" class="button">{% trans "حفظ التقييم" %}</button>
+    </form>
+  </article>
+</section>
 {% endblock %}

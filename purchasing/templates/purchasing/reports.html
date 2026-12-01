@@ -1,0 +1,154 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "التقارير" %}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">{% trans "التقارير التشغيلية" %}</p>
+    <h1>{% trans "تقارير المشتريات والموردين" %}</h1>
+    <p class="hero-copy">{% trans "تقارير العمليات حسب الإدارة والمنطقة وطريقة التنفيذ، وتنبيهات انتهاء مستندات الموردين، مع إمكانية التصدير إلى CSV." %}</p>
+  </div>
+  <div class="hero-actions">
+    <a class="button" href="?file_admin={{ file_admin_id }}&region={{ region_id }}&method={{ method_id }}&state={{ state }}&export=operations">{% trans "تصدير العمليات CSV" %}</a>
+    <a class="button secondary" href="?export=orders">{% trans "تصدير أوامر التوريد CSV" %}</a>
+    <a class="button secondary" href="?export=expiring_vendors">{% trans "تصدير المستندات المنتهية CSV" %}</a>
+  </div>
+</section>
+
+<form class="searchbar" method="get">
+  <select class="filter" name="state" aria-label="{% trans 'الموقف العام' %}">
+    <option value="">{% trans "الموقف: الكل" %}</option>
+    {% for value, label in states %}
+      <option value="{{ value }}"{% if state == value %} selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="file_admin" aria-label="{% trans 'إدارة الملف' %}">
+    <option value="">{% trans "إدارة الملف: الكل" %}</option>
+    {% for item in file_admins %}
+      <option value="{{ item.pk }}"{% if file_admin_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="region" aria-label="{% trans 'المنطقة' %}">
+    <option value="">{% trans "المنطقة: الكل" %}</option>
+    {% for item in regions %}
+      <option value="{{ item.pk }}"{% if region_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <select class="filter" name="method" aria-label="{% trans 'طريقة التنفيذ' %}">
+    <option value="">{% trans "التنفيذ: الكل" %}</option>
+    {% for item in methods %}
+      <option value="{{ item.pk }}"{% if method_id == item.pk|stringformat:"s" %} selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="button">{% trans "تطبيق" %}</button>
+  {% if state or file_admin_id or region_id or method_id %}
+    <a class="button secondary" href="{% url 'purchasing:reports' %}">{% trans "مسح" %}</a>
+  {% endif %}
+</form>
+
+<section class="panel-grid" style="grid-template-columns:1fr 1fr;margin-bottom:1.2rem;">
+  <article class="panel">
+    <h2>{% trans "إجمالي القيمة التقديرية للعمليات حسب العملة" %} ({{ ops_count }})</h2>
+    <p class="panel-note">{% trans "وفق التصفية المختارة" %}</p>
+    <table>
+      <thead>
+        <tr><th>{% trans "العملة" %}</th><th>{% trans "عدد العمليات" %}</th><th class="num">{% trans "الإجمالي" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for row in currency_totals %}
+          <tr>
+            <td>{{ row.currency__name|default:"—" }}</td>
+            <td class="mono">{{ row.count }}</td>
+            <td class="num"><bdi dir="ltr">{{ row.total|default:0|floatformat:2 }}</bdi></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="empty">{% trans "لا توجد بيانات." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article class="panel">
+    <h2>{% trans "إجمالي أوامر التوريد حسب العملة" %}</h2>
+    <p class="panel-note">{% trans "جميع أوامر التوريد المسجلة" %}</p>
+    <table>
+      <thead>
+        <tr><th>{% trans "العملة" %}</th><th>{% trans "عدد الأوامر" %}</th><th class="num">{% trans "الإجمالي" %}</th></tr>
+      </thead>
+      <tbody>
+        {% for row in po_currency_totals %}
+          <tr>
+            <td>{{ row.currency__name|default:"—" }}</td>
+            <td class="mono">{{ row.count }}</td>
+            <td class="num"><bdi dir="ltr">{{ row.total|default:0|floatformat:2 }}</bdi></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="empty">{% trans "لا توجد بيانات." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<h2 class="block-title">{% trans "أحدث العمليات المطابقة للتقرير" %} ({{ ops_count }})</h2>
+<table>
+  <thead>
+    <tr>
+      <th>{% trans "رقم العملية" %}</th>
+      <th>{% trans "التاريخ" %}</th>
+      <th>{% trans "إدارة الملف" %}</th>
+      <th>{% trans "طريقة التنفيذ" %}</th>
+      <th>{% trans "المنطقة" %}</th>
+      <th>{% trans "الجهة الطالبة" %}</th>
+      <th class="num">{% trans "القيمة التقديرية" %}</th>
+      <th>{% trans "البيان" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for op in operations %}
+      <tr>
+        <td class="mono"><a href="{% url 'purchasing:operation_detail' op.pk %}">{{ op.number }}</a></td>
+        <td class="mono">{{ op.received_date|date:"d/m/Y" }}</td>
+        <td>{{ op.file_administration|default:"—" }}</td>
+        <td>{{ op.execution_method|default:"—" }}</td>
+        <td>{{ op.region|default:"—" }}</td>
+        <td>{{ op.requesting_entity|default:"—" }}</td>
+        <td class="num"><bdi dir="ltr">{{ op.estimated_value|floatformat:2 }} {{ op.currency|default:"" }}</bdi></td>
+        <td>{{ op.statement|default:"—"|truncatechars:50 }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8" class="empty">{% trans "لا توجد عمليات مطابقة." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 class="block-title">{% trans "تنبيهات مستندات الموردين (منتهية أو تنتهي خلال 30 يومًا)" %} ({{ expiring_count }})</h2>
+<table>
+  <thead>
+    <tr>
+      <th>{% trans "كود المورد" %}</th>
+      <th>{% trans "أسم المورد" %}</th>
+      <th>{% trans "موقف التسجيل" %}</th>
+      <th>{% trans "انتهاء السجل التجاري" %}</th>
+      <th>{% trans "انتهاء البطاقة الضريبية" %}</th>
+      <th>{% trans "انتهاء القيمة المضافة" %}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for vendor in expiring_vendors %}
+      <tr>
+        <td class="mono"><a href="{% url 'purchasing:vendor_detail' vendor.pk %}">{{ vendor.supplier_id }}</a></td>
+        <td><a href="{% url 'purchasing:vendor_detail' vendor.pk %}">{{ vendor.name }}</a></td>
+        <td>{{ vendor.registration_status|default:"—" }}</td>
+        <td class="mono">{{ vendor.trade_register_expiry|date:"d/m/Y"|default:"—" }}</td>
+        <td class="mono">{{ vendor.tax_card_expiry|date:"d/m/Y"|default:"—" }}</td>
+        <td class="mono">{{ vendor.vat_expiry|date:"d/m/Y"|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="empty">{% trans "لا توجد مستندات منتهية أو قريبة الانتهاء." %}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

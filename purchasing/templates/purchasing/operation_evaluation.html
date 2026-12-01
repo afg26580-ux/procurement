@@ -1,0 +1,83 @@
+{% extends "purchasing/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "تقييم موردي العملية" %} — {{ operation.number }}{% endblock %}
+{% block body_class %}access-page{% endblock %}
+
+{% block content %}
+<section class="acc-shell">
+  <div class="acc-form">
+    <p class="breadcrumb"><a href="{% url 'purchasing:operation_detail' operation.pk %}">&rarr; {% trans "العودة إلى العملية" %} {{ operation.number }}</a></p>
+
+    <div class="acc-head">
+      <span class="acc-head-title">Evaluation &middot; {{ formset.total_form_count }}</span>
+      <div class="acc-group">
+        <div class="acc-group-name">{{ operation.number }} — {% trans "تقييم موردي العملية" %}</div>
+        <div class="acc-group-name alt">{{ operation.statement|default:"—"|truncatechars:95 }}</div>
+      </div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ formset.management_form }}
+
+      <div class="access-gridwrap" style="margin-top:0.5rem;">
+        <table class="acc-grid-table eval-table">
+          <thead>
+            <tr>
+              <th>%</th>
+              <th>{% trans "كود المورد" %}</th>
+              <th>{% trans "أسم المورد" %}</th>
+              <th>{% trans "الفئة" %}</th>
+              <th>{% trans "موقف التقدم" %}</th>
+              <th>{% trans "التأمين الإبتدائى" %}</th>
+              <th>{% trans "نوع التأمين" %}</th>
+              <th>{% trans "الدراسة الفنية" %}</th>
+              <th>{% trans "سبب الرفض الفنى" %}</th>
+              <th>{% trans "التأمين النهائى" %}</th>
+              <th>{% trans "إصدار أمر التوريد" %}</th>
+              <th>{% trans "موقف التوريد" %}</th>
+              <th>{% trans "المطابقة الفنية" %}</th>
+              <th>{% trans "غرامة التأخير" %}</th>
+              <th>{% trans "الشهادات" %}</th>
+              <th>{% trans "ملاحظات" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for f in formset %}
+              {{ f.id }}
+              <tr>
+                <td class="mono" style="background:#111;color:#fff;font-weight:800;text-align:center;">{{ f.instance.evaluation_pct }}%</td>
+                <td class="mono">{{ f.instance.vendor.supplier_id }}</td>
+                <td><a href="{% url 'purchasing:vendor_detail' f.instance.vendor_id %}">{{ f.instance.vendor.name }}</a></td>
+                <td>{{ f.vendor_class }}</td>
+                <td class="eval-cell">{{ f.submission_status }}</td>
+                <td class="eval-cell">{{ f.initial_bond_status }}</td>
+                <td class="eval-cell">{{ f.initial_bond_type }}</td>
+                <td class="eval-cell">{{ f.technical_study_status }}</td>
+                <td class="eval-cell">{{ f.technical_rejection_reason }}</td>
+                <td class="eval-cell">{{ f.final_bond_status }}</td>
+                <td class="eval-cell">{{ f.po_issuance_status }}</td>
+                <td class="eval-cell">{{ f.supply_status }}</td>
+                <td class="eval-cell">{{ f.technical_conformity }}</td>
+                <td class="eval-cell">{{ f.delay_penalty_status }}</td>
+                <td class="eval-cell">{{ f.certificates_status }}</td>
+                <td class="eval-cell">{{ f.notes }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="16" class="acc-grid-empty">{% trans "لا يوجد موردون مسجلون على هذه العملية لتقييمهم." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="acc-actions">
+        {% if formset.total_form_count %}
+          <button type="submit" class="acc-btn acc-btn-primary">{% trans "حفظ التقييم" %}</button>
+        {% endif %}
+        <a class="acc-btn" href="{% url 'purchasing:operation_detail' operation.pk %}">{% trans "العودة للعملية" %}</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

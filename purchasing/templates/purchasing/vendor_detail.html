@@ -1,98 +1,279 @@
 {% extends "purchasing/base.html" %}
+{% load i18n %}
 
 {% block title %}{{ vendor.name }}{% endblock %}
 
 {% block content %}
-<p class="breadcrumb"><a href="{% url 'purchasing:vendor_list' %}">&larr; All vendors</a></p>
+{% include "purchasing/vendor/_supplier_header.html" with vendor=vendor header_cards=header_cards header_page="detail" %}
 
-<div class="page-head">
-  <div>
-    <p class="eyebrow">Supplier {{ vendor.supplier_id }}</p>
-    <h1>{{ vendor.name }}</h1>
-    <p class="hero-copy">
-      {% if vendor.name_ar and vendor.name_en %}{{ vendor.name_en }}<br>{% endif %}
-      {% if vendor.vendor_type %}{{ vendor.vendor_type }}{% endif %}
-      {% if vendor.country %} &middot; {{ vendor.country }}{% endif %}
-    </p>
+{% include "purchasing/vendor_nav.html" %}
+
+<section class="cards overview-cards">
+  <div class="card">
+    <span class="card-label">{% trans "أوامر الشراء" %}</span>
+    <span class="card-value">{{ orders|length }}</span>
+    <span class="card-sub">{% trans "أوامر مرتبطة" %}</span>
   </div>
-  <div class="head-pills">
-    {% if vendor.registration_status %}<span class="pill">{{ vendor.registration_status }}</span>{% endif %}
-    {% if vendor.suspended %}<span class="pill cancelled">Suspended</span>{% endif %}
-    {% if vendor.struck_off %}<span class="pill cancelled">Struck off</span>{% endif %}
+  <div class="card">
+    <span class="card-label">{% trans "إجمالي التعاملات" %}</span>
+    <span class="card-value"><bdi dir="ltr">${{ order_total|floatformat:2 }}</bdi></span>
+    <span class="card-sub">{% trans "جميع الأوامر" %}</span>
   </div>
+  <div class="card">
+    <span class="card-label">{% trans "الأنشطة" %}</span>
+    <span class="card-value">{{ activities|length }}</span>
+    <span class="card-sub">{% trans "خدمات مسجلة" %}</span>
+  </div>
+  <div class="card">
+    <span class="card-label">{% trans "جهات الاتصال" %}</span>
+    <span class="card-value">{{ contacts|length }}</span>
+    <span class="card-sub">{% trans "جهات مسجلة" %}</span>
+  </div>
+</section>
+
+<div class="supplier-tabs-wrap" data-tab-scope>
+  <nav class="supplier-tabs" role="tablist">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab-target="#pane-basics">{% trans "البيانات الأساسية" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-registration">{% trans "بيانات التسجيل" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-documents">{% trans "المستندات والتواريخ" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-contacts">{% trans "جهات الاتصال" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-agent">{% trans "الوكيل" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-activities">{% trans "أنشطة المورد" %}</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-target="#pane-notes">{% trans "الملاحظات" %}</button>
+  </nav>
+
+  <!-- A. البيانات الأساسية -->
+  <section class="tab-pane active" id="pane-basics" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "بيانات المورد" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "كود المورد" %}</dt><dd class="mono">{{ vendor.supplier_id }}</dd>
+          <dt>{% trans "أسم المورد / عربى" %}</dt><dd>{{ vendor.name_ar|default:"—" }}</dd>
+          <dt>{% trans "أسم المورد / انجليزى" %}</dt><dd dir="ltr">{{ vendor.name_en|default:"—" }}</dd>
+          <dt>{% trans "نوع الكراسة" %}</dt><dd>{{ vendor.vendor_type|default:"—" }}</dd>
+          <dt>{% trans "الفئة" %}</dt><dd>{{ vendor.category|default:"—" }}</dd>
+          <dt>{% trans "البلد" %}</dt><dd>{{ vendor.country|default:"—" }}</dd>
+        </dl>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "بيانات إضافية" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "معتمد A" %}</dt><dd>{{ vendor.certified|default:"—" }}</dd>
+          <dt>{% trans "موقف التسجيل (قديم)" %}</dt><dd>{{ vendor.legacy_status|default:"—" }}</dd>
+          <dt>{% trans "مسجل محلي" %}</dt><dd>{% if vendor.registered_local %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "مسجل خارجي" %}</dt><dd>{% if vendor.registered_foreign %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "موقوف" %}</dt><dd>{% if vendor.suspended %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "مشطوب" %}</dt><dd>{% if vendor.struck_off %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- B. بيانات التسجيل -->
+  <section class="tab-pane" id="pane-registration" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "بيانات التسجيل" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "موقف التسجيل" %}</dt><dd>{{ vendor.registration_status|default:"—" }}</dd>
+          <dt>{% trans "رقم الكراسة" %}</dt><dd>{{ vendor.booklet_no|default:"—" }}</dd>
+          <dt>{% trans "رقم اللجنة" %}</dt><dd>{{ vendor.committee_no|default:"—" }}</dd>
+          <dt>{% trans "تاريخ اللجنة" %}</dt><dd>{{ vendor.committee_date|date:"Y-m-d"|default:"—" }}</dd>
+          <dt>{% trans "اللجنة" %}</dt><dd>{{ vendor.committee|default:"—" }}</dd>
+          <dt>{% trans "المنطقة الحرة" %}</dt><dd>{{ vendor.free_zone|default:"—" }}</dd>
+          <dt>{% trans "معتمد A" %}</dt><dd>{{ vendor.certified|default:"—" }}</dd>
+          <dt>{% trans "موقف التسجيل (قديم)" %}</dt><dd>{{ vendor.legacy_status|default:"—" }}</dd>
+        </dl>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "بيانات التسجيل الإضافية" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "رقم SAP" %}</dt><dd class="mono">{{ vendor.sap_no|default:"—" }}</dd>
+          <dt>{% trans "مورد CD" %}</dt><dd>{{ vendor.cd_vendor|default:"—" }}</dd>
+          <dt>{% trans "مستندات الوكالة" %}</dt><dd>{{ vendor.agency_documents|default:"—" }}</dd>
+          <dt>{% trans "مسجل البيانات" %}</dt><dd>{{ vendor.data_registrar|default:"—" }}</dd>
+          <dt>{% trans "مسجل محلي" %}</dt><dd>{% if vendor.registered_local %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "مسجل خارجي" %}</dt><dd>{% if vendor.registered_foreign %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "موقوف" %}</dt><dd>{% if vendor.suspended %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+          <dt>{% trans "مشطوب" %}</dt><dd>{% if vendor.struck_off %}{% trans "نعم" %}{% else %}{% trans "لا" %}{% endif %}</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- C. المستندات والتواريخ -->
+  <section class="tab-pane" id="pane-documents" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "المستندات والتواريخ" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "رقم السجل التجاري" %}</dt><dd class="mono">{{ vendor.trade_register_no|default:"—" }}</dd>
+          <dt>{% trans "انتهاء السجل التجاري" %}</dt><dd>{{ vendor.trade_register_expiry|date:"Y-m-d"|default:"—" }}</dd>
+          <dt>{% trans "رقم البطاقة الضريبية" %}</dt><dd class="mono">{{ vendor.tax_card_no|default:"—" }}</dd>
+          <dt>{% trans "انتهاء البطاقة الضريبية" %}</dt><dd>{{ vendor.tax_card_expiry|date:"Y-m-d"|default:"—" }}</dd>
+          <dt>{% trans "رقم ضريبة القيمة المضافة" %}</dt><dd class="mono">{{ vendor.vat_no|default:"—" }}</dd>
+          <dt>{% trans "انتهاء ضريبة القيمة المضافة" %}</dt><dd>{{ vendor.vat_expiry|date:"Y-m-d"|default:"—" }}</dd>
+        </dl>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "رأس المال" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "رأس المال" %}</dt><dd><bdi dir="ltr">{{ vendor.capital_amount|default:"—" }}</bdi></dd>
+          <dt>{% trans "العملة" %}</dt><dd>{{ vendor.capital_currency|default:"—" }}</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- D. جهات الاتصال -->
+  <section class="tab-pane" id="pane-contacts" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "بيانات التواصل" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "مسؤول التواصل" %}</dt><dd>{{ vendor.contact_person|default:"—" }}</dd>
+          <dt>{% trans "اسم المالك" %}</dt><dd>{{ vendor.owner_name|default:"—" }}</dd>
+          <dt>{% trans "الهاتف" %}</dt><dd class="mono">{{ vendor.phone|default:"—" }}</dd>
+          <dt>{% trans "الهاتف ٢" %}</dt><dd class="mono">{{ vendor.phone_2|default:"—" }}</dd>
+          <dt>{% trans "الهاتف ٣" %}</dt><dd class="mono">{{ vendor.phone_3|default:"—" }}</dd>
+          <dt>{% trans "المحمول" %}</dt><dd class="mono">{{ vendor.mobile|default:"—" }}</dd>
+          <dt>{% trans "المحمول ٢" %}</dt><dd class="mono">{{ vendor.mobile_2|default:"—" }}</dd>
+          <dt>{% trans "المحمول ٣" %}</dt><dd class="mono">{{ vendor.mobile_3|default:"—" }}</dd>
+          <dt>{% trans "الفاكس ١" %}</dt><dd class="mono">{{ vendor.fax_1|default:"—" }}</dd>
+          <dt>{% trans "الفاكس ٢" %}</dt><dd class="mono">{{ vendor.fax_2|default:"—" }}</dd>
+          <dt>{% trans "البريد الإلكتروني" %}</dt><dd class="mono">{{ vendor.email|default:"—" }}</dd>
+          <dt>{% trans "البريد الإلكتروني ٢" %}</dt><dd class="mono">{{ vendor.email_2|default:"—" }}</dd>
+          <dt>{% trans "البريد الإلكتروني ٣" %}</dt><dd class="mono">{{ vendor.email_3|default:"—" }}</dd>
+          <dt>{% trans "الموقع الإلكتروني" %}</dt><dd class="mono">{{ vendor.website|default:"—" }}</dd>
+          <dt>{% trans "العنوان" %}</dt><dd>{{ vendor.address|default:"—" }}</dd>
+        </dl>
+        <div class="form-actions">
+          <a class="button small" href="{% url 'purchasing:vendor_contacts' vendor.pk %}">{% trans "إدارة جهات الاتصال" %}</a>
+        </div>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "جهات الاتصال المسجلة" %}</h2>
+        {% if contacts %}
+          <dl class="info-list">
+            {% for c in contacts %}
+              <dt>{{ c.name }}{% if c.is_primary %} <span class="pill approved">{% trans "رئيسية" %}</span>{% endif %}</dt>
+              <dd>{{ c.title|default:"—" }}{% if c.mobile %} · <bdi dir="ltr">{{ c.mobile }}</bdi>{% endif %}{% if c.email %} · <bdi dir="ltr">{{ c.email }}</bdi>{% endif %}</dd>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <p class="muted-note">{% trans "لا توجد جهات اتصال مسجلة لهذا المورد." %}</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  <!-- E. الوكيل -->
+  <section class="tab-pane" id="pane-agent" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "بيانات الوكيل" %}</h2>
+        <dl class="info-list">
+          <dt>{% trans "الوكيل" %}</dt><dd>{{ vendor.agent_name|default:"—" }}</dd>
+          <dt>{% trans "عنوان الوكيل" %}</dt><dd>{{ vendor.agent_address|default:"—" }}</dd>
+          <dt>{% trans "هاتف الوكيل ١" %}</dt><dd class="mono">{{ vendor.agent_phone_1|default:"—" }}</dd>
+          <dt>{% trans "هاتف الوكيل ٢" %}</dt><dd class="mono">{{ vendor.agent_phone_2|default:"—" }}</dd>
+          <dt>{% trans "هاتف الوكيل ٣" %}</dt><dd class="mono">{{ vendor.agent_phone_3|default:"—" }}</dd>
+          <dt>{% trans "فاكس الوكيل ١" %}</dt><dd class="mono">{{ vendor.agent_fax_1|default:"—" }}</dd>
+          <dt>{% trans "فاكس الوكيل ٢" %}</dt><dd class="mono">{{ vendor.agent_fax_2|default:"—" }}</dd>
+          <dt>{% trans "فاكس الوكيل ٣" %}</dt><dd class="mono">{{ vendor.agent_fax_3|default:"—" }}</dd>
+          <dt>{% trans "محمول الوكيل ١" %}</dt><dd class="mono">{{ vendor.agent_mobile_1|default:"—" }}</dd>
+          <dt>{% trans "محمول الوكيل ٢" %}</dt><dd class="mono">{{ vendor.agent_mobile_2|default:"—" }}</dd>
+          <dt>{% trans "محمول الوكيل ٣" %}</dt><dd class="mono">{{ vendor.agent_mobile_3|default:"—" }}</dd>
+          <dt>{% trans "بريد الوكيل ١" %}</dt><dd class="mono">{{ vendor.agent_email_1|default:"—" }}</dd>
+          <dt>{% trans "بريد الوكيل ٢" %}</dt><dd class="mono">{{ vendor.agent_email_2|default:"—" }}</dd>
+          <dt>{% trans "بريد الوكيل ٣" %}</dt><dd class="mono">{{ vendor.agent_email_3|default:"—" }}</dd>
+        </dl>
+        <div class="form-actions">
+          <a class="button small" href="{% url 'purchasing:vendor_agents' vendor.pk %}">{% trans "إدارة الوكلاء" %}</a>
+        </div>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "الوكلاء المسجلون" %}</h2>
+        {% if agents %}
+          <dl class="info-list">
+            {% for a in agents %}
+              <dt>{{ a.name }}{% if a.is_primary %} <span class="pill approved">{% trans "رئيسي" %}</span>{% endif %}</dt>
+              <dd>{{ a.address|default:"—" }}{% if a.mobile_1 %} · <bdi dir="ltr">{{ a.mobile_1 }}</bdi>{% endif %}</dd>
+            {% endfor %}
+          </dl>
+        {% else %}
+          <p class="muted-note">{% trans "لا يوجد وكلاء مسجلون لهذا المورد." %}</p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+
+  <!-- F. أنشطة المورد -->
+  <section class="tab-pane" id="pane-activities" role="tabpanel">
+    {% include "purchasing/vendor/_activities_table.html" with vendor=vendor activities=activities %}
+  </section>
+
+  <!-- G. الملاحظات -->
+  <section class="tab-pane" id="pane-notes" role="tabpanel">
+    <div class="section-grid">
+      <article class="info-card">
+        <h2>{% trans "ملاحظات" %}</h2>
+        <p class="notes-block">{{ vendor.notes|default:"—"|linebreaksbr }}</p>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "ملاحظات خاصة" %}</h2>
+        <p class="notes-block">{{ vendor.notes_special|default:"—"|linebreaksbr }}</p>
+      </article>
+      <article class="info-card">
+        <h2>{% trans "ملاحظات ٢" %}</h2>
+        <p class="notes-block">{{ vendor.notes_2|default:"—"|linebreaksbr }}</p>
+      </article>
+    </div>
+  </section>
 </div>
 
-<section class="cards">
-  <div class="card">
-    <span class="card-label">Purchase orders</span>
-    <span class="card-value">{{ orders|length }}</span>
-    <span class="card-sub">linked orders</span>
-  </div>
-  <div class="card">
-    <span class="card-label">Total spend</span>
-    <span class="card-value">${{ order_total|floatformat:2 }}</span>
-    <span class="card-sub">all orders</span>
-  </div>
-  <div class="card">
-    <span class="card-label">Activities</span>
-    <span class="card-value">{{ activities|length }}</span>
-    <span class="card-sub">registered services</span>
-  </div>
-</section>
-
-<section class="section-grid">
-  {% for section in sections %}
-    <article class="info-card">
-      <h2>{{ section.title }}</h2>
-      <dl class="info-list">
-        {% for row in section.rows %}
-          <dt>{{ row.label }}</dt><dd>{{ row.value|linebreaksbr }}</dd>
-        {% endfor %}
-      </dl>
-    </article>
-  {% endfor %}
-</section>
-
-<h2 class="block-title">Registered activities</h2>
-<table>
-  <thead>
-    <tr><th>Code</th><th>Activity</th><th>Category</th><th>Registration</th><th>Capacity</th><th>Brand</th><th>Origin</th></tr>
-  </thead>
-  <tbody>
-    {% for link in activities %}
-      <tr>
-        <td class="mono">{{ link.activity.code }}</td>
-        <td>
-          <span class="name-stack">
-            <strong>{{ link.activity.name_ar }}</strong>
-            {% if link.activity.name_en %}<span>{{ link.activity.name_en }}</span>{% endif %}
-          </span>
-        </td>
-        <td>{{ link.activity.category }}</td>
-        <td>{{ link.registration_type|default:"—" }}</td>
-        <td>{{ link.capacity|default:"—" }}{% if link.original_factory %} <span class="pill">original maker</span>{% endif %}</td>
-        <td>{{ link.brand|default:"—" }}</td>
-        <td>{{ link.origin_country|default:link.origin|default:"—" }}</td>
-      </tr>
-    {% empty %}
-      <tr><td colspan="7" class="empty">No activities registered for this vendor.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-
-{% if orders %}
-  <h2 class="block-title">Purchase orders</h2>
+{% if operations %}
+  <h2 class="block-title">{% trans "العمليات المشارك بها" %}</h2>
   <table>
     <thead>
-      <tr><th>Number</th><th>Status</th><th>Needed by</th><th class="num">Amount</th></tr>
+      <tr>
+        <th>{% trans "رقم العملية" %}</th>
+        <th>{% trans "البيان" %}</th>
+        <th>{% trans "الفئة" %}</th>
+        <th>{% trans "موقف التقدم" %}</th>
+        <th>{% trans "الدراسة الفنية" %}</th>
+        <th>{% trans "أمر التوريد" %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for link in operations %}
+        <tr>
+          <td class="mono"><a href="{% url 'purchasing:operation_detail' link.task_request_id %}">{{ link.task_request.number }}</a></td>
+          <td>{{ link.task_request.statement|default:"—"|truncatechars:70 }}</td>
+          <td>{% if link.vendor_class %}<span class="pill">{{ link.vendor_class.name }}</span>{% else %}—{% endif %}</td>
+          <td>{{ link.submission_status|default:"—" }}</td>
+          <td>{{ link.technical_study_status|default:"—" }}</td>
+          <td>{{ link.po_issuance_status|default:"—" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+{% if orders %}
+  <h2 class="block-title">{% trans "أوامر الشراء" %}</h2>
+  <table>
+    <thead>
+      <tr><th>{% trans "الرقم" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "مطلوب بحلول" %}</th><th class="num">{% trans "المبلغ" %}</th></tr>
     </thead>
     <tbody>
       {% for order in orders %}
         <tr>
-          <td><a href="{{ order.get_absolute_url }}">{{ order.number }}</a></td>
+          <td><a href="{% url 'purchasing:order_detail' order.pk %}">{{ order.number }}</a></td>
           <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
-          <td>{{ order.needed_by|date:"M j, Y"|default:"—" }}</td>
-          <td class="num">${{ order.amount|floatformat:2 }}</td>
+          <td>{{ order.needed_by|date:"j M Y"|default:"—" }}</td>
+          <td class="num"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></td>
         </tr>
       {% endfor %}
     </tbody>

@@ -1,0 +1,17 @@
+﻿Client Code | LINK
+Cost Center | LINK
+Data | LINK
+Location Code | LINK
+Name AutoCorrect Log | TABLE
+Oprations | LINK
+passwords | LINK
+Perchase Orders | LINK
+Project Code | LINK
+Tasks | LINK
+Tasks sub | LINK
+Vendor Opration | LINK
+Vendor VS Tasks | LINK
+Vendors | LINK
+أجازات | LINK
+الأنشطة | LINK
+موقف الموردين من الأنشطة | LINK
