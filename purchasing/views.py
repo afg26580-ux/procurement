@@ -1,6 +1,10 @@
+from datetime import date
+from decimal import Decimal
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Count, Sum
+from django.core.paginator import Paginator
+from django.db.models import Count, Q, Sum
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -141,11 +145,180 @@ def order_transition(request, pk):
 
 @login_required
 def vendor_list(request):
-    vendors = Vendor.objects.annotate(
+    query = request.GET.get("q", "").strip()
+    vendors = Vendor.objects.select_related(
+        "vendor_type", "registration_status", "category", "country"
+    ).annotate(
         order_count=Count("orders"),
         order_total=Sum("orders__amount"),
+    ).order_by("name_en", "name_ar")
+    if query:
+        vendors = vendors.filter(
+            Q(supplier_id__icontains=query)
+            | Q(name_ar__icontains=query)
+            | Q(name_en__icontains=query)
+            | Q(email__icontains=query)
+            | Q(activities__activity__name_ar__icontains=query)
+            | Q(activities__activity__name_en__icontains=query)
+            | Q(activities__activity__code__icontains=query)
+        ).distinct()
+
+    paginator = Paginator(vendors, 50)
+    page = paginator.get_page(request.GET.get("page"))
+    return render(
+        request,
+        "purchasing/vendor_list.html",
+        {
+            "vendors": page,
+            "page_obj": page,
+            "paginator": paginator,
+            "query": query,
+            "total_vendors": Vendor.objects.count(),
+        },
     )
-    return render(request, "purchasing/vendor_list.html", {"vendors": vendors})
+
+
+def _fmt(value):
+    if value in (None, ""):
+        return ""
+    if isinstance(value, Decimal):
+        return f"{value:,.2f}"
+    if isinstance(value, date):
+        return value.strftime("%d %b %Y")
+    return str(value)
+
+
+def _vendor_sections(vendor):
+    """Non-empty vendor fields grouped for the detail page."""
+    def rows(*pairs):
+        return [{"label": label, "value": _fmt(value)} for label, value in pairs if _fmt(value)]
+
+    flags = []
+    if vendor.registered_local:
+        flags.append({"label": "Registered locally", "value": "Yes"})
+    if vendor.registered_foreign:
+        flags.append({"label": "Registered abroad", "value": "Yes"})
+    if vendor.suspended:
+        flags.append({"label": "Suspended", "value": "Yes"})
+    if vendor.struck_off:
+        flags.append({"label": "Struck off", "value": "Yes"})
+
+    sections = [
+        {
+            "title": "Registration",
+            "rows": rows(
+                ("Supplier ID", vendor.supplier_id),
+                ("Arabic name", vendor.name_ar),
+                ("English name", vendor.name_en),
+                ("Booklet type", vendor.vendor_type),
+                ("Registration status", vendor.registration_status),
+                ("Category", vendor.category),
+                ("Country", vendor.country),
+                ("Booklet no.", vendor.booklet_no),
+                ("Committee no.", vendor.committee_no),
+                ("Committee date", vendor.committee_date),
+                ("Committee", vendor.committee),
+                ("SAP no.", vendor.sap_no),
+                ("CD vendor", vendor.cd_vendor),
+                ("Data registrar", vendor.data_registrar),
+                ("A certified", vendor.certified if vendor.certified.lower() not in {"no", ""} else ""),
+                ("Free zone", vendor.free_zone),
+                ("Agency documents", vendor.agency_documents),
+            ),
+        },
+        {
+            "title": "Contact",
+            "rows": rows(
+                ("Email", vendor.email),
+                ("Email 2", vendor.email_2),
+                ("Email 3", vendor.email_3),
+                ("Phone 1", vendor.phone),
+                ("Phone 2", vendor.phone_2),
+                ("Phone 3", vendor.phone_3),
+                ("Mobile 1", vendor.mobile),
+                ("Mobile 2", vendor.mobile_2),
+                ("Mobile 3", vendor.mobile_3),
+                ("Fax 1", vendor.fax_1),
+                ("Fax 2", vendor.fax_2),
+                ("Website", vendor.website),
+                ("Address", vendor.address),
+                ("Contact person", vendor.contact_person),
+                ("Owner name", vendor.owner_name),
+            ),
+        },
+        {
+            "title": "Documents & expiry",
+            "rows": rows(
+                ("Trade register no.", vendor.trade_register_no),
+                ("Trade register expiry", vendor.trade_register_expiry),
+                ("Tax card no.", vendor.tax_card_no),
+                ("Tax card expiry", vendor.tax_card_expiry),
+                ("VAT no.", vendor.vat_no),
+                ("VAT expiry", vendor.vat_expiry),
+            ),
+        },
+        {
+            "title": "Capital",
+            "rows": rows(
+                ("Capital", vendor.capital_amount),
+                ("Currency", vendor.capital_currency),
+            ),
+        },
+        {
+            "title": "Agent",
+            "rows": rows(
+                ("Agent", vendor.agent_name),
+                ("Phone 1", vendor.agent_phone_1),
+                ("Phone 2", vendor.agent_phone_2),
+                ("Phone 3", vendor.agent_phone_3),
+                ("Mobile 1", vendor.agent_mobile_1),
+                ("Mobile 2", vendor.agent_mobile_2),
+                ("Mobile 3", vendor.agent_mobile_3),
+                ("Fax 1", vendor.agent_fax_1),
+                ("Fax 2", vendor.agent_fax_2),
+                ("Fax 3", vendor.agent_fax_3),
+                ("Email 1", vendor.agent_email_1),
+                ("Email 2", vendor.agent_email_2),
+                ("Email 3", vendor.agent_email_3),
+                ("Address", vendor.agent_address),
+            ),
+        },
+        {
+            "title": "Notes",
+            "rows": rows(
+                ("Notes", vendor.notes),
+                ("Special notes", vendor.notes_special),
+                ("Notes 2", vendor.notes_2),
+            ),
+        },
+    ]
+    if flags:
+        sections.insert(1, {"title": "Flags", "rows": flags})
+    return [section for section in sections if section["rows"]]
+
+
+@login_required
+def vendor_detail(request, pk):
+    vendor = get_object_or_404(
+        Vendor.objects.select_related(
+            "vendor_type", "registration_status", "category", "country"
+        ),
+        pk=pk,
+    )
+    orders = vendor.orders.all()
+    return render(
+        request,
+        "purchasing/vendor_detail.html",
+        {
+            "vendor": vendor,
+            "sections": _vendor_sections(vendor),
+            "activities": vendor.activities.select_related("activity__category").order_by(
+                "activity__code"
+            ),
+            "orders": orders,
+            "order_total": orders.aggregate(total=Sum("amount"))["total"] or 0,
+        },
+    )
 
 
 @login_required

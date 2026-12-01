@@ -7,7 +7,7 @@
   <div>
     <p class="eyebrow">Vendor directory</p>
     <h1>Vendors</h1>
-    <p class="hero-copy">Suppliers used across purchase orders, with their order volume and total spend.</p>
+    <p class="hero-copy">Registered suppliers, their category and country, with purchase order volume and total spend.</p>
   </div>
   <div class="hero-actions">
     <a class="button" href="{% url 'purchasing:vendor_create' %}">New vendor</a>
@@ -15,22 +15,66 @@
   </div>
 </section>
 
+<form class="searchbar" method="get">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search supplier ID, name, email or activity">
+  <button class="button" type="submit">Search</button>
+  {% if query %}<a class="link" href="{% url 'purchasing:vendor_list' %}">clear</a>{% endif %}
+</form>
+
+<p class="summary">{{ total_vendors }} vendors{% if query %} matching “{{ query }}”{% endif %} &middot; page {{ page_obj.number }} of {{ paginator.num_pages }}</p>
+
 <table>
   <thead>
-    <tr><th>Name</th><th>Email</th><th>Phone</th><th class="num">Orders</th><th class="num">Total spend</th></tr>
+    <tr>
+      <th>Supplier ID</th>
+      <th>Vendor</th>
+      <th>Type</th>
+      <th>Registration</th>
+      <th>Category</th>
+      <th>Country</th>
+      <th>Contact</th>
+      <th class="num">Orders</th>
+      <th class="num">Total spend</th>
+    </tr>
   </thead>
   <tbody>
     {% for vendor in vendors %}
       <tr>
-        <td>{{ vendor.name }}</td>
-        <td>{{ vendor.email|default:"—" }}</td>
-        <td>{{ vendor.phone|default:"—" }}</td>
+        <td class="mono"><a href="{% url 'purchasing:vendor_detail' vendor.pk %}">{{ vendor.supplier_id }}</a></td>
+        <td>
+          <a class="name-stack" href="{% url 'purchasing:vendor_detail' vendor.pk %}">
+            <strong>{{ vendor.name }}</strong>
+            {% if vendor.name_en and vendor.name_ar %}<span>{{ vendor.name_en }}</span>{% endif %}
+          </a>
+        </td>
+        <td>{{ vendor.vendor_type|default:"—" }}</td>
+        <td>{{ vendor.registration_status|default:"—" }}</td>
+        <td>{{ vendor.category|default:"—" }}</td>
+        <td>{{ vendor.country|default:"—" }}</td>
+        <td>
+          <span class="name-stack">
+            <span>{{ vendor.email|default:"—" }}</span>
+            {% if vendor.phone %}<span>{{ vendor.phone }}</span>{% endif %}
+          </span>
+        </td>
         <td class="num">{{ vendor.order_count }}</td>
         <td class="num">${{ vendor.order_total|default:0|floatformat:2 }}</td>
       </tr>
     {% empty %}
-      <tr><td colspan="5" class="empty">No vendors yet.</td></tr>
+      <tr><td colspan="9" class="empty">No vendors found.</td></tr>
     {% endfor %}
   </tbody>
 </table>
+
+{% if paginator.num_pages > 1 %}
+<nav class="pager">
+  {% if page_obj.has_previous %}
+    <a class="button secondary" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+  {% endif %}
+  <span class="pager-info">{{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ paginator.count }}</span>
+  {% if page_obj.has_next %}
+    <a class="button secondary" href="?{% if query %}q={{ query|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+  {% endif %}
+</nav>
+{% endif %}
 {% endblock %}

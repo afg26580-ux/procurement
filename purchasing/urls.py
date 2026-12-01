@@ -12,6 +12,7 @@ urlpatterns = [
     path("local-purchasing/<int:pk>/transition/", views.order_transition, name="order_transition"),
     path("vendor-list/", views.vendor_list, name="vendor_list"),
     path("vendor-list/new/", views.vendor_create, name="vendor_create"),
+    path("vendor-list/<int:pk>/", views.vendor_detail, name="vendor_detail"),
     path("rfq/", views.module_page, {"slug": "rfq"}, name="rfq"),
     path(
         "foreign-purchasing/",

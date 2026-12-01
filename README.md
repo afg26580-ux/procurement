@@ -37,6 +37,41 @@ holds the purchase-order demo (list, create, detail, and status transitions).
 Placeholder modules use the shared theme and are ready for their real fields
 and workflows.
 
+## Vendor register
+
+The real supplier register lives in `2026.accdb`. Its dropdown values are
+normalised into their own tables, and the vendor master only stores foreign
+keys:
+
+| Table | Source | Rows |
+| --- | --- | --- |
+| `VendorType` | `نوع الكراسة` (local/foreign) | 2 |
+| `RegistrationStatus` | `موقف التسجيل جديد` | 4 |
+| `VendorCategory` | `Categry` (Class A–D) | 4 |
+| `Country` | `البلد` | 40+ |
+| `ActivityCategory` | `Tasks` main activities | 107 |
+| `Activity` | `Tasks sub` sub-activities/services | 846 |
+| `Vendor` | `Vendors` master | 8,820 |
+| `VendorActivity` | `Vendor VS Tasks` (capacity, brand, origin) | 22,535 |
+
+Load or refresh everything from the Access file:
+
+```bash
+export PYTHONPATH=.pylibs
+python3 -m pip install --target .pylibs access-parser   # one-off
+python3 manage.py import_vendors --file 2026.accdb
+```
+
+The command upserts on supplier ID and activity code, so it is safe to re-run.
+The vendor list at `/vendor-list/` is paginated (50 per page) and searches
+supplier ID, both names, email and activity name/code. Each row opens
+`/vendor-list/<id>/`, which shows the full register: registration and committee
+details, booklet/SAP/CD data, all phone, mobile, fax and email slots, address and
+contact person, trade register / tax card / VAT numbers with expiry dates,
+capital and currency, the complete agent block, free zone and agency documents,
+notes, every registered activity with capacity, brand and origin, and the
+vendor's purchase orders.
+
 ## Design system
 
 Matched from PMS Drive (login and dashboard):

@@ -1,0 +1,101 @@
+{% extends "purchasing/base.html" %}
+
+{% block title %}{{ vendor.name }}{% endblock %}
+
+{% block content %}
+<p class="breadcrumb"><a href="{% url 'purchasing:vendor_list' %}">&larr; All vendors</a></p>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Supplier {{ vendor.supplier_id }}</p>
+    <h1>{{ vendor.name }}</h1>
+    <p class="hero-copy">
+      {% if vendor.name_ar and vendor.name_en %}{{ vendor.name_en }}<br>{% endif %}
+      {% if vendor.vendor_type %}{{ vendor.vendor_type }}{% endif %}
+      {% if vendor.country %} &middot; {{ vendor.country }}{% endif %}
+    </p>
+  </div>
+  <div class="head-pills">
+    {% if vendor.registration_status %}<span class="pill">{{ vendor.registration_status }}</span>{% endif %}
+    {% if vendor.suspended %}<span class="pill cancelled">Suspended</span>{% endif %}
+    {% if vendor.struck_off %}<span class="pill cancelled">Struck off</span>{% endif %}
+  </div>
+</div>
+
+<section class="cards">
+  <div class="card">
+    <span class="card-label">Purchase orders</span>
+    <span class="card-value">{{ orders|length }}</span>
+    <span class="card-sub">linked orders</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Total spend</span>
+    <span class="card-value">${{ order_total|floatformat:2 }}</span>
+    <span class="card-sub">all orders</span>
+  </div>
+  <div class="card">
+    <span class="card-label">Activities</span>
+    <span class="card-value">{{ activities|length }}</span>
+    <span class="card-sub">registered services</span>
+  </div>
+</section>
+
+<section class="section-grid">
+  {% for section in sections %}
+    <article class="info-card">
+      <h2>{{ section.title }}</h2>
+      <dl class="info-list">
+        {% for row in section.rows %}
+          <dt>{{ row.label }}</dt><dd>{{ row.value|linebreaksbr }}</dd>
+        {% endfor %}
+      </dl>
+    </article>
+  {% endfor %}
+</section>
+
+<h2 class="block-title">Registered activities</h2>
+<table>
+  <thead>
+    <tr><th>Code</th><th>Activity</th><th>Category</th><th>Registration</th><th>Capacity</th><th>Brand</th><th>Origin</th></tr>
+  </thead>
+  <tbody>
+    {% for link in activities %}
+      <tr>
+        <td class="mono">{{ link.activity.code }}</td>
+        <td>
+          <span class="name-stack">
+            <strong>{{ link.activity.name_ar }}</strong>
+            {% if link.activity.name_en %}<span>{{ link.activity.name_en }}</span>{% endif %}
+          </span>
+        </td>
+        <td>{{ link.activity.category }}</td>
+        <td>{{ link.registration_type|default:"—" }}</td>
+        <td>{{ link.capacity|default:"—" }}{% if link.original_factory %} <span class="pill">original maker</span>{% endif %}</td>
+        <td>{{ link.brand|default:"—" }}</td>
+        <td>{{ link.origin_country|default:link.origin|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="empty">No activities registered for this vendor.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if orders %}
+  <h2 class="block-title">Purchase orders</h2>
+  <table>
+    <thead>
+      <tr><th>Number</th><th>Status</th><th>Needed by</th><th class="num">Amount</th></tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+        <tr>
+          <td><a href="{{ order.get_absolute_url }}">{{ order.number }}</a></td>
+          <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td>{{ order.needed_by|date:"M j, Y"|default:"—" }}</td>
+          <td class="num">${{ order.amount|floatformat:2 }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

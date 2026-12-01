@@ -15,13 +15,14 @@ class Command(BaseCommand):
             return
 
         vendors = {}
-        for name, email, phone in [
-            ("Northwind Supplies", "sales@northwind.example", "+1 555 0101"),
-            ("Acme Industrial", "orders@acme.example", "+1 555 0142"),
-            ("Bluepeak Logistics", "hello@bluepeak.example", "+1 555 0198"),
+        for supplier_id, name, email, phone in [
+            ("DEMO-0001", "Northwind Supplies", "sales@northwind.example", "+1 555 0101"),
+            ("DEMO-0002", "Acme Industrial", "orders@acme.example", "+1 555 0142"),
+            ("DEMO-0003", "Bluepeak Logistics", "hello@bluepeak.example", "+1 555 0198"),
         ]:
             vendor, _ = Vendor.objects.get_or_create(
-                name=name, defaults={"email": email, "phone": phone}
+                supplier_id=supplier_id,
+                defaults={"name_en": name, "name_ar": name, "email": email, "phone": phone},
             )
             vendors[name] = vendor
 
