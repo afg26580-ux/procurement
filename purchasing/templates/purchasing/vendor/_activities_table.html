@@ -63,9 +63,9 @@
             <td>{{ link.registration_type|default:"—" }}</td>
             <td>{{ link.brand|default:"—" }}</td>
             <td class="row-actions">
-              <a class="button secondary small" href="{% url 'purchasing:vendor_activity_edit' vendor.pk link.activity_id %}">{% trans "تعديل" %}</a>
+              <a class="button secondary small" href="{% url 'purchasing:vendor_activity_edit' vendor.pk link.pk %}">{% trans "تعديل" %}</a>
               <form method="post" class="inline-form"
-                    action="{% url 'purchasing:vendor_activity_remove' vendor.pk link.activity_id %}"
+                    action="{% url 'purchasing:vendor_activity_remove' vendor.pk link.pk %}"
                     onsubmit="return confirm('{% trans "حذف هذا النشاط من المورد؟" %}');">
                 {% csrf_token %}
                 <button type="submit" class="button danger small">{% trans "حذف" %}</button>

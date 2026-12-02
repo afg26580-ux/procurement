@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102C50">
   <title>{% block title %}{% trans "المشتريات" %}{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'purchasing/style.css' %}">
+  <link rel="stylesheet" href="{% static 'purchasing/style.css' %}?v=20261202d">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <div class="app-shell">
@@ -75,23 +75,6 @@
           </span>
         </a>
 
-        {% with u=request.resolver_match.url_name %}
-        <nav class="main-nav">
-          <a class="nav-link{% if u == 'dashboard' %} active{% endif %}"
-             href="{% url 'purchasing:dashboard' %}">{% trans "لوحة التحكم" %}</a>
-          <a class="nav-link{% if u == 'operation_screen' or u == 'operation_detail' or u == 'operation_edit' or u == 'operation_evaluation' or u == 'operation_print' or u == 'rfq' or u == 'rfq_create' or u == 'rfq_edit' or u == 'rfq_detail' %} active{% endif %}"
-             href="{% url 'purchasing:operation_screen' %}">{% trans "المشتريات" %}</a>
-          <a class="nav-link{% if u == 'order_list' or u == 'order_create' or u == 'order_detail' or u == 'order_edit' %} active{% endif %}"
-             href="{% url 'purchasing:order_list' %}">{% trans "أوامر التوريد" %}</a>
-          <a class="nav-link{% if u == 'vendor_list' or u == 'vendor_create' or u == 'vendor_detail' or u == 'vendor_edit' or u == 'vendor_contacts' or u == 'vendor_contact_edit' or u == 'vendor_agents' or u == 'vendor_agent_edit' or u == 'vendor_activity_edit' %} active{% endif %}"
-             href="{% url 'purchasing:vendor_list' %}">{% trans "سجل الموردين" %}</a>
-          <a class="nav-link{% if u == 'reports' %} active{% endif %}"
-             href="{% url 'purchasing:reports' %}">{% trans "التقارير" %}</a>
-          <a class="nav-link{% if u == 'statistics' %} active{% endif %}"
-             href="{% url 'purchasing:statistics' %}">{% trans "الإحصائيات" %}</a>
-        </nav>
-        {% endwith %}
-
         {% if user.is_authenticated %}
           <div class="userbox">
             <a class="icon-btn" href="https://drive.pms.eg" target="_blank" rel="noopener noreferrer"
@@ -118,10 +101,11 @@
             <button type="button" class="icon-btn" title="{% trans 'الإشعارات' %}" aria-label="{% trans 'الإشعارات' %}">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
             </button>
-            <span class="user-chip">{{ user.username }}</span>
             <form method="post" action="{% url 'logout' %}">
               {% csrf_token %}
-              <button type="submit" class="btn-outline">{% trans "تسجيل الخروج" %}</button>
+              <button type="submit" class="icon-btn" title="{% trans 'تسجيل الخروج' %} — {{ user.username }}" aria-label="{% trans 'تسجيل الخروج' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l-5-5 5-5"/><path d="M15 12H5"/></svg>
+              </button>
             </form>
           </div>
         {% endif %}

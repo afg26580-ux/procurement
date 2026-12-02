@@ -2,8 +2,51 @@
 {% load i18n %}
 
 {% block title %}{% trans "المشتريات" %}{% endblock %}
+{% block body_class %}op-screen{% endblock %}
 
 {% block content %}
+{% if operation %}
+<section class="supplier-header op-header">
+  <div class="sh-top">
+    <div class="sh-id">
+      <p class="sh-eyebrow">{% trans "إدارة المشتريات" %}</p>
+      <h1 class="sh-name">{{ operation.number }}</h1>
+      <p class="sh-name-en">{{ operation.statement|default:"—" }}</p>
+      <div class="sh-meta">
+        <span class="pill info">{{ year }}</span>
+        <span class="pill">{{ operation.get_stage_display }}</span>
+        {% if operation.currency %}<span class="pill">{{ operation.currency }}</span>{% endif %}
+        {% if operation.region %}<span class="pill">{{ operation.region }}</span>{% endif %}
+        {% if operation.project %}<span class="pill">{{ operation.project }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="sh-cards">
+    <div class="stat-card">
+      <span class="sc-label">{% trans "عدد المناقصات" %}</span>
+      <span class="sc-value">{{ total_operations }}</span>
+      <span class="sc-sub">{% trans "إجمالي العمليات المسجلة" %}</span>
+    </div>
+    <div class="stat-card">
+      <span class="sc-label">{% trans "مناقصات هذه السنة" %}</span>
+      <span class="sc-value">{{ year_operations }}</span>
+      <span class="sc-sub">{{ year }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="sc-label">{% trans "موردو العملية" %}</span>
+      <span class="sc-value">{{ vendors_count }}</span>
+      <span class="sc-sub">Class A: {{ class_a }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="sc-label">{% trans "أوامر التوريد" %}</span>
+      <span class="sc-value">{{ purchase_orders|length }}</span>
+      <span class="sc-sub">{{ operation.get_stage_display }}</span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="acc-shell">
   <div class="acc-form">
     <div class="op-pickerbar">

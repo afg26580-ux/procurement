@@ -1103,6 +1103,52 @@ td a:hover { text-decoration: underline; }
 .op-col-x { text-align: center; width: 2.2rem; }
 .op-x { background: none; border: 0; color: var(--pms-navy); cursor: pointer; font-weight: 800; }
 
+/* ---------- عرض الشاشة الكامل لكل الوحدات + تكبير بسيط ---------- */
+
+main,
+.access-page main {
+  max-width: none;
+  width: 100%;
+}
+
+body.op-screen main { padding: 1rem 1.15rem 2rem; }
+body.op-screen .acc-shell {
+  margin: 0 auto;
+  padding: 0.8rem;
+  width: 100%;
+}
+body.op-screen .acc-form { padding: 0.75rem 0.85rem 1rem; }
+
+.acc-form {
+  min-width: 0;
+  width: 100%;
+}
+
+.rfq-sheet,
+.form,
+.record-editor-card {
+  max-width: none;
+  width: 100%;
+}
+.record-editor-card { margin-inline: 0; }
+
+.acc-head-title { font-size: 1rem; }
+.acc-label { font-size: 0.7rem; padding: 4px 6px; }
+.acc-value { font-size: 0.82rem; min-height: 28px; padding: 4px 7px; }
+.acc-btn { font-size: 0.84rem; padding: 0.34rem 0.95rem; }
+.acc-grid-table { font-size: 0.84rem; }
+.acc-grid-table th { font-size: 0.76rem; padding: 4px 8px; }
+.acc-grid-table td { padding: 4px 8px; }
+.vendor-list-shell th { font-size: 0.74rem; }
+.vendor-list-shell td { font-size: 0.84rem; }
+
+.op-picker { font-size: 0.82rem; max-width: 34rem; }
+.op-cell { grid-template-columns: auto minmax(7rem, 1fr); }
+.op-class-label { font-size: 0.82rem; padding: 3px 10px; }
+.op-class-count { font-size: 0.9rem; padding: 3px 10px; }
+.op-addform select { font-size: 0.74rem; }
+.op-tag { font-size: 0.68rem; }
+
 .op-bottombar {
   align-items: center;
   border-top: 2px solid var(--pms-navy);
@@ -1263,7 +1309,7 @@ body.access-page {
 }
 
 .access-page main {
-  max-width: 1560px;
+  max-width: none;
   padding-top: 1rem;
 }
 
@@ -2025,33 +2071,44 @@ body.access-page {
 
 .vendor-table {
   width: 100%;
+  min-width: 900px;
   border-collapse: collapse;
-  font-size: 0.82rem;
-  white-space: nowrap;
+  table-layout: auto;
+  font-size: 0.86rem;
+  white-space: normal;
 }
 
 .vendor-table thead th {
   background: var(--pms-navy);
   color: #fff;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.72rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
   position: sticky;
   top: 0;
   z-index: 1;
 }
 
 .vendor-table tbody td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   border-bottom: 1px solid #edf2f7;
   color: var(--pms-ink);
   vertical-align: middle;
+  line-height: 1.45;
+}
+
+.vendor-table tbody tr:nth-child(even) td {
+  background: #f8fafd;
 }
 
 .vendor-table tbody tr:hover {
-  background: #f7fafc;
+  background: #eef4fa;
+}
+
+.vendor-table tbody tr:hover td {
+  background: transparent;
 }
 
 .vendor-table tbody tr:last-child td {
@@ -2070,7 +2127,7 @@ body.access-page {
 
 .vendor-table .mono {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -2090,12 +2147,30 @@ body.access-page {
 .vendor-table .name {
   font-weight: 600;
   color: var(--pms-deep);
+  min-width: 15rem;
+  max-width: 30rem;
+  overflow-wrap: anywhere;
 }
 
 .vendor-table .cell-sub {
   display: block;
   color: var(--pms-muted);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  margin-top: 0.1rem;
+  overflow-wrap: anywhere;
+}
+
+.vendor-table .col-supplier_id { min-width: 7rem; }
+.vendor-table .col-name { min-width: 17rem; }
+.vendor-table .col-registration_status { min-width: 8rem; }
+.vendor-table .col-country { min-width: 7rem; }
+.vendor-table .col-contact { min-width: 12rem; }
+.vendor-table .col-activities,
+.vendor-table .col-order_count,
+.vendor-table .col-order_total {
+  min-width: 7rem;
+  text-align: center;
 }
 
 .vendor-table .empty {
@@ -2105,12 +2180,13 @@ body.access-page {
 }
 
 @media (max-width: 768px) {
-  .vendor-table {
-    font-size: 0.75rem;
+  .vendor-table-wrap {
+    border-radius: 10px;
+    scrollbar-color: var(--pms-medium) #e8edf4;
   }
   .vendor-table thead th,
   .vendor-table tbody td {
-    padding: 0.4rem 0.5rem;
+    padding: 0.55rem 0.65rem;
   }
 }
 
@@ -2769,7 +2845,7 @@ a.page-btn {
 .record-editor-heading .eyebrow { margin-bottom: 0.2rem; color: var(--pms-sea); }
 .record-editor-heading .hero-copy { margin-top: 0.25rem; }
 .record-editor-card {
-  max-width: 1080px;
+  max-width: none;
   margin-inline: auto;
   padding: 1.4rem 1.5rem;
 }
@@ -3018,4 +3094,163 @@ form.vform[action*="activities/add"] .vform-field textarea:focus {
   form.vform[action*="activities/add"] fieldset > div[style*="minmax(200px,1fr)"] > .vform-field:last-child {
     grid-column: auto;
   }
+}
+
+.vendor-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 0.9rem;
+}
+.vendor-card {
+  border-color: var(--pms-border);
+  border-radius: 15px;
+  box-shadow: 0 6px 18px #102c500c;
+}
+.vendor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px #102c5018;
+}
+.vendor-card .vc-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "badge status" "name name";
+  align-items: start;
+  gap: 0.55rem 0.7rem;
+  min-height: 104px;
+  padding: 0.85rem 1rem;
+  border-bottom: 3px solid var(--pms-gold);
+}
+.vendor-card .vc-id-badge {
+  grid-area: badge;
+  margin: 0;
+  font-size: 0.68rem;
+}
+.vendor-card .vc-status {
+  position: static;
+  grid-area: status;
+  justify-self: end;
+  font-size: 0.68rem;
+}
+.vendor-card .vc-name {
+  grid-area: name;
+  text-align: start;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.vendor-card .vc-body {
+  gap: 0;
+  padding: 0.65rem 1rem 0.75rem;
+}
+.vendor-card .vc-field {
+  gap: 0.8rem;
+  padding: 0.42rem 0;
+  border-bottom-color: var(--pms-border);
+}
+.vendor-card .vc-label {
+  min-width: 5.5rem;
+  font-size: 0.7rem;
+}
+.vendor-card .vc-value {
+  text-align: start;
+  font-size: 0.82rem;
+}
+.vendor-card .vc-stats {
+  background: #f7f9fd;
+}
+.vendor-card .vc-stat {
+  padding: 0.55rem 0.3rem;
+}
+.vendor-card .vc-stat-value {
+  font-size: 1rem;
+}
+.vendor-card .vc-stat-label {
+  font-size: 0.66rem;
+}
+.vendor-card .vc-footer {
+  padding: 0.65rem 1rem;
+  background: #f7f9fd;
+}
+.vendor-card .vc-btn {
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  border-radius: 9px;
+  background: var(--pms-primary-navy);
+}
+.vendor-card .vc-btn:hover { background: var(--pms-primary-navy-2); }
+
+@media (max-width: 640px) {
+  .vendor-card-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- هيدر رفيع بأيقونات فقط ---------- */
+
+.topbar {
+  gap: 0.9rem;
+  padding: 0.42rem 1.25rem;
+  box-shadow: 0 1px 0 #e5ebf1;
+}
+.topbar .brand { gap: 0.55rem; }
+.topbar .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  padding: 3px;
+}
+.topbar .brand-text strong { font-size: 0.95rem; }
+.topbar .brand-text span { font-size: 0.65rem; }
+.topbar .brand-text em { display: none; }
+.topbar .userbox { gap: 0.35rem; }
+.topbar .icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.topbar .icon-btn svg { width: 16px; height: 16px; }
+.topbar .lang-btn { font-size: 0.6rem; gap: 0.1rem; }
+.topbar .lang-btn svg { width: 13px; height: 13px; }
+
+@media (max-width: 900px) {
+  .topbar { padding: 0.4rem 0.9rem; }
+}
+
+/* ---------- هيدر داخلي لشاشة المشتريات ---------- */
+
+.op-header {
+  margin-bottom: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 14px;
+}
+.op-header .sh-name { font-size: 1.25rem; }
+.op-header .sh-name-en { font-size: 0.85rem; margin-top: 0.15rem; }
+.op-header .sh-eyebrow { margin-bottom: 0.2rem; }
+.op-header .sh-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+}
+.op-header .sh-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.op-header .stat-card {
+  padding: 0.5rem 0.7rem;
+  border-color: transparent;
+  background: #eef2fb;
+  box-shadow: 0 10px 26px #031b3308;
+}
+.op-header .stat-card:nth-child(2) { background: #e8f3ec; }
+.op-header .stat-card:nth-child(3) { background: #fdf5e3; }
+.op-header .stat-card:nth-child(4) { background: #f4effb; }
+.op-header .stat-card .sc-label { font-size: 0.66rem; color: var(--pms-muted); }
+.op-header .stat-card .sc-value { font-size: 1.2rem; color: var(--pms-deep); }
+.op-header .stat-card .sc-sub { font-size: 0.7rem; color: var(--pms-muted); }
+
+@media (max-width: 1100px) {
+  .op-header .sh-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .op-header .sh-cards { grid-template-columns: 1fr; }
 }

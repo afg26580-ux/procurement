@@ -1,10 +1,15 @@
+import json
+import json
 from datetime import date, timedelta
 from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
+from .management.commands.import_vendors import Command as ImportVendorsCommand
 from .models import (
     Activity,
     ActivityCategory,
@@ -28,6 +33,30 @@ from .models import (
 )
 
 User = get_user_model()
+
+
+class ImportVendorsJsonTests(SimpleTestCase):
+    def test_reads_only_required_exports(self):
+        exports = (
+            ("Vendors", "14_Vendors.json"),
+            ("Tasks", "10_Tasks.json"),
+            ("Tasks sub", "11_Tasks sub.json"),
+            ("Vendor VS Tasks", "13_Vendor VS Tasks.json"),
+        )
+        with TemporaryDirectory() as directory:
+            for table, filename in exports:
+                Path(directory, filename).write_text(
+                    json.dumps({"table": table, "rows": []}),
+                    encoding="utf-8",
+                )
+            Path(directory, "07_passwords.json").write_text(
+                "not a JSON export",
+                encoding="utf-8",
+            )
+
+            tables = ImportVendorsCommand._json_tables(directory)
+
+        self.assertEqual(set(tables), {table for table, _filename in exports})
 
 
 class ProcurementAppTests(TestCase):
@@ -139,6 +168,19 @@ class ProcurementAppTests(TestCase):
         )
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, "SUP-1001")
+        self.assertEqual(
+            [column["key"] for column in resp.context["columns"]],
+            [
+                "supplier_id",
+                "name",
+                "registration_status",
+                "country",
+                "contact",
+                "activities",
+                "order_count",
+                "order_total",
+            ],
+        )
 
         # Card view toggle
         resp_card = self.client.get(

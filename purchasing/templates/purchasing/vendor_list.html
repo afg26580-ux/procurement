@@ -154,11 +154,11 @@
   </details>
 
   <div class="vendor-table-wrap">
-    <table class="vendor-table">
+    <table class="vendor-table" aria-label="{% trans 'قائمة الموردين' %}">
       <thead>
         <tr>
           {% for col in columns %}
-            <th>{{ col.label }}</th>
+            <th class="col-{{ col.key }}" scope="col">{{ col.label }}</th>
           {% endfor %}
         </tr>
       </thead>
@@ -166,7 +166,7 @@
         {% for row in rows %}
           <tr>
             {% for cell in row.cells %}
-              <td class="{{ cell.cls|default:'' }}{% if cell.pill %} num{% endif %}">
+              <td class="col-{{ cell.key }} {{ cell.cls|default:'' }}{% if cell.pill %} num{% endif %}">
                 {% if cell.href %}
                   <a href="{{ cell.href }}">{{ cell.text|default:"" }}</a>
                 {% elif cell.pill %}
@@ -218,7 +218,7 @@
             <span class="vc-value mono" dir="ltr">{{ card.vendor.phone|default:"—" }}</span>
           </div>
           <div class="vc-field">
-            <span class="vc-label">{% trans "E_MAIL" %}</span>
+            <span class="vc-label">{% trans "البريد الإلكتروني" %}</span>
             <span class="vc-value mono" dir="ltr">{{ card.vendor.email|default:"—" }}</span>
           </div>
         </div>

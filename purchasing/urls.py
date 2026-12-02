@@ -37,12 +37,12 @@ urlpatterns = [
         name="vendor_activity_add",
     ),
     path(
-        "vendor-list/<int:pk>/activities/<int:activity_pk>/remove/",
+        "vendor-list/<int:pk>/activities/<int:link_pk>/remove/",
         views.vendor_activity_remove,
         name="vendor_activity_remove",
     ),
     path(
-        "vendor-list/<int:pk>/activities/<int:activity_pk>/edit/",
+        "vendor-list/<int:pk>/activities/<int:link_pk>/edit/",
         views.vendor_activity_edit,
         name="vendor_activity_edit",
     ),

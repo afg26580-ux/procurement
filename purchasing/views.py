@@ -202,9 +202,7 @@ DEFAULT_VENDOR_COLUMNS = (
     "name",
     "registration_status",
     "country",
-    "mobile",
-    "email",
-    "address",
+    "contact",
     "activities",
     "order_count",
     "order_total",
@@ -328,7 +326,7 @@ def vendor_list(request):
         VendorActivity.objects.filter(vendor=OuterRef("pk"))
         .order_by()
         .values("vendor")
-        .annotate(count=Count("id"))
+        .annotate(count=Count("activity_id", distinct=True))
         .values("count")
     )
 
@@ -388,6 +386,7 @@ def vendor_list(request):
         cells = []
         for column in column_defs:
             cell = _vendor_cell(vendor, column["key"], detail_url)
+            cell["key"] = column["key"]
             cell["label"] = column["label"]
             cells.append(cell)
         rows.append({"vendor": vendor, "detail": detail_url, "cells": cells})
@@ -912,6 +911,13 @@ def operation_screen(request, pk=None):
         if operation
         else PurchaseOrder.objects.none()
     )
+    total_operations = _operation_queryset().count()
+    current_year = (
+        operation.received_date.year
+        if operation and operation.received_date
+        else date.today().year
+    )
+    year_operations = _operation_queryset().filter(received_date__year=current_year).count()
 
     return render(
         request,
@@ -925,6 +931,8 @@ def operation_screen(request, pk=None):
             "class_a": class_a,
             "stages": TaskRequest.Stage.choices,
             "purchase_orders": op_orders,
+            "total_operations": total_operations,
+            "year_operations": year_operations,
             "year": operation.received_date.year if operation else date.today().year,
         },
     )
@@ -1111,21 +1119,21 @@ def vendor_activity_add(request, pk):
 
 @login_required
 @require_POST
-def vendor_activity_remove(request, pk, activity_pk):
+def vendor_activity_remove(request, pk, link_pk):
     vendor = get_object_or_404(Vendor, pk=pk)
-    VendorActivity.objects.filter(vendor=vendor, activity_id=activity_pk).delete()
+    VendorActivity.objects.filter(vendor=vendor, pk=link_pk).delete()
     messages.success(request, _("تم حذف النشاط من المورد {}.").format(vendor.name))
     return redirect("purchasing:vendor_edit", pk=vendor.pk)
 
 
 @login_required
-def vendor_activity_edit(request, pk, activity_pk):
+def vendor_activity_edit(request, pk, link_pk):
     """Edit one registered activity of a vendor (row action in ActivitiesTable)."""
     vendor = get_object_or_404(Vendor, pk=pk)
     activity = get_object_or_404(
         VendorActivity.objects.select_related("activity"),
         vendor=vendor,
-        activity_id=activity_pk,
+        pk=link_pk,
     )
     if request.method == "POST":
         form = VendorActivityForm(request.POST, instance=activity)
@@ -1138,9 +1146,7 @@ def vendor_activity_edit(request, pk, activity_pk):
                 .exists()
             )
             if duplicate:
-                form.add_error(
-                    "activity", _("هذا النشاط مسجل بالفعل لهذا المورد.")
-                )
+                form.add_error("activity", _("هذا النشاط مسجل بالفعل لهذا المورد."))
             else:
                 form.save()
                 messages.success(

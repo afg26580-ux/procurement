@@ -44,18 +44,23 @@ keys:
 | `Country` | `البلد` | 40+ |
 | `ActivityCategory` | `Tasks` main activities | 107 |
 | `Activity` | `Tasks sub` sub-activities/services | 846 |
-| `Vendor` | `Vendors` master | 8,820 |
-| `VendorActivity` | `Vendor VS Tasks` (capacity, brand, origin) | 22,535 |
+| `Vendor` | `Vendors` master | 8,983 |
+| `VendorActivity` | `Vendor VS Tasks` (capacity, brand, origin) | 23,775 source rows (23,357 vendor/activity pairs) |
 
-Load or refresh everything from the Access file:
+Load or refresh the register from the Access exports:
 
 ```bash
-export PYTHONPATH=.pylibs
-python3 -m pip install --target .pylibs access-parser   # one-off
-python3 manage.py import_vendors --file 2026.accdb
+python3 manage.py import_vendors --json-dir resources_content/access/data
 ```
 
-The command upserts on supplier ID and activity code, so it is safe to re-run.
+The supplied `2026.accdb` exposes system tables only to `access-parser`; the
+exported Access tables are the available source for this data. The importer
+loads only the four vendor/activity exports it needs, not unrelated JSON files.
+The current schema permits one row per vendor/activity pair, and the importer
+keeps the richest source row for each pair. The export has 104 pairs with
+differing registration details; preserving each separately requires a schema
+migration. No import has been run against the project database while the app
+holds its SQLite lock.
 The vendor list at `/vendor-list/` is paginated (52 per page) and searches
 supplier ID, both names, email and activity name/code. Each row opens
 `/vendor-list/<id>/`, which shows the full register: registration and committee

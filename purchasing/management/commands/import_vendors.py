@@ -1,4 +1,4 @@
-"""Import the vendor register from the Microsoft Access database (2026.accdb).
+"""Import the vendor register and activity rows from the Access exports.
 
 Lookup values (booklet type, registration status, category, country) are stored
 in their own tables; the vendor master only keeps foreign keys.  Vendors are
@@ -6,9 +6,10 @@ linked to the real activity tree (Tasks / Tasks sub) through VendorActivity,
 which also carries the capacity, brand and origin of that registration.
 
 Usage:
-    PYTHONPATH=.pylibs python3 manage.py import_vendors [--file 2026.accdb]
+    python3 manage.py import_vendors --json-dir resources_content/access/data
 """
 
+import json
 import re
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
@@ -37,6 +38,12 @@ from purchasing.models import (
 )
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+JSON_EXPORTS = (
+    ("Vendors", "14_Vendors.json"),
+    ("Tasks", "10_Tasks.json"),
+    ("Tasks sub", "11_Tasks sub.json"),
+    ("Vendor VS Tasks", "13_Vendor VS Tasks.json"),
+)
 
 
 def repair(value):
@@ -77,11 +84,19 @@ def supplier_key(value):
 
 
 def email_of(value):
-    """Access hyperlinks look like 'a@b.com;c@d.com#mailto:...#'. Keep the first address."""
+    """Access hyperlinks look like 'a@b.com;c@d.com#mailto:...#'. Keep the first address.
+
+    Some rows hold a website or a malformed address instead of an email; keep the
+    text the user typed rather than dropping the cell.
+    """
     raw = repair(value) or ""
-    raw = raw.split("#")[0]
-    match = EMAIL_RE.search(raw)
-    return match.group(0)[:254] if match else ""
+    display, _, target = raw.partition("#")
+    match = EMAIL_RE.search(display) or EMAIL_RE.search(target)
+    if match:
+        return match.group(0)[:254]
+    fallback = display.strip() or target.split("#")[0].strip()
+    fallback = re.sub(r"^mailto:", "", fallback, flags=re.IGNORECASE)
+    return fallback[:254]
 
 
 def is_true(value):
@@ -117,7 +132,7 @@ def as_decimal(value):
 
 
 class Command(BaseCommand):
-    help = "Load vendors, lookup tables, activities and vendor-activity links from 2026.accdb."
+    help = "Load vendors, lookup tables, activities and registration rows from Access exports."
 
     def add_arguments(self, parser):
         parser.add_argument("--file", default="2026.accdb", help="Path to the .accdb file.")
@@ -129,15 +144,29 @@ class Command(BaseCommand):
 
     @staticmethod
     def _json_tables(directory):
-        import json
         from pathlib import Path
 
+        directory = Path(directory)
         tables = {}
-        for path in sorted(Path(directory).glob("*.json")):
-            payload = json.loads(path.read_text(encoding="utf-8"))
+        for table, filename in JSON_EXPORTS:
+            path = directory / filename
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                raise CommandError(
+                    f"Cannot read the {table} export at {path}: {exc}"
+                ) from exc
             if isinstance(payload, list):
+                if len(payload) != 1 or not isinstance(payload[0], dict):
+                    raise CommandError(f"Invalid export format for {table} at {path}.")
                 payload = payload[0]
-            tables[payload["table"]] = payload["rows"]
+            if (
+                not isinstance(payload, dict)
+                or payload.get("table") != table
+                or not isinstance(payload.get("rows"), list)
+            ):
+                raise CommandError(f"Invalid export format for {table} at {path}.")
+            tables[table] = payload["rows"]
         return tables
 
     def handle(self, *args, **options):
@@ -359,13 +388,19 @@ class Command(BaseCommand):
     def _load_links(self, rows, vendors, lookups):
         activity_ids = dict(Activity.objects.values_list("code", "id"))
         links = {}
+        scores = {}
         for row in rows:
             vendor_id = vendors.get(supplier_key(row.get("Supplier ID")))
             activity_id = activity_ids.get(text(row.get("كود النشاط الفرعى"), 20))
             if not vendor_id or not activity_id:
                 continue
+            key = (vendor_id, activity_id)
+            score = sum(1 for value in row.values() if value not in (None, ""))
+            if key in links and score <= scores[key]:
+                continue
+            scores[key] = score
             capacity = text(row.get("صفة التسجيل"), 60)
-            links[(vendor_id, activity_id)] = VendorActivity(
+            links[key] = VendorActivity(
                 vendor_id=vendor_id,
                 activity_id=activity_id,
                 registration_type=lookups["registration_kind"].get(
