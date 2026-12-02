@@ -58,6 +58,7 @@
           </option>
         {% endfor %}
       </select>
+      <a class="acc-btn" href="{% url 'purchasing:operation_screen' %}">{% trans "قائمة العمليات" %}</a>
       <form method="get" action="{% url 'purchasing:operation_screen' %}" style="display:flex;gap:4px;margin:0;">
         <input type="text" name="op" placeholder="{% trans 'انتقال برقم العملية...' %}" style="width:9.5rem;padding:0.2rem 0.4rem;border:1px solid #93a3b3;border-radius:3px;font-size:0.75rem;">
         <button class="acc-btn" type="submit">{% trans "فتح" %}</button>

@@ -797,11 +797,114 @@ td a:hover { text-decoration: underline; }
 .rfq-row.wide { grid-template-columns: 1fr; }
 .rfq-row.wide textarea { min-height: 78px; }
 .rfq-section { margin: 1.2rem 0 0.2rem; color: var(--pms-deep); font-size: 0.95rem; font-weight: 700; }
-.rfq-detail { grid-template-columns: 240px 1fr; }
+.rfq-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1.1rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid #e1eaf2;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #fff 58%, #edf5fb);
+  box-shadow: 0 14px 34px #031b330a;
+}
+.rfq-detail-title { min-width: 0; }
+.rfq-detail-kicker { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; }
+.rfq-detail-kicker .eyebrow { margin: 0; }
+.rfq-state {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #42546a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.rfq-state.is-open { background: #e4f2e9; color: #0f6b3c; }
+.rfq-state.is-closed { background: #fbebed; color: #a32035; }
+.rfq-detail-summary { max-width: 70ch; margin: 0.45rem 0 0; color: var(--pms-muted); line-height: 1.7; }
+.rfq-detail-actions { max-width: 38rem; justify-content: flex-end; flex-wrap: wrap; }
+.rfq-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+.rfq-highlight {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e1eaf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 20px #031b3308;
+}
+.rfq-highlight > span { color: var(--pms-muted); font-size: 0.78rem; font-weight: 700; }
+.rfq-highlight strong { overflow-wrap: anywhere; color: var(--pms-deep); font-size: 1rem; }
+.rfq-highlight small { color: var(--pms-muted); font-size: 0.74rem; }
+.rfq-detail-section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #e1eaf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px #031b3308;
+}
+.rfq-detail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #e8eef4;
+}
+.rfq-detail-section-head h2 { margin: 0; color: var(--pms-deep); font-size: 1rem; }
+.rfq-detail-section-head > span {
+  display: inline-grid;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4fa;
+  color: var(--pms-sea);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.rfq-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+}
+.rfq-detail-item {
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #edf1f5;
+  border-radius: 9px;
+  background: #f9fbfd;
+}
+.rfq-detail-item.wide { grid-column: 1 / -1; }
+.rfq-detail-item dt { margin-bottom: 0.25rem; color: var(--pms-muted); font-size: 0.75rem; font-weight: 700; }
+.rfq-detail-item dd { margin: 0; color: var(--pms-ink); line-height: 1.6; overflow-wrap: anywhere; }
+.rfq-orders-wrap { overflow-x: auto; }
+.rfq-orders-wrap table { margin: 0; }
+.rfq-orders-empty { margin: 0; padding: 0.7rem; border-radius: 8px; background: #f7fafc; color: var(--pms-muted); }
 
 @media (max-width: 700px) {
-  .rfq-row,
-  .rfq-detail { grid-template-columns: 1fr; }
+  .rfq-row { grid-template-columns: 1fr; }
+  .rfq-detail-heading { flex-direction: column; }
+  .rfq-detail-actions { max-width: none; justify-content: flex-start; }
+  .rfq-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rfq-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .rfq-highlights,
+  .rfq-detail-grid { grid-template-columns: 1fr; }
+  .rfq-detail-item.wide { grid-column: auto; }
 }
 
 /* ---------- شاشة المشتريات (بيانات المورد الأساسية) ---------- */

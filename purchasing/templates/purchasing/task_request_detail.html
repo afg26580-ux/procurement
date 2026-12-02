@@ -6,48 +6,95 @@
 {% block content %}
 <p class="breadcrumb"><a href="{% url 'purchasing:rfq' %}">&rarr; {% trans "طلبات المهمات" %}</a></p>
 
-<div class="page-head">
-  <div>
-    <p class="eyebrow">{% trans "طلب مهمات" %} &middot; {{ task_request.get_state_display }}</p>
+<section class="rfq-detail-heading">
+  <div class="rfq-detail-title">
+    <div class="rfq-detail-kicker">
+      <p class="eyebrow">{% trans "بطاقة طلب المهمات" %}</p>
+      <span class="rfq-state{% if task_request.state == 'open' %} is-open{% else %} is-closed{% endif %}">{{ task_request.get_state_display }}</span>
+    </div>
     <h1>{{ task_request.number }}</h1>
+    <p class="rfq-detail-summary">{{ task_request.statement|default:"—" }}</p>
   </div>
-  <div class="hero-actions">
+  <div class="hero-actions rfq-detail-actions">
     <a class="button" href="{% url 'purchasing:operation_detail' task_request.pk %}">{% trans "قائمة الموردين" %} ({{ vendor_count }})</a>
     <a class="button secondary" href="{% url 'purchasing:operation_evaluation' task_request.pk %}">{% trans "التقييم" %}</a>
     <a class="button secondary" href="{% url 'purchasing:operation_edit' task_request.pk %}">{% trans "تعديل دورة المناقصة" %}</a>
     <a class="button secondary" href="{% url 'purchasing:rfq_edit' task_request.pk %}">{% trans "تعديل الطلب" %}</a>
   </div>
-</div>
+</section>
 
-<dl class="detail rfq-detail">
-  {% for row in rows %}
-    <dt>{{ row.label }}</dt><dd>{{ row.value|linebreaksbr }}</dd>
-  {% endfor %}
-</dl>
+<section class="rfq-highlights" aria-label="{% trans 'ملخص الطلب' %}">
+  <article class="rfq-highlight">
+    <span>{% trans "القيمة التقديرية" %}</span>
+    <strong><bdi dir="ltr">{{ task_request.estimated_value|floatformat:2 }}</bdi></strong>
+    <small>{{ task_request.currency|default:"—" }}</small>
+  </article>
+  <article class="rfq-highlight">
+    <span>{% trans "الجهة الطالبة" %}</span>
+    <strong>{{ task_request.requesting_entity|default:"—" }}</strong>
+    <small>{% trans "الجهة المسؤولة عن الطلب" %}</small>
+  </article>
+  <article class="rfq-highlight">
+    <span>{% trans "طريقة التنفيذ" %}</span>
+    <strong>{{ task_request.execution_method|default:"—" }}</strong>
+    <small>{% trans "أسلوب الشراء أو المناقصة" %}</small>
+  </article>
+  <article class="rfq-highlight">
+    <span>{% trans "تاريخ الاستلام" %}</span>
+    <strong><bdi dir="ltr">{{ task_request.received_date|date:"d/m/Y" }}</bdi></strong>
+    <small>{% trans "تاريخ تسجيل الطلب" %}</small>
+  </article>
+</section>
 
-{% if purchase_orders %}
-  <h2 class="block-title">{% trans "أوامر التوريد المرتبطة" %}</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>{% trans "الرقم" %}</th>
-        <th>{% trans "رقم أمر التوريد" %}</th>
-        <th>{% trans "المورد" %}</th>
-        <th>{% trans "الحالة" %}</th>
-        <th class="num">{% trans "المبلغ" %}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for order in purchase_orders %}
-        <tr>
-          <td class="mono"><a href="{% url 'purchasing:order_detail' order.pk %}">{{ order.number }}</a></td>
-          <td class="mono">{{ order.po_number|default:"—" }}</td>
-          <td>{{ order.vendor_display }}</td>
-          <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
-          <td class="num"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></td>
-        </tr>
+{% for section in sections %}
+  <section class="rfq-detail-section">
+    <header class="rfq-detail-section-head">
+      <h2>{{ section.title }}</h2>
+      <span>{{ section.rows|length }}</span>
+    </header>
+    <dl class="rfq-detail-grid">
+      {% for row in section.rows %}
+        <div class="rfq-detail-item{% if row.wide %} wide{% endif %}">
+          <dt>{{ row.label }}</dt>
+          <dd>{{ row.value|linebreaksbr }}</dd>
+        </div>
       {% endfor %}
-    </tbody>
-  </table>
-{% endif %}
+    </dl>
+  </section>
+{% endfor %}
+
+<section class="rfq-detail-section">
+  <header class="rfq-detail-section-head">
+    <h2>{% trans "أوامر التوريد المرتبطة" %}</h2>
+    <span>{{ purchase_orders|length }}</span>
+  </header>
+  {% if purchase_orders %}
+    <div class="rfq-orders-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{% trans "الرقم" %}</th>
+            <th>{% trans "رقم أمر التوريد" %}</th>
+            <th>{% trans "المورد" %}</th>
+            <th>{% trans "الحالة" %}</th>
+            <th class="num">{% trans "المبلغ" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in purchase_orders %}
+            <tr>
+              <td class="mono"><a href="{% url 'purchasing:order_detail' order.pk %}">{{ order.number }}</a></td>
+              <td class="mono">{{ order.po_number|default:"—" }}</td>
+              <td>{{ order.vendor_display }}</td>
+              <td><span class="pill {{ order.status }}">{{ order.get_status_display }}</span></td>
+              <td class="num"><bdi dir="ltr">{{ order.amount|floatformat:2 }} {{ order.currency|default:"" }}</bdi></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="rfq-orders-empty">{% trans "لا توجد أوامر توريد مرتبطة بطلب المهمات حتى الآن." %}</p>
+  {% endif %}
+</section>
 {% endblock %}

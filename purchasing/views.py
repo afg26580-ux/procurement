@@ -843,11 +843,10 @@ def operation_screen(request, pk=None):
             return redirect("purchasing:operation_detail", pk=matched.pk)
         messages.error(request, _("لم يتم العثور على عملية برقم «{}».").format(op_lookup))
 
-    operation = (
-        get_object_or_404(_operation_queryset(), pk=pk)
-        if pk
-        else _operation_queryset().first()
-    )
+    if pk is None:
+        return rfq(request)
+
+    operation = get_object_or_404(_operation_queryset(), pk=pk)
 
     if request.method == "POST":
         if operation is None:
@@ -1659,8 +1658,119 @@ def rfq_create(request, pk=None):
     )
 
 
+TASK_REQUEST_DETAIL_GROUPS = (
+    (
+        _lazy("بيانات العملية والطلب"),
+        (
+            "number",
+            "operation_no",
+            "year",
+            "previous",
+            "received_date",
+            "state",
+            "estimated_value",
+            "currency",
+            "execution_method",
+            "statement",
+        ),
+    ),
+    (
+        _lazy("الجهة والموقع التنظيمي"),
+        (
+            "customer_code",
+            "client",
+            "cost_center",
+            "project",
+            "requesting_entity",
+            "region_code",
+            "location",
+            "region",
+            "file_administration",
+            "main_sector",
+            "general_administration",
+            "administration",
+            "section",
+        ),
+    ),
+    (
+        _lazy("إعداد قائمة الموردين"),
+        (
+            "receiver",
+            "list_executor",
+            "purchasing_department",
+            "vendor_documents",
+            "vendors_list_due",
+            "vendors_list_approval_date",
+            "items_due",
+            "representative",
+            "delegate",
+            "stage",
+        ),
+    ),
+    (
+        _lazy("التنفيذ والموازنة"),
+        (
+            "executor",
+            "follower",
+            "committee_type",
+            "tender_days",
+            "budget",
+            "purchase_order_status",
+            "sap_no",
+            "maker_name",
+            "general_supplies",
+        ),
+    ),
+    (
+        _lazy("مواعيد المناقصة والمتابعة"),
+        (
+            "tender_issue_date",
+            "technical_opening_date",
+            "offers_sent_date",
+            "technical_report_date",
+            "financial_opening_date",
+            "committee_review_date",
+            "committee_approval_date",
+            "execution_due",
+            "list_prepared_date",
+            "list_sent_requester_date",
+            "list_sent_bd_date",
+            "list_approved_requester_date",
+            "list_approved_bd_date",
+            "followup_due",
+        ),
+    ),
+    (
+        _lazy("المواصفات والملاحظات"),
+        (
+            "technical_specs",
+            "request_image",
+            "notes",
+            "execution_notes",
+            "followup_notes",
+            "request_notes",
+        ),
+    ),
+    (
+        _lazy("بيانات السجل"),
+        ("source_all_id", "created_at", "updated_at"),
+    ),
+)
+
+TASK_REQUEST_DETAIL_WIDE_FIELDS = {
+    "statement",
+    "vendor_documents",
+    "technical_specs",
+    "request_image",
+    "notes",
+    "execution_notes",
+    "followup_notes",
+    "request_notes",
+}
+
+
 def _task_request_rows(task_request):
-    """Label/value pairs for the read-only task request sheet."""
+    """Return all request fields as display-ready label/value pairs."""
     def cell(field):
         value = getattr(task_request, field.name)
         if value in (None, ""):
@@ -1669,15 +1779,38 @@ def _task_request_rows(task_request):
             return value.strftime("%d/%m/%Y %H:%M")
         if isinstance(value, date):
             return value.strftime("%d/%m/%Y")
+        if isinstance(value, bool):
+            return _("نعم") if value else _("لا")
         if isinstance(value, Decimal):
             return f"{value:,.2f}"
+        if field.choices:
+            return getattr(task_request, f"get_{field.name}_display")()
         return str(value)
 
     return [
-        {"label": field.verbose_name, "value": cell(field)}
+        {
+            "name": field.name,
+            "label": field.verbose_name,
+            "value": cell(field),
+            "wide": field.name in TASK_REQUEST_DETAIL_WIDE_FIELDS,
+        }
         for field in task_request._meta.fields
         if field.name != "id"
     ]
+
+
+def _task_request_detail_sections(task_request):
+    rows = {row["name"]: row for row in _task_request_rows(task_request)}
+    sections = []
+    for title, field_names in TASK_REQUEST_DETAIL_GROUPS:
+        section_rows = [rows.pop(name) for name in field_names if name in rows]
+        if section_rows:
+            sections.append({"title": title, "rows": section_rows})
+    if rows:
+        sections.append(
+            {"title": _("بيانات إضافية"), "rows": list(rows.values())}
+        )
+    return sections
 
 
 @login_required
@@ -1709,7 +1842,7 @@ def rfq_detail(request, pk):
         "purchasing/task_request_detail.html",
         {
             "task_request": task_request,
-            "rows": _task_request_rows(task_request),
+            "sections": _task_request_detail_sections(task_request),
             "vendor_count": task_request.vendor_links.count(),
             "purchase_orders": task_request.purchase_orders.select_related("vendor", "currency").all(),
         },

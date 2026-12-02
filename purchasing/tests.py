@@ -161,6 +161,52 @@ class ProcurementAppTests(TestCase):
         self.assertContains(resp, self.po.po_number)
         self.assertEqual(resp.context["expiring_docs"], 1)
 
+    def test_rfq_detail_groups_all_fields_and_formats_status_values(self):
+        resp = self.client.get(
+            reverse("purchasing:rfq_detail", args=[self.operation.pk])
+        )
+
+        self.assertEqual(resp.status_code, 200)
+        sections = resp.context["sections"]
+        rows = [row for section in sections for row in section["rows"]]
+        self.assertEqual(
+            {row["name"] for row in rows},
+            {field.name for field in TaskRequest._meta.fields if field.name != "id"},
+        )
+        self.assertContains(resp, "بيانات العملية والطلب")
+        self.assertContains(resp, "استرشادي")
+        self.assertContains(resp, "مفتوح")
+        self.assertContains(resp, "لا")
+        self.assertNotContains(resp, ">False<")
+
+    def test_purchasing_screen_lists_operations_and_links_to_details(self):
+        second_operation = TaskRequest.objects.create(
+            operation_no=102,
+            received_date=date(2026, 2, 2),
+            statement="توريد مهمات إضافية",
+        )
+
+        resp = self.client.get(reverse("purchasing:operation_screen"))
+
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(len(resp.context["task_requests"]), 2)
+        self.assertContains(resp, self.operation.number)
+        self.assertContains(resp, second_operation.number)
+        self.assertContains(
+            resp,
+            reverse("purchasing:operation_detail", args=[self.operation.pk]),
+        )
+        self.assertContains(
+            resp,
+            reverse("purchasing:operation_detail", args=[second_operation.pk]),
+        )
+
+        detail_resp = self.client.get(
+            reverse("purchasing:operation_detail", args=[second_operation.pk])
+        )
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, "شاشة تسجيل قائمة الموردين")
+
     def test_vendor_list_filters_views_and_presets(self):
         resp = self.client.get(
             reverse("purchasing:vendor_list"),
