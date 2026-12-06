@@ -409,6 +409,25 @@ class ProcurementAppTests(TestCase):
         self.assertEqual(print_resp.status_code, 200)
         self.assertContains(print_resp, "F3/QP16")
 
+    def test_operation_print_shows_vendors_without_vendor_class(self):
+        # Access prints «القائمة A» / «القائمة E» (Arabic / English).  Those
+        # buttons must not filter by the vendor-class lookup, otherwise the
+        # thousands of imported links that have no class print empty.
+        self.op_vendor.vendor_class = None
+        self.op_vendor.save(update_fields=["vendor_class"])
+        url = reverse("purchasing:operation_print", args=[self.operation.pk])
+
+        for params in ({"class": "A"}, {"class": "E"}, {"lang": "ar"}, {"lang": "en"}):
+            with self.subTest(params=params):
+                resp = self.client.get(url, params)
+                self.assertEqual(resp.status_code, 200)
+                self.assertNotContains(resp, "لا يوجد موردون في هذه القائمة.")
+                self.assertContains(resp, self.vendor.supplier_id)
+
+        self.assertContains(self.client.get(url, {"lang": "ar"}), self.vendor.name_ar)
+        self.assertContains(self.client.get(url, {"lang": "en"}), self.vendor.name_en)
+        self.assertContains(self.client.get(url, {"lang": "en"}), "Vendors count:")
+
     def test_rfq_and_purchase_orders_and_perfect_order(self):
         rfq_resp = self.client.get(
             reverse("purchasing:rfq"), {"q": "كابلات", "state": "open"}

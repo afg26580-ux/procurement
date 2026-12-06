@@ -289,8 +289,8 @@
         </form>
 
         <div class="op-prints">
-          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?class=A" target="_blank" rel="noopener">{% trans "طباعة القائمة A" %}</a>
-          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?class=E" target="_blank" rel="noopener">{% trans "طباعة القائمة E" %}</a>
+          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?lang=ar" target="_blank" rel="noopener">{% trans "طباعة القائمة A" %}</a>
+          <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}?lang=en" target="_blank" rel="noopener">{% trans "طباعة القائمة E" %}</a>
           <a class="acc-btn" href="{% url 'purchasing:operation_print' operation.pk %}" target="_blank" rel="noopener">{% trans "طباعة ملحق" %}</a>
         </div>
 

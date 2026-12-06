@@ -25,7 +25,6 @@
         <dt>{% trans "طريقة التنفيذ" %}</dt><dd>{{ operation.execution_method|default:"—" }}</dd>
         <dt>{% trans "المنطقة" %}</dt><dd>{{ operation.region|default:"—" }}</dd>
         <dt>{% trans "القيمة التقديرية" %}</dt><dd>{{ operation.estimated_value|floatformat:2 }} {{ operation.currency|default:"" }}</dd>
-        {% if vendor_class %}<dt>{% trans "الفئة" %}</dt><dd>{{ vendor_class }}</dd>{% endif %}
       </dl>
     </header>
 
@@ -48,7 +47,7 @@
           <tr>
             <td>{{ forloop.counter }}</td>
             <td class="mono">{{ link.vendor.supplier_id }}</td>
-            <td>{{ link.vendor.name_ar|default:link.vendor.name_en|default:"—" }}</td>
+            <td>{% if list_lang == 'en' %}{{ link.vendor.name_en|default:link.vendor.name_ar|default:"—" }}{% else %}{{ link.vendor.name_ar|default:link.vendor.name_en|default:"—" }}{% endif %}</td>
             <td>{{ link.vendor.registration_status|default:"—" }}</td>
             <td>{{ link.vendor.agent_name|default:"—" }}</td>
             <td class="mono">{{ link.vendor.phone|default:"—" }}</td>

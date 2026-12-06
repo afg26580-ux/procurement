@@ -12,6 +12,7 @@ from django.forms import modelformset_factory
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import translation
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _lazy
 from django.views.decorators.http import require_POST
@@ -1001,17 +1002,20 @@ def operation_print(request, pk):
         ),
         pk=pk,
     )
-    wanted = request.GET.get("class", "").strip()
+    # The Access buttons «طباعة القائمة A» / «E» print the same vendor list in
+    # Arabic or English; A/E is not a vendor class.  Keep accepting the old
+    # ``class`` query parameter so existing bookmarks still work.
+    wanted = request.GET.get("lang", request.GET.get("class", "")).strip().lower()
+    list_lang = "en" if wanted in {"e", "en", "english"} else "ar"
     links = OperationVendor.objects.filter(task_request=operation).select_related(
         "vendor", "vendor__registration_status", "vendor_class"
     )
-    if wanted:
-        links = links.filter(vendor_class__name__iexact=wanted)
-    return render(
-        request,
-        "purchasing/operation_print.html",
-        {"operation": operation, "links": links, "vendor_class": wanted},
-    )
+    with translation.override(list_lang):
+        return render(
+            request,
+            "purchasing/operation_print.html",
+            {"operation": operation, "links": links, "list_lang": list_lang},
+        )
 
 
 @login_required
